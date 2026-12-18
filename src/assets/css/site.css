@@ -21,7 +21,8 @@
 .chip span{font-size:13px;color:var(--muted)}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 22px}
 .card{display:block;text-decoration:none;color:inherit}
-.card figure{margin:0;aspect-ratio:1.45;overflow:hidden}
+.card figure{margin:0;overflow:hidden}
+.design .card figure img{aspect-ratio:4/3!important;width:100%;height:auto}
 .card img{transition:transform .45s ease}
 .card:hover img{transform:scale(1.035)}
 .card .svc-copy h3{font-family:Georgia,serif;font-weight:400;font-size:clamp(20px,1.9cqw,27px)}
