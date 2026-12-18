@@ -142,6 +142,7 @@ def localimg(url,w=1000,name=None):
     im=Image.open(src).convert('RGB')
     if im.width>w: im=im.resize((w,round(im.height*w/im.width)))
     name=name or re.sub(r'[^a-z0-9-]','-',os.path.splitext(os.path.basename(rel))[0].lower())[:70]
+    name=re.sub(r'[^a-z0-9-]','-',name.lower())
     out=f'img/blog/{name}.webp';im.save(f'{OUT}/{out}',quality=76);return out,im.size
 MON=['Jan.','Feb.','März','Apr.','Mai','Juni','Juli','Aug.','Sep.','Okt.','Nov.','Dez.']
 def dat(d): y,m,dd=d[:10].split('-');return f'{int(dd)}. {MON[int(m)-1]} {y}'
