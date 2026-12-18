@@ -39,7 +39,7 @@ jobs:
           host="${SFTP_HOST#sftp://}"; host="${host%/}"
           port=22
           case "$host" in *:*) port="${host##*:}"; host="${host%:*}";; esac
-          printf 'pwd\nls -la\nls -la */\n' > batch.txt
+          printf 'pwd\nls -la\n-ls -la */\n' > batch.txt
           set +e
           sshpass -e sftp -P "$port" -b batch.txt \
             -o StrictHostKeyChecking=accept-new -o UserKnownHostsFile=/tmp/kh \
