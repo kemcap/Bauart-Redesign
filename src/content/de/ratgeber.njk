@@ -12,5 +12,5 @@ section: "blog"
 ---
 {% include "partials/page-hero.njk" %}
 <section class="section"><div class="section-title" data-reveal=""><span class="kicker">{{ collections.posts.length }} {{ 'blog.posts' | t }}</span><h2>{{ 'blog.allPosts' | t }}.</h2></div>
-<div class="filters" role="group" aria-label="{{ 'blog.filterLabel' | t }}"><a class="filter" aria-current="page" href="{{ site.urls.blog }}">{{ 'blog.all' | t }}</a>{% for tp in collections.topics %}<a class="filter" href="{{ tp.url }}" data-cat="{{ tp.name }}">{{ tp.name }} <small>{{ tp.count }}</small></a>{% endfor %}</div>
+{% include "partials/topic-filter.njk" %}
 <div class="cards">{% for post in collections.posts %}{% include "partials/card.njk" %}{% endfor %}</div></section>

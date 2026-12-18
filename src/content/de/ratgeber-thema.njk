@@ -17,5 +17,5 @@ eleventyComputed:
 ---
 {% include "partials/page-hero.njk" %}
 <section class="section"><div class="section-title" data-reveal=""><span class="kicker">{{ topic.count }} {{ 'blog.posts' | t }}</span><h2>{{ 'blog.topicTitle' | t({ name: topic.name }) }}</h2></div>
-<div class="filters" role="group" aria-label="{{ 'blog.filterLabel' | t }}"><a class="filter" href="{{ site.urls.blog }}">{{ 'blog.all' | t }}</a>{% for tp in collections.topics %}<a class="filter" href="{{ tp.url }}"{% if tp.slug == topic.slug %} aria-current="page"{% endif %}>{{ tp.name }} <small>{{ tp.count }}</small></a>{% endfor %}</div>
+{% set currentTopic = topic.slug %}{% include "partials/topic-filter.njk" %}
 <div class="cards">{% for post in collections.posts | postsInTopic(topic.name) %}{% include "partials/card.njk" %}{% endfor %}</div></section>
