@@ -1,0 +1,50 @@
+# Nur Verbindungstest: verbindet sich per SFTP und listet das Startverzeichnis.
+# Schreibt, löscht oder lädt NICHTS hoch.
+name: SFTP-Verbindungstest (nur lesen)
+
+on:
+  push:
+    branches: [claude/project-thread-49tw79]
+    paths: ['.github/workflows/sftp-verbindungstest.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sftp-ls:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Secrets vorhanden?
+        env:
+          H: ${{ secrets.SFTP_HOST }}
+          U: ${{ secrets.SFTP_USER }}
+          P: ${{ secrets.SFTP_PASSWORD }}
+        run: |
+          missing=""
+          [ -n "$H" ] || missing="$missing SFTP_HOST"
+          [ -n "$U" ] || missing="$missing SFTP_USER"
+          [ -n "$P" ] || missing="$missing SFTP_PASSWORD"
+          if [ -n "$missing" ]; then echo "FEHLENDE SECRETS:$missing"; exit 1; fi
+          echo "Alle drei Secrets vorhanden."
+
+      - name: SFTP verbinden und Startverzeichnis auflisten
+        env:
+          SFTP_HOST: ${{ secrets.SFTP_HOST }}
+          SFTP_USER: ${{ secrets.SFTP_USER }}
+          SSHPASS: ${{ secrets.SFTP_PASSWORD }}
+        run: |
+          sudo apt-get install -y -qq sshpass >/dev/null
+          host="${SFTP_HOST#sftp://}"; host="${host%/}"
+          port=22
+          case "$host" in *:*) port="${host##*:}"; host="${host%:*}";; esac
+          printf 'pwd\nls -la\nls -la */\n' > batch.txt
+          set +e
+          sshpass -e sftp -P "$port" -b batch.txt \
+            -o StrictHostKeyChecking=accept-new -o UserKnownHostsFile=/tmp/kh \
+            -o PubkeyAuthentication=no -o PreferredAuthentications=password,keyboard-interactive \
+            -o ConnectTimeout=20 "$SFTP_USER@$host" 2>&1
+          rc=$?
+          echo "Exit-Code: $rc"
+          exit $rc
