@@ -47,6 +47,12 @@ jobs:
           echo "Host beginnt mit 'ssh.': $(case "$host" in ssh.*) echo ja;; *) echo nein;; esac)"
           port=22
           case "$host" in *:*) echo "Hinweis: Port im Host angegeben."; port="${host##*:}"; host="${host%:*}";; esac
+          u="$(printf '%s' "$SFTP_USER" | tr -d '[:space:]')"
+          echo "User = c275kxqp3_ssh: $([ "$u" = c275kxqp3_ssh ] && echo ja || echo nein) (Länge ${#u}, vorher ${#SFTP_USER})"
+          echo "Passwort-Länge: ${#SSHPASS} Zeichen"
+          case "$SSHPASS" in [[:space:]]*|*[[:space:]]) echo "Passwort hat Leerzeichen/Zeilenumbruch am Anfang oder Ende -> wird entfernt";; esac
+          SSHPASS="$(printf '%s' "$SSHPASS" | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//')"; export SSHPASS
+          SFTP_USER="$u"
           printf 'pwd\nls -la\n-ls -la */\n' > batch.txt
           set +e
           sshpass -e sftp -P "$port" -b batch.txt \
