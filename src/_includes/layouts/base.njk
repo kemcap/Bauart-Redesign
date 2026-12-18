@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}" data-indexing="{{ indexing }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ title }}</title>
+{% include "partials/seo.njk" %}
+<link rel="stylesheet" href="{{ assets.css.file }}">
+{% block head %}{% endblock %}
+</head>
+<body>
+<a class="skip-link" href="#inhalt">{{ 'skip' | t }}</a>
+<main class="stage" id="inhalt">
+<article class="design c warm-flow{% if bodyClass %} {{ bodyClass }}{% endif %}" data-design="1">
+<div id="d1-top"></div>
+{% include "partials/header.njk" %}
+{% block content %}{{ content | safe }}{% endblock %}
+{% include "partials/closing.njk" %}
+</article>
+</main>
+{% if gallery and page.url == '/' %}<dialog class="gallery-dialog"><button class="close" type="button">{{ 'dialog.close' | t }}</button><h2></h2><img alt="" src="/assets/images/design/room.webp" eleventy:ignore><p>{{ 'gallery.dialogNote' | t }}</p></dialog>{% endif %}
+<script src="{{ assets.js.file }}" defer></script>
+{%- for m in modules or [] %}{% if m | moduleActive(modules) and assets.moduleJs[m] %}
+<script src="{{ assets.moduleJs[m].file }}" defer></script>{% endif %}{% endfor %}
+</body>
+</html>

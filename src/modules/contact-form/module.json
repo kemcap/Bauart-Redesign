@@ -1,0 +1,13 @@
+{
+  "name": "contact-form",
+  "version": "0.1.0",
+  "description": "Anfrageformular im Kontaktbereich. Ohne Backend (endpoint null) sendet es nichts und nennt E-Mail und Telefon als Weg.",
+  "dataSchema": {
+    "type": "object",
+    "required": ["endpoint"],
+    "properties": { "endpoint": { "type": ["string", "null"] } }
+  },
+  "partials": ["form.njk"],
+  "assets": { "js": ["form.js"], "css": [] },
+  "externalServices": []
+}

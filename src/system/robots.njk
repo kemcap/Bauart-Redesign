@@ -1,0 +1,11 @@
+---
+permalink: "/robots.txt"
+---
+User-agent: *
+{% if siteEnv == 'production' -%}
+Disallow:
+
+Sitemap: {{ '/sitemap.xml' | absoluteUrl }}
+{%- else -%}
+Disallow: /
+{%- endif %}

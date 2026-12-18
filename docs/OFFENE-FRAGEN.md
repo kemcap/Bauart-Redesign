@@ -1,0 +1,13 @@
+# Offene Fragen – vor dem Livegang klären
+
+- **Datenschutzerklärung** neu erstellen; der jetzige Text beschreibt die alte WordPress-Seite (K9, Release-Blocker).
+- **Impressum** rechtlich prüfen (u. a. Hinweis EU-Streitschlichtung, Bild- und Webdesign-Nachweise) (K9, Release-Blocker).
+- **Formular-Backend**: Dienst oder eigenes Backend festlegen; bis dahin sendet das Formular nichts (A7, S4).
+- **Transportweg und Server**: one.com als Apache mit `.htaccess` bestätigen; Zugang nur für das Zielverzeichnis (R10, S7).
+- **Vorschau-Domain** und Schutz der Vorschau festlegen (R4).
+- **Kundenstimmen**: Einverständnis zur Nennung der Namen der Google-Rezensenten (K9).
+- **Fotos**: alle Motive sind Stock-/KI-Bilder; echte Projektfotos und Nutzungsrechte klären (K9).
+- **Alte Meta-Angaben** nennen teils Bergneustadt als Ort; korrekte Ortsangabe bestätigen (K9).
+- **Leistungsseiten Fliesen und Putz** enthalten kopierte Zwischenüberschriften aus anderen Leistungen; Texte prüfen (K9).
+- **Kennzahlen „Über uns“** (Projekte, Jahre) nur mit belegten Zahlen wieder aufnehmen (K9).
+- **Nach dem Livegang**: Sitemap in der Google Search Console einreichen, Weiterleitungen stichprobenartig prüfen (U8).

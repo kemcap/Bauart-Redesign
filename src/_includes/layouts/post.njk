@@ -1,0 +1,17 @@
+---
+layout: layouts/base.njk
+---
+{%- set svc = services | serviceForTopics(categories) -%}
+{% include "partials/page-hero.njk" %}
+<section class="section"><div class="article-wrap"><div class="article">
+<p class="meta">{{ date | dateDe }}{% if updated and updated != date %} · {{ 'blog.updated' | t }} {{ updated | dateDe }}{% endif %}{% if readingTime %} · {{ 'blog.readingTime' | t({ min: readingTime }) }}{% endif %}</p>
+{% if image %}<figure class="post-image"><img alt="{{ imageAlt }}" src="{{ image }}" sizes="(max-width: 900px) 100vw, 70ch"></figure>{% endif %}
+<div class="post-content">{{ content | safe }}</div>
+{% if tags.length %}<ul class="tags" aria-label="{{ 'blog.tags' | t }}">{% for tg in tags %}<li>{{ tg }}</li>{% endfor %}</ul>{% endif %}
+</div><aside class="aside">
+{% if svc %}<div class="aside-box"><span class="kicker">{{ 'blog.serviceKicker' | t }}</span><h3>{{ svc.name }}</h3><p>{{ svc.text }}</p><a class="btn" href="{{ svc.href }}">{{ 'blog.toService' | t }}<span aria-hidden="true">↗</span></a></div>{% endif %}
+<div class="aside-box"><span class="kicker">{{ 'blog.questions' | t }}</span><h3><a href="{{ organization.phoneHref }}">{{ organization.phoneDisplay }}</a></h3><p><a href="mailto:{{ organization.email }}">{{ organization.email }}</a></p><a class="btn" href="{{ navigation.cta.href }}">{{ navigation.cta.key | t }}<span aria-hidden="true">↗</span></a></div>
+<div class="aside-box"><span class="kicker">{{ 'blog.topics' | t }}</span><p class="topic-links">{% for c in categories %}<a href="{{ site.urls.topic | replace('{slug}', c | slugify) }}">{{ c }}</a>{% endfor %}</p></div>
+</aside></div></section>
+{%- set related = collections.posts | postsByTopics(categories, page.url, 3) -%}
+{% if related.length %}<section class="section services"><div class="section-title" data-reveal=""><span class="kicker">{{ 'blog.relatedKicker' | t }}</span><h2>{{ 'blog.related' | t }}</h2></div><div class="cards">{% for post in related %}{% include "partials/card.njk" %}{% endfor %}</div></section>{% endif %}

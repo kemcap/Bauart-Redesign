@@ -1,0 +1,10 @@
+{#- Modul contact-form: semantisches HTML, Aussehen kommt aus der Gestaltung (M6). -#}
+<form class="form" data-reveal="" data-contact-form data-endpoint="{{ moduleConfig['contact-form'].endpoint or '' }}" data-status="{{ 'form.demoStatus' | t }}"{% if moduleConfig['contact-form'].endpoint %} method="post" action="{{ moduleConfig['contact-form'].endpoint }}"{% endif %}>
+  <label>{{ 'form.name' | t }}<input name="name" autocomplete="name" placeholder="{{ 'form.namePh' | t }}" required></label>
+  <label>{{ 'form.email' | t }}<input name="email" autocomplete="email" placeholder="{{ 'form.emailPh' | t }}" required type="email"></label>
+  <label class="wide">{{ 'form.service' | t }}<select name="service" required><option value="">{{ 'form.choose' | t }}</option>{% for s in services %}<option>{{ s.name }}</option>{% endfor %}</select></label>
+  <label class="wide">{{ 'form.message' | t }}<textarea name="message" placeholder="{{ 'form.messagePh' | t }}" required rows="3"></textarea></label>
+  <button class="btn wide" type="submit">{{ 'form.submit' | t }}</button>
+  {% if not moduleConfig['contact-form'].endpoint %}<small class="wide">{{ 'form.offline' | t }}</small>{% endif %}
+  <p aria-live="polite" class="form-status wide"></p>
+</form>

@@ -1,0 +1,13 @@
+---
+permalink: "/sitemap.xml"
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{%- for p in collections.indexable %}
+  <url><loc>{{ p.url | absoluteUrl }}</loc>{% if p.data.updated or p.data.date %}<lastmod>{{ (p.data.updated or p.data.date) | string | truncate(10, true, '') }}</lastmod>{% endif %}</url>
+{%- endfor %}
+{#- Themenseiten entstehen per Paginierung und stehen deshalb nicht in collections.indexable -#}
+{%- for tp in collections.topics %}
+  <url><loc>{{ tp.url | absoluteUrl }}</loc></url>
+{%- endfor %}
+</urlset>

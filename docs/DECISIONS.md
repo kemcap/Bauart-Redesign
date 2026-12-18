@@ -1,0 +1,36 @@
+# Entscheidungen – BAUART Website
+
+Format: Datum · Regel-ID · Entscheidung · Grund. Verworfene Ansätze stehen unten.
+
+## Grundsatz
+- 2026-12-18 · Geltungsbereich · **Live-Website**, keine Demo. · Vorgabe Kemal; ersetzt die WordPress-Seite.
+- 2026-12-18 · A2 · Eleventy 3.1.8 mit Nunjucks als ES-Modul, Node 22. · Standard.
+- 2026-12-18 · V4.3 · Gestaltung ist ein originalgetreuer Nachbau von `index.html` (GitHub Pages, Variante C „warm-flow“). `design.css` ist das Original-CSS unverändert; Unterseiten nutzen nur dessen Bausteine. · Kemal: „Nachbau, nichts erfinden“.
+- 2026-12-18 · V4.3 · Das Kundenbriefing (PDF) wird für diesen Bau **ignoriert**. · Ausdrückliche Anweisung Kemal.
+- 2026-12-18 · Sprachen · Nur Deutsch, ohne Sprachpräfix; Struktur sprachfähig (`src/content/<lang>/`, `ui.<lang>.json`, `translationKey`). · Vorgabe.
+
+## Inhalte und URLs
+- 2026-12-18 · U7, U8 · Ratgeber-Artikel ziehen von `/JJJJ/MM/TT/slug/` nach **`/ratgeber/slug/`** um; jede alte URL (auch `?p=ID`, Kategorien, Autor, Feeds) bekommt dauerhaft eine 301 in `src/_data/redirects.json`. `/comments/feed/` liefert 410. Liste mit Abgleich: `tools/url-map.json`. · Kemal hat zugestimmt; Neuaufbau, danach Sitemap in der Search Console einreichen.
+- 2026-12-18 · U1 · Leistungsseiten, Über uns, Kontakt, Datenschutz behalten ihre alten URLs (z. B. `/anstrich-malerarbeiten/`, `/fassadengestaltung-2/`). · Ranking und Links erhalten.
+- 2026-12-18 · U1 · Impressum bekommt die eigene URL `/impressum/` (früher Teil von `/kontakt/`). · Klarere Struktur, `/kontakt/` bleibt bestehen.
+- 2026-12-18 · D2, D4 · Ratgeber-Artikel bleiben als **HTML aus Gutenberg** (inkl. artikeleigener `<style>`- und `<script>`-Module, Akkordeons, FAQ). Nur bereinigt: `srcset`, absolute Links, Telefonnummer (→ `organization`), Adresse (→ `organization`). `<style>` wird beim Build in den `<head>` verschoben. · Kemal: HTML/CSS/JS der Blog-Designs übernehmen.
+- 2026-12-18 · D1 · Kontaktdaten in Artikeln und Rechtstexten als Nunjucks-Variablen. · Eine Quelle.
+- 2026-12-18 · K9 · Kennzahlen aus „Über uns“ (12/18/200+) entfernt, keine neuen erfunden. Fehlende Seitenbeschreibungen wurden aus dem vorhandenen Text gebildet, nicht neu erfunden.
+- 2026-12-18 · D1 · Kachel „Kernsanierung“ verweist auf den Ratgeber-Artikel, weil es keine Leistungsseite gibt. · Wie im Entwurf zehn Kacheln.
+- 2026-12-18 · Inhalte · Offensichtliche Tippfehler in Leistungsseiten korrigiert („So wird's gemacht“, „Farben mit“), sonst Texte unverändert.
+
+## Technik
+- 2026-12-18 · R10 · Hosting-Adapter `apache-htaccess` (one.com, Apache-kompatibel – noch zu bestätigen). Er erzeugt nur `.htaccess` (Weiterleitungen, Kopfzeilen, Cache). Kein Transport, keine Zugangsdaten. · Transportweg ist offen; zunächst manueller Upload von `dist/` durch eine Person.
+- 2026-12-18 · R4 · Jeder Build ist Vorschau und `noindex` (Meta, `robots.txt`, `X-Robots-Tag`), außer `SITE_ENV=production`. · Vorschau darf nie indexiert werden.
+- 2026-12-18 · S2 · CSP mit `'unsafe-inline'` für Skripte und Stile. · Die übernommenen Gutenberg-Module enthalten Inline-Code; Nonces sind bei statischer Auslieferung ohne Server-Logik nicht möglich.
+- 2026-12-18 · A7, S4 · Kontaktformular als Modul ohne Backend (`endpoint: null`): sendet nichts, nennt Telefon und E-Mail. · Formularlösung noch nicht entschieden.
+- 2026-12-18 · Q6 · **Abweichung:** keine automatische Barrierefreiheitsprüfung in `check` (`checks.a11yAutomated: false`). Grund: axe/pa11y brauchen einen Browser-Download, der im Build nicht vorgesehen ist. Ersatz bis dahin: html-validate (inkl. ARIA-Regeln) und manuelle Prüfung je Vorlagentyp. Betroffen: alle Seiten.
+- 2026-12-18 · Q9 · Bilder: Varianten 480/960/1600 px als WebP + Original, Maße automatisch. Die Fotos sind Stock-/KI-Bilder aus dem Bestand.
+- 2026-12-18 · A10 · `src/system/` für sitemap.xml, robots.txt, feed.xml; `tools/` für einmalige Migrationsskripte.
+- 2026-12-18 · U6 · Themenseiten `/ratgeber/thema/<slug>/` sind indexierbar und stehen in der Sitemap.
+
+## Verworfen
+- 2026-12-18 · Eigener Entwurf „angelehnt“ an das Design (Source Serif/Inter) – verworfen, kein Nachbau.
+- 2026-12-18 · Einarbeitung des Kundenbriefings in die Startseite – verworfen auf Anweisung.
+- 2026-12-18 · Statische Vorlagen (`vorlagen/`, Python-Generator) – durch den Eleventy-Bau ersetzt; im Git-Verlauf erhalten.
+- 2026-12-18 · Blog-URLs mit Datum beibehalten – verworfen zugunsten `/ratgeber/slug/`.

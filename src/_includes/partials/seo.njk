@@ -1,0 +1,32 @@
+{%- set canonical = canonical or (page.url | absoluteUrl) -%}
+<meta name="description" content="{{ description }}">
+{% if siteEnv != 'production' %}<meta name="robots" content="noindex,nofollow,noarchive">
+{% elif indexing == 'noindex' %}<meta name="robots" content="noindex,follow">
+{% endif %}<link rel="canonical" href="{{ canonical }}">
+<meta property="og:type" content="{{ 'article' if layout == 'layouts/post.njk' else 'website' }}">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="{{ organization.legalName }}">
+<meta property="og:title" content="{{ heading or title }}">
+<meta property="og:description" content="{{ description }}">
+<meta property="og:url" content="{{ canonical }}">
+{%- set ogSrc = image or ('/assets/images/design/' + (heroAsset or 'wall') + '.webp') %}
+<meta property="og:image" content="{{ ogSrc | ogImage | absoluteUrl }}">
+<link rel="alternate" type="application/rss+xml" title="{{ 'nav.blog' | t }} – {{ organization.name }}" href="/feed.xml">
+<link rel="icon" href="/favicon.png" type="image/png">
+{%- if page.url == '/' %}
+<script type="application/ld+json">{{ {
+  "@context": "https://schema.org", "@type": "GeneralContractor", "name": organization.legalName,
+  "url": site.domains.production + "/", "telephone": organization.phoneHref | replace("tel:", ""), "email": organization.email,
+  "foundingDate": organization.founded,
+  "address": { "@type": "PostalAddress", "streetAddress": organization.street, "postalCode": organization.postalCode, "addressLocality": organization.city, "addressCountry": organization.country },
+  "sameAs": organization.social | pluck('url')
+} | jsonld | safe }}</script>
+{%- endif %}
+{%- if layout == 'layouts/post.njk' %}
+<script type="application/ld+json">{{ {
+  "@context": "https://schema.org", "@type": "BlogPosting", "headline": heading, "description": description,
+  "datePublished": date, "dateModified": updated or date, "inLanguage": lang, "mainEntityOfPage": canonical,
+  "author": { "@type": "Organization", "name": organization.legalName },
+  "publisher": { "@type": "Organization", "name": organization.legalName }
+} | jsonld | safe }}</script>
+{%- endif %}
