@@ -42,7 +42,9 @@ jobs:
           host="${host%%/*}"; host="${host##*@}"
           echo "Host-Länge nach Bereinigung: ${#host} Zeichen"
           if getent hosts "$host" >/dev/null; then echo "DNS: Host auflösbar."; else echo "DNS: Host NICHT auflösbar."; fi
-          echo "Zum Vergleich ssh.bauart-nrw.de:"; getent hosts ssh.bauart-nrw.de || echo "nicht auflösbar"
+          echo "Zum Vergleich ssh.bauart-nrw.de (alle Adressen):"; getent ahosts ssh.bauart-nrw.de | awk '{print $1}' | sort -u || echo "nicht auflösbar"
+          if timeout 10 bash -c '</dev/tcp/ssh.bauart-nrw.de/22' 2>/dev/null; then echo "Port 22 auf ssh.bauart-nrw.de erreichbar."; else echo "Port 22 auf ssh.bauart-nrw.de NICHT erreichbar."; fi
+          echo "Host beginnt mit 'ssh.': $(case "$host" in ssh.*) echo ja;; *) echo nein;; esac)"
           port=22
           case "$host" in *:*) echo "Hinweis: Port im Host angegeben."; port="${host##*:}"; host="${host%:*}";; esac
           printf 'pwd\nls -la\n-ls -la */\n' > batch.txt
