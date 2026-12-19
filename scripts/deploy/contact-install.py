@@ -94,5 +94,15 @@ for rel in files:
 with sf.open(f"{target}/config.php", "w") as fh:
     fh.write(config)
 sf.chmod(f"{target}/config.php", 0o600)
+# Zeiger für den öffentlichen Einstieg (nur im Vorschau-Ordner; versteckte Datei, per .htaccess gesperrt).
+web = "webroots/www/redesign"
+sf.stat(web)
+try:
+    sf.stat(f"{web}/api")
+except IOError:
+    sf.mkdir(f"{web}/api")
+with sf.open(f"{web}/api/.kontakt-pfad.php", "w") as fh:
+    fh.write("<?php return " + php_str(absolute) + ";\n")
+print(f"Zeiger geschrieben: {web}/api/.kontakt-pfad.php")
 print(f"Installiert: {len(files)} Dateien + config.php nach {absolute} (Versand {'an' if env.get('CONTACT_ENABLED') == 'true' else 'aus'})")
 sf.close(); t.close()

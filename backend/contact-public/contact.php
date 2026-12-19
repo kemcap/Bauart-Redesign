@@ -2,13 +2,15 @@
 declare(strict_types=1);
 // Öffentlicher Einstieg des Kontaktformulars (wird als /api/contact.php hochgeladen).
 // Die eigentliche Anwendung, config.php und vendor/ liegen außerhalb des Webordners.
-// __PRIVATE_DIR__ ersetzt das Installationsskript durch den absoluten Pfad auf dem Server.
+// Pfad zum privaten Ordner: CONTACT_PRIVATE_DIR beim Build oder .kontakt-pfad.php vom Installationsskript.
 ini_set('display_errors','0');
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
 header('X-Content-Type-Options: nosniff');
 header('X-Robots-Tag: noindex, nofollow, noarchive');
 $private='__PRIVATE_DIR__';
+// Ohne fest eingetragenen Pfad: Zeiger-Datei, die das Installationsskript neben diese Datei legt.
+if($private==='__'.'PRIVATE_DIR__'&&is_file(__DIR__.'/.kontakt-pfad.php'))$private=(string)(include __DIR__.'/.kontakt-pfad.php');
 try{
     if(($_SERVER['REQUEST_METHOD']??'')!=='POST'){header('Allow: POST');http_response_code(405);echo '{"ok":false,"status":"method"}';exit;}
     if($private==='__'.'PRIVATE_DIR__'||!is_file($private.'/core.php')||!is_file($private.'/config.php')||!is_file($private.'/vendor/autoload.php'))throw new RuntimeException('Not configured');
