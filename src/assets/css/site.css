@@ -134,3 +134,17 @@
 .design .closing-screen [id]{scroll-margin-top:0}
 .design.home .closing-screen .contact{scroll-margin-top:46px}
 @container(max-width:600px){.design.home .closing-screen .contact{scroll-margin-top:40px}}
+
+/* Dreiklang (Kemal 19.12.): Grün bleibt Hauptfarbe. Terrakotta = Handlung (Haupt-Buttons, Dachzeilen),
+   Petrol = ruhige Information (Zahlen, Zähler, Linien, Ticker-Rauten). Kontrast auf Sand/Hell ≥ 4,6:1. */
+.design.c{--acc-action:#9c4a2c;--acc-action-lt:#e8a27f;--acc-info:#2f5d73;--acc-info-lt:#9cc3d3}
+.design.c .head .btn,.design.c .hero .actions .btn:not(.outline),.design.c .contact .btn{background:var(--acc-action);border-color:var(--acc-action);color:#fff}
+.design.c .kicker{color:var(--acc-action)}
+.design.c .hero .kicker,.design.c .page-hero .kicker{color:inherit}
+.design.c .review .kicker{color:#f5c9ad}
+.design.c .intro-c span,.design.c .facts b,.design.c .service-meter span,.design.c .stack-labels button[aria-current="true"] span{color:var(--acc-info)}
+.design.c .service-meter i,.design.c .stack-meter i{background:var(--acc-info)}
+.design.c .ticker:not(.ticker-quiet) li::after{background:var(--acc-info-lt);opacity:.9}
+.design.c .ticker-quiet li::after{background:var(--acc-info);opacity:.8}
+.design.c .brand-footer h3{color:var(--acc-action-lt)}
+.design.c .prose.steps h3::before,.design.c .svc .index,.design.c .step .index{color:var(--acc-info)}

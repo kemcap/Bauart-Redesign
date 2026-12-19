@@ -27,6 +27,8 @@ indexing: "noindex"
 
 {#- INTERNER FARBTEST: Kopie der Startseite mit Umschalter für eine dritte Akzentfarbe. Nicht verlinkt, noindex. Nach der Entscheidung löschen. -#}
 <style>
+.farbtest[data-accent="o"]{--acc:#465b48;--acc-lt:#f5e0b9;--info:#343b31;--tick:#465b48;--tick-dot:#fff2d4}
+.farbtest[data-accent="o"] .kicker:not(.hero .kicker){color:#343b31}
 .farbtest[data-accent="a"]{--acc:#9c4a2c;--acc-lt:#e8a27f;--info:#9c4a2c;--tick:#9c4a2c}
 .farbtest[data-accent="b"]{--acc:#8f6a1e;--acc-lt:#d9b25a;--info:#8f6a1e;--tick:#8f6a1e}
 .farbtest[data-accent="c"]{--acc:#2f5d73;--acc-lt:#9cc3d3;--info:#2f5d73;--tick:#2f5d73}
@@ -34,10 +36,10 @@ indexing: "noindex"
 .farbtest[data-accent="d"]{--acc:#9c4a2c;--acc-lt:#e8a27f;--info:#2f5d73;--tick:#465b48;--tick-dot:#9cc3d3}
 .farbtest[data-accent] .head .btn,.farbtest[data-accent] .hero .actions .btn:not(.outline),.farbtest[data-accent] .contact .btn{background:var(--acc);border-color:var(--acc);color:#fff}
 .farbtest[data-accent] .kicker:not(.hero .kicker){color:var(--acc)}
-.farbtest[data-accent] .intro-c span,.farbtest[data-accent] .facts b,.farbtest[data-accent] .service-meter span,.farbtest[data-accent] .stack-labels button[aria-current="true"] span{color:var(--info)}
+.farbtest[data-accent] .svc .index,.farbtest[data-accent] .intro-c span,.farbtest[data-accent] .facts b,.farbtest[data-accent] .service-meter span,.farbtest[data-accent] .stack-labels button[aria-current="true"] span{color:var(--info)}
 .farbtest[data-accent] .service-meter i,.farbtest[data-accent] .stack-meter i{background:var(--info)}
 .farbtest[data-accent] .ticker:not(.ticker-quiet){background:var(--tick);border-bottom-color:var(--tick)}
-.farbtest[data-accent="d"] .ticker:not(.ticker-quiet) li::after{background:var(--tick-dot);opacity:.9}
+.farbtest[data-accent="d"] .ticker:not(.ticker-quiet) li::after,.farbtest[data-accent="o"] .ticker:not(.ticker-quiet) li::after{background:var(--tick-dot);opacity:.9}
 .farbtest[data-accent] .ticker-quiet li::after{background:var(--info);opacity:.8}
 .farbtest[data-accent] .brand-footer h3{color:var(--acc-lt)}
 .ft-switch{position:fixed;left:16px;bottom:16px;z-index:200;display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:#faf7f1;border:1px solid #c8c5b9;padding:8px 10px;box-shadow:0 8px 24px rgba(0,0,0,.12);font:600 12px Arial,sans-serif;max-width:calc(100vw - 32px)}
@@ -46,7 +48,7 @@ indexing: "noindex"
 .ft-switch i{width:14px;height:14px;display:inline-block}
 </style>
 <div class="ft-switch" role="group" aria-label="Akzentfarbe testen"><span>Akzent:</span>
-<button type="button" data-ft="" aria-pressed="false"><i style="background:#465b48"></i>Original</button>
+<button type="button" data-ft="o" aria-pressed="false"><i style="background:#465b48"></i>Original</button>
 <button type="button" data-ft="a" aria-pressed="true"><i style="background:#9c4a2c"></i>A Terrakotta</button>
 <button type="button" data-ft="b" aria-pressed="false"><i style="background:#8f6a1e"></i>B Ocker</button>
 <button type="button" data-ft="c" aria-pressed="false"><i style="background:#2f5d73"></i>C Petrol</button>
