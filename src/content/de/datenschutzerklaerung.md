@@ -6,7 +6,7 @@ translationKey: "privacy"
 permalink: "/datenschutzerklaerung/"
 indexing: "noindex"
 heading: "Datenschutzerklärung"
-releaseBlocker: "Fast fertig, Stand 19.12.2026, beschreibt die neue Website (statisch, Google Analytics nur nach Einwilligung). Mit der alten Erklärung abgeglichen: dort steht nichts, was hier fehlt. Offen sind nur die mit [PLATZHALTER] markierten Angaben (Datenschutzbeauftragter, Hosting-Vertragspartner und AV-Vertrag, Log-Speicherdauer, GA4-Speicherdauer, Google-Bedingungen). Ersetzt keine Rechtsberatung."
+releaseBlocker: "Fast fertig, Stand 19.12.2026, beschreibt die neue Website (statisch, Google Analytics nur nach Einwilligung). Mit der alten Erklärung abgeglichen: dort steht nichts, was hier fehlt. Offen sind nur die mit [PLATZHALTER] markierten Angaben (Datenschutzbeauftragter, Hosting-Vertragspartner und AV-Vertrag, Log-Speicherdauer). Ersetzt keine Rechtsberatung."
 heroAsset: "paper"
 legal: true
 crumbs: [{ "label": "Datenschutzerklärung" }]
@@ -55,9 +55,9 @@ Nur wenn Sie einwilligen, nutzen wir Google Analytics 4, einen Webanalysedienst 
 
 **Rechtsgrundlage** ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG). Sie können sie jederzeit mit Wirkung für die Zukunft über „Cookie-Einstellungen“ widerrufen; dabei löschen wir die Analyse-Cookies in Ihrem Browser.
 
-**Speicherdauer:** Google speichert die Analysedaten [PLATZHALTER: Aufbewahrungsdauer in GA4, z. B. 14 Monate] und löscht sie danach automatisch.
+**Speicherdauer:** Google speichert die Analysedaten 14 Monate und löscht sie danach automatisch.
 
-**Übermittlung in die USA:** Google kann Daten auch an Google LLC in den USA übermitteln. Google LLC ist unter dem EU-US Data Privacy Framework zertifiziert; die EU-Kommission hat dafür ein angemessenes Datenschutzniveau festgestellt (Art. 45 DSGVO). Ergänzend gelten die Standardvertragsklauseln der EU-Kommission. Mit Google besteht ein Vertrag zur Auftragsverarbeitung. [PLATZHALTER: bitte bestätigen, dass die Google-Datenverarbeitungsbedingungen in GA4 akzeptiert sind]
+**Übermittlung in die USA:** Google kann Daten auch an Google LLC in den USA übermitteln. Google LLC ist unter dem EU-US Data Privacy Framework zertifiziert; die EU-Kommission hat dafür ein angemessenes Datenschutzniveau festgestellt (Art. 45 DSGVO). Ergänzend gelten die Standardvertragsklauseln der EU-Kommission. Mit Google besteht ein Vertrag zur Auftragsverarbeitung.
 
 Weitere Informationen: [Datenschutzerklärung von Google](https://policies.google.com/privacy).
 

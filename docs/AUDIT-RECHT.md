@@ -58,7 +58,7 @@ Korrigiert (Technik): Die Prüfung vor dem Livegang (`scripts/check.mjs`) erkann
 | Hosting, Server-Logs, Auftragsverarbeitung | **3 Platzhalter** (Vertragspartner, AV-Vertrag, Speicherdauer) |
 | TLS-Verschlüsselung | vorhanden |
 | Einwilligung, lokaler Speicher (§ 25 TDDDG) | vorhanden |
-| Google Analytics 4 inkl. Rechtsgrundlage, Widerruf, USA/DPF | vorhanden; **Mess-ID, Aufbewahrung, Google-Bedingungen offen** |
+| Google Analytics 4 inkl. Rechtsgrundlage, Widerruf, USA/DPF | vorhanden; Mess-ID, Aufbewahrung (14 Monate), Google-Bedingungen erledigt 19.12.; offen: Rollenfrage, da Google-Konto auf CreAid Media läuft |
 | Google Search Console | vorhanden |
 | Kontakt per E-Mail/Telefon | vorhanden |
 | Kontaktformular | **Übertragungsweg fehlt, Feldliste veraltet** (Punkt 1) |
