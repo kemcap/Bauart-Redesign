@@ -14,6 +14,8 @@ Status: **offen** · **in Arbeit** · **wartet auf Angabe** · **erledigt**
 | Kontaktformular | Versandweg festlegen (Dienst oder eigenes Backend), Spam-Schutz, Bestätigung nach Versand, Empfängeradresse; danach optionaler Foto-Upload; Datenschutz um den Versandweg ergänzen | offen |
 | Cloudflare | DNS/Proxy einrichten, danach Cache-Header und Ladezeiten neu messen, Konflikte mit one.com-Varnish prüfen | offen |
 | Google Analytics 4 | Mess-ID (`G-…`) in `src/modules/consent/config.json` eintragen, Aufbewahrungsdauer festlegen, Google-Auftragsverarbeitung bestätigen | wartet auf Angabe |
+| Google-Unternehmensprofil | Neue Website-URL im Profil eintragen (Profilverwaltung bei BAUART) | offen |
+| Strukturierte Daten | LocalBusiness nur mit gesicherten Angaben (Name, Adresse, Telefon, Öffnungszeiten erst nach Bestätigung); im SEO-Audit prüfen | offen |
 | Google-Bewertungen | Täglicher Abgleich per GitHub-Workflow; Weg klären (Business-Profile-API = alle Bewertungen, braucht Profilzugriff; Places-API = nur 5). Frage an BAUART, wer das Profil verwaltet | offen |
 
 ## Inhalte und Recht
@@ -29,10 +31,17 @@ Status: **offen** · **in Arbeit** · **wartet auf Angabe** · **erledigt**
 
 | Punkt | Was zu tun ist | Status |
 |---|---|---|
-| Alt-WordPress | Vorher Backup; WordPress nach `/alt/` verschieben und auf noindex setzen (läuft nicht ohne Konfiguration im Unterordner) | offen |
+| Alt-WordPress | Vollständiges Backup (Dateien + Datenbank) und Rückweg-Plan vorher; dann WordPress nach `/alt/` verschieben und auf noindex setzen (läuft nicht ohne Konfiguration im Unterordner) | offen |
+| www/https | Eine Adresse festlegen (www oder ohne), die andere per 301 umleiten, https erzwingen; mit Cloudflare abstimmen | offen |
+| 404-Seite | Eigene Seite im Design, `ErrorDocument 404` in `.htaccess`; Link auf Immobilienwirtschaft ergänzt | erledigt (auf echter Domain prüfen) |
+| Favicon und App-Symbol | Aus dem Logo-Zeichen: favicon.ico, favicon.png, apple-touch-icon.png | erledigt |
+| Social-Vorschau | og:title/description/image (1200 px aus dem Seitenbild), twitter:card; nach Livegang mit Facebook-/LinkedIn-Debugger prüfen | erledigt (Prüfung nach Livegang) |
+| Kontakt auf dem Handy | tel:/mailto:-Links überall; Anruf-Knopf im Kopf auf dem Handy | erledigt |
 | 301-Weiterleitungen | Alle alten URLs dauerhaft weiterleiten (`src/_data/redirects.json`), nach Livegang stichprobenartig prüfen | in Arbeit (angelegt, Prüfung nach Livegang) |
 | Cache-Header | Auf der echten Domain prüfen; Bilder auf 1 Jahr Cache (Entscheidung offen) | offen |
 | CI-Sperre geschützte Pfade | Vor Merge nach main wieder scharf schalten oder bewusst so lassen | offen |
 | Produktions-Build | `SITE_ENV=production npm run check` muss ohne Fehler durchlaufen (indexierbar, Tracking aktiv) | offen |
-| Audits | SEO- und UI/UX-Audit, PageSpeed mobil/desktop | offen |
+| UI/UX-Audit | Desktop und Handy: Hierarchie, Lesbarkeit, Abstände, Kontraste, Tastaturfokus, Alt-Texte, Navigation, Formulare, Animationen; Korrektur direkt (Bericht docs/AUDIT-UIUX.md) | offen |
+| SEO-Audit und Optimierung | Nach dem UI/UX-Audit: Titles/Descriptions, Überschriften, interne Links, strukturierte Daten, Sitemap/robots, Weiterleitungen, Bilder/Alt-Texte, Ladezeit/Core Web Vitals, Ortsbezug auf Leistungsseiten, Kannibalisierung; Korrektur direkt | offen |
+| Monitoring nach Livegang | Erste Wochen: Search-Console-Fehler, Weiterleitungen stichprobenartig, Rankings der wichtigsten Seiten | offen |
 | Merge PR #1 | Nur mit Kemals Freigabe | offen |

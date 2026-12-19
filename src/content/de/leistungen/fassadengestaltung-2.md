@@ -1,15 +1,24 @@
 ---
-title: "Fassadengestaltung – BAUART"
-description: "Gestalten Sie Ihre Fassade neu: Entdecken Sie moderne Ideen für eine gelungene Fassadengestaltung und setzen Sie Akzente."
+title: "Fassadenanstrich & Fassadengestaltung in Gummersbach | BAUART"
+description: "Fassadenanstrich und Fassadengestaltung in Gummersbach und im Oberbergischen Kreis: Reinigung, Untergrundvorbereitung, abgestimmte Beschichtung und Beratung zur Farbgestaltung."
 lang: "de"
 translationKey: "service-fassadengestaltung"
 permalink: "/fassadengestaltung-2/"
 indexing: "index"
-heading: "Fassadengestaltung"
+heading: "Fassadenanstrich und Fassadengestaltung"
+lead: "Wir erneuern die Beschichtung Ihrer Fassade, beraten zur Farbgestaltung und stimmen Reinigung, Untergrundvorbereitung und Anstrich auf den Zustand Ihres Gebäudes ab – in Gummersbach und im Oberbergischen Kreis."
 heroImage: "/assets/images/uploads/2023/02/fassadengestaltung-pinsel-fassade.jpg"
 serviceKey: "fassadengestaltung"
 order: 6
 ---
+*Fassadenanstrich*
+
+## Neue Farbe. Neuer Charakter. Ihre Fassade in besten Händen.
+
+Ob klassisches Einfamilienhaus oder charaktervolles Fachwerkhaus – wir bringen Ihre Fassade wieder zur Geltung. Mit fachgerechter Untergrundvorbereitung, abgestimmten Beschichtungssystemen und individueller Farbgestaltung verbinden wir Optik und Schutz.
+
+<p><a class="btn" href="#d1-kontakt">Fassadenanstrich anfragen <span aria-hidden="true">↗</span></a></p>
+
 *So wird's gemacht*
 
 ## Fassadengestaltung

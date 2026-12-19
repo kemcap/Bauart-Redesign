@@ -200,3 +200,14 @@
 .design .section.text-section > .section-title{position:sticky;top:110px;margin:0}
 .design .section.text-section > .prose{max-width:72ch}
 @container(max-width:850px){.design .section.text-section{display:block}.design .section.text-section > .section-title{position:static;margin-bottom:23px}}
+/* Kontaktformular: Kundentyp als Auswahl (Briefing) */
+.design .form fieldset.form-choice{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;min-width:0}
+.design .form fieldset.form-choice legend{font-size:12px;font-weight:bold;padding:0;margin-right:6px;float:left}
+.design .form fieldset.form-choice label{display:inline-flex;align-items:center;gap:8px;font-weight:400;font-size:14px;cursor:pointer}
+.design .form fieldset.form-choice input{width:18px;height:18px;margin:0;accent-color:var(--acc-action,#9c4a2c)}
+.design .prose p>.btn{margin-top:8px}
+.design.c .prose .btn{background:var(--acc-action);border-color:var(--acc-action);color:#fff}
+.design .prose a.btn,.design .prose a.btn span{text-decoration:none}
+/* Handy: Anruf-Knopf direkt im Kopf (Livegang-Checkliste) */
+.design .head-call{display:none}
+@container(max-width:600px){.design .head .head-call{display:inline-flex;align-items:center;margin-left:auto;margin-right:10px;min-height:40px;padding:8px 14px;background:var(--acc-action,#9c4a2c);color:#fff;font:700 13px/1 Arial,Helvetica,sans-serif;letter-spacing:.02em}}

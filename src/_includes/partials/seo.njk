@@ -9,10 +9,14 @@
 <meta property="og:title" content="{{ heading or title }}">
 <meta property="og:description" content="{{ description }}">
 <meta property="og:url" content="{{ canonical }}">
-{%- set ogSrc = image or ('/assets/images/design/' + (heroAsset or 'wall') + '.webp') %}
+{%- set ogSrc = image or heroImage or ('/assets/images/design/' + (heroAsset or 'wall') + '.webp') %}
 <meta property="og:image" content="{{ ogSrc | ogImage | absoluteUrl }}">
+<meta property="og:image:alt" content="{{ heading or title }}">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" type="application/rss+xml" title="{{ 'nav.blog' | t }} – {{ organization.name }}" href="/feed.xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 {%- if siteEnv == "production" and ("consent" | moduleActive(modules)) and page.url == "/" %}
 <meta name="google-site-verification" content="{{ moduleConfig['consent'].searchConsoleToken }}">{% endif %}
 {%- if page.url == '/' %}
