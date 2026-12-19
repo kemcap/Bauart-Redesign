@@ -29,9 +29,11 @@ def connect(host):
 
 src, target = sys.argv[1], sys.argv[2].strip().rstrip("/")
 check_only = "--nur-pruefen" in sys.argv
-# Sicherung: nur ein einfacher Ordnername im Login-Verzeichnis, nie in oder unter den Webordnern.
-if not re.fullmatch(r"[a-z0-9][a-z0-9-]{2,40}", target) or target.startswith("webroots"):
-    sys.exit(f"Abbruch: Ziel {target!r} ist nicht erlaubt (nur Ordnername außerhalb von webroots/).")
+# Sicherung: nur ein eigener Ordner direkt in webroots/ (dort sieht ihn PHP), nie in webroots/www (Live-Seite).
+# Das Login-Verzeichnis selbst ist für PHP auf one.com nicht lesbar (Diagnose 19.12.).
+if not re.fullmatch(r"webroots/[a-z0-9][a-z0-9-]{2,40}", target) or target.startswith("webroots/www"):
+    sys.exit(f"Abbruch: Ziel {target!r} ist nicht erlaubt (nur webroots/<eigener-ordner>, nie webroots/www).")
+OLD_HOME_DIR = "bauart-kontakt-privat"  # erster Versuch im Login-Verzeichnis, wird aufgeräumt
 
 def php_str(v: str) -> str:
     return "'" + v.replace("\\", "\\\\").replace("'", "\\'") + "'"
@@ -89,11 +91,11 @@ if check_only:
     sf.close(); t.close()
     sys.exit(0)
 
-if "--diagnose" in sys.argv:
+def diagnose():
     # Einmalige Prüfung, was PHP auf dem Webserver sieht; Datei wird sofort wieder gelöscht.
     import urllib.request
     name = f"diag-{secrets.token_hex(8)}.php"
-    probe = "<?php header('Content-Type: text/plain'); $p=" + php_str(absolute) + ";" + """
+    probe = "<?php header('Content-Type: text/plain'); $p=dirname(__DIR__,3)." + php_str("/" + posixpath.basename(target)) + ";" + """
 echo 'php=',PHP_VERSION,"\n";
 echo 'open_basedir=',ini_get('open_basedir')?:'-',"\n";
 echo 'dir=',realpath(__DIR__),"\n";
@@ -109,6 +111,9 @@ echo 'home_guess_exists=',var_export(@is_dir(dirname(realpath(__DIR__),4)),true)
         print(urllib.request.urlopen(f"https://www.bauart-nrw.de/redesign/api/{name}", timeout=20).read().decode())
     finally:
         sf.remove(f"webroots/www/redesign/api/{name}")
+
+if "--diagnose" in sys.argv:
+    diagnose()
     sf.close(); t.close()
     sys.exit(0)
 
@@ -122,10 +127,13 @@ def ensure_dir(d):
         try:
             sf.stat(sub)
         except IOError:
-            sf.mkdir(sub, 0o700)
+            sf.mkdir(sub, 0o755)
         made.add(sub)
 
 ensure_dir(target)
+# Zweite Sperre neben der Lage außerhalb von webroots/www: Apache liefert hier nichts aus.
+with sf.open(f"{target}/.htaccess", "w") as fh:
+    fh.write("Require all denied\n")
 for rel in files:
     ensure_dir(posixpath.dirname(f"{target}/{rel}"))
     sf.put(os.path.join(src, rel), f"{target}/{rel}")
@@ -140,7 +148,23 @@ try:
 except IOError:
     sf.mkdir(f"{web}/api")
 with sf.open(f"{web}/api/.kontakt-pfad.php", "w") as fh:
-    fh.write("<?php return " + php_str(absolute) + ";\n")
+    # Relativ zum Einstieg webroots/www/redesign/api: drei Ebenen hoch = webroots/
+    fh.write("<?php return dirname(__DIR__, 3) . " + php_str("/" + posixpath.basename(target)) + ";\n")
 print(f"Zeiger geschrieben: {web}/api/.kontakt-pfad.php")
+def rmtree(d):
+    for e in sf.listdir_attr(d):
+        p = f"{d}/{e.filename}"
+        if e.st_mode is not None and (e.st_mode & 0o170000) == 0o040000:
+            rmtree(p)
+        else:
+            sf.remove(p)
+    sf.rmdir(d)
+try:
+    sf.stat(OLD_HOME_DIR)
+    rmtree(OLD_HOME_DIR)
+    print(f"Alten Ordner {OLD_HOME_DIR} im Login-Verzeichnis entfernt")
+except IOError:
+    pass
+diagnose()
 print(f"Installiert: {len(files)} Dateien + config.php nach {absolute} (Versand {'an' if env.get('CONTACT_ENABLED') == 'true' else 'aus'})")
 sf.close(); t.close()
