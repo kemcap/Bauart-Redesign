@@ -12,6 +12,21 @@ Aufruf:   python3 scripts/deploy/contact-install.py backend/contact bauart-konta
 import base64, hashlib, os, posixpath, re, secrets, sys
 import paramiko
 
+def connect(host):
+    # Nur IPv4: GitHub-Runner haben kein IPv6, sonst schlägt die Verbindung zeitweise mit "Network is unreachable" fehl.
+    import socket, time
+    last = None
+    for attempt in range(4):
+        try:
+            addr = socket.getaddrinfo(host, 22, socket.AF_INET, socket.SOCK_STREAM)[0][4]
+            sock = socket.create_connection(addr, timeout=20)
+            return paramiko.Transport(sock)
+        except OSError as e:
+            last = e
+            time.sleep(5 * (attempt + 1))
+    raise SystemExit(f"Abbruch: keine Verbindung zum Server ({last})")
+
+
 src, target = sys.argv[1], sys.argv[2].strip().rstrip("/")
 check_only = "--nur-pruefen" in sys.argv
 # Sicherung: nur ein einfacher Ordnername im Login-Verzeichnis, nie in oder unter den Webordnern.
@@ -56,7 +71,7 @@ for dirpath, _, names in os.walk(os.path.join(src, "vendor")):
 if not check_only and not any(f == "vendor/autoload.php" for f in files):
     sys.exit("Abbruch: vendor/autoload.php fehlt (vorher composer install).")
 
-t = paramiko.Transport((env["SFTP_HOST"].strip(), 22))
+t = connect(env["SFTP_HOST"].strip())
 t.connect()
 key = t.get_remote_server_key()
 fp = "SHA256:" + base64.b64encode(hashlib.sha256(key.asbytes()).digest()).decode().rstrip("=")

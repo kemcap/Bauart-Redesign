@@ -8,6 +8,21 @@ Aufruf: python3 scripts/deploy/sftp-sync.py dist webroots/www/redesign
 import base64, hashlib, json, os, posixpath, sys
 import paramiko
 
+def connect(host):
+    # Nur IPv4: GitHub-Runner haben kein IPv6, sonst schlägt die Verbindung zeitweise mit "Network is unreachable" fehl.
+    import socket, time
+    last = None
+    for attempt in range(4):
+        try:
+            addr = socket.getaddrinfo(host, 22, socket.AF_INET, socket.SOCK_STREAM)[0][4]
+            sock = socket.create_connection(addr, timeout=20)
+            return paramiko.Transport(sock)
+        except OSError as e:
+            last = e
+            time.sleep(5 * (attempt + 1))
+    raise SystemExit(f"Abbruch: keine Verbindung zum Server ({last})")
+
+
 MANIFEST = ".deploy-manifest.json"
 src, target = sys.argv[1], sys.argv[2].rstrip("/")
 # Sicherung: nur der Vorschau-Ordner ist erlaubt, nie die Wurzel der Live-Seite.
@@ -22,7 +37,7 @@ for dirpath, _, files in os.walk(src):
         with open(p, "rb") as fh:
             local[rel] = hashlib.sha256(fh.read()).hexdigest()
 
-t = paramiko.Transport((os.environ["SFTP_HOST"].strip(), 22))
+t = connect(os.environ["SFTP_HOST"].strip())
 t.connect()
 # Server-Schlüssel prüfen, bevor das Passwort gesendet wird (Schutz gegen untergeschobene Server).
 # SFTP_HOSTKEY = Fingerabdruck "SHA256:…"; ist er nicht gesetzt, wird er nur angezeigt.
