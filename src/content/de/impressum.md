@@ -6,7 +6,7 @@ translationKey: "imprint"
 permalink: "/impressum/"
 indexing: "noindex"
 heading: "Impressum"
-releaseBlocker: "Fast fertig, Stand 19.12.2026. Offen sind nur die mit [PLATZHALTER] markierten Angaben (Handelsregister, Geltungsraum der Versicherung, Verantwortlicher für die Ratgeber-Inhalte). Ersetzt keine Rechtsberatung."
+releaseBlocker: "Fast fertig, Stand 19.12.2026. Alle Angaben der alten Seite sind übernommen. Offen sind nur die mit [PLATZHALTER] markierten Angaben, die auch die alte Seite nicht hatte (Handelsregister, Geltungsraum der Versicherung, Verantwortlicher nach MStV). Ersetzt keine Rechtsberatung."
 heroAsset: "paper"
 legal: true
 crumbs: [{ "label": "Impressum" }]
@@ -17,8 +17,8 @@ Angaben gemäß § 5 Digitale-Dienste-Gesetz (DDG)
 {{ organization.street }}  
 {{ organization.postalCode }} {{ organization.city }}
 
-**Vertreten durch die Geschäftsführer:**  
-Ramazan Yorulmaz & Ali Yorulmaz [PLATZHALTER: bitte bestätigen, dass beide Geschäftsführer sind]
+**Vertreten durch:**  
+Ramazan Yorulmaz & Ali Yorulmaz
 
 ## Registereintrag
 

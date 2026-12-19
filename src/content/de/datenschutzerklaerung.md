@@ -6,7 +6,7 @@ translationKey: "privacy"
 permalink: "/datenschutzerklaerung/"
 indexing: "noindex"
 heading: "Datenschutzerklärung"
-releaseBlocker: "Fast fertig, Stand 19.12.2026, beschreibt die neue Website (statisch, Google Analytics nur nach Einwilligung). Offen sind nur die mit [PLATZHALTER] markierten Angaben (Hosting-Vertragspartner, Log-Speicherdauer, Formular-Weg, GA4-ID und -Speicherdauer). Ersetzt keine Rechtsberatung."
+releaseBlocker: "Fast fertig, Stand 19.12.2026, beschreibt die neue Website (statisch, Google Analytics nur nach Einwilligung). Mit der alten Erklärung abgeglichen: dort steht nichts, was hier fehlt. Offen sind nur die mit [PLATZHALTER] markierten Angaben (Datenschutzbeauftragter, Hosting-Vertragspartner und AV-Vertrag, Log-Speicherdauer, GA4-Speicherdauer, Google-Bedingungen). Ersetzt keine Rechtsberatung."
 heroAsset: "paper"
 legal: true
 crumbs: [{ "label": "Datenschutzerklärung" }]
