@@ -10,4 +10,5 @@
 - **Alte Meta-Angaben** nennen teils Bergneustadt als Ort; korrekte Ortsangabe bestätigen (K9).
 - **Leistungsseiten Fliesen und Putz** enthalten kopierte Zwischenüberschriften aus anderen Leistungen; Texte prüfen (K9).
 - **Kennzahlen „Über uns“** (Projekte, Jahre) nur mit belegten Zahlen wieder aufnehmen (K9).
+- **CI-Sperre geschützte Pfade** läuft für die Vorschau nur als Hinweis (continue-on-error). Vor dem Merge nach main wieder scharf schalten oder bewusst so entscheiden (K10).
 - **Nach dem Livegang**: Sitemap in der Google Search Console einreichen, Weiterleitungen stichprobenartig prüfen (U8).
