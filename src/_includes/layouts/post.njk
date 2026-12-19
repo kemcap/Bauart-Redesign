@@ -1,7 +1,7 @@
 ---
 layout: layouts/base.njk
 ---
-{%- set svc = services | serviceForTopics(categories) -%}
+{%- set svc = services | serviceForTopics(categories, collections.posts, heading or title) -%}
 {% include "partials/page-hero.njk" %}
 <section class="section"><div class="article-wrap"><div class="article">
 <p class="meta">{{ date | dateDe }}{% if updated and updated != date %} · {{ 'blog.updated' | t }} {{ updated | dateDe }}{% endif %}{% if readingTime %} · {{ 'blog.readingTime' | t({ min: readingTime }) }}{% endif %}</p>

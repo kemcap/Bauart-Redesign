@@ -9,6 +9,9 @@
       "Kernsanierung",
       "kosten kernsanierung",
       "Sanierung"
+    ],
+    "titleWords": [
+      "Kernsan"
     ]
   },
   {
@@ -20,6 +23,10 @@
     "topics": [
       "Malerarbeiten",
       "Maler"
+    ],
+    "titleWords": [
+      "Maler",
+      "Spachtel"
     ]
   },
   {
@@ -30,6 +37,9 @@
     "href": "/tapezieren/",
     "topics": [
       "Tapezieren"
+    ],
+    "titleWords": [
+      "Tapez"
     ]
   },
   {
@@ -40,6 +50,10 @@
     "href": "/akustik-trockenbau/",
     "topics": [
       "Innenausbau"
+    ],
+    "titleWords": [
+      "Trockenbau",
+      "Akustik"
     ]
   },
   {
@@ -50,6 +64,9 @@
     "href": "/bodenlegen/",
     "topics": [
       "Bodenlegen"
+    ],
+    "titleWords": [
+      "Boden"
     ]
   },
   {
@@ -61,6 +78,10 @@
     "topics": [
       "Förderung",
       "Sanierung"
+    ],
+    "titleWords": [
+      "Wärmedämmung",
+      "Dämmung"
     ]
   },
   {
@@ -81,6 +102,9 @@
     "href": "/innenaussenputz/",
     "topics": [
       "Putzarbeiten"
+    ],
+    "titleWords": [
+      "Putz"
     ]
   },
   {
@@ -91,6 +115,11 @@
     "href": "/fliesen-verlegung/",
     "topics": [
       "Renovierung"
+    ],
+    "titleWords": [
+      "Fliesen",
+      "Badumbau",
+      "Bad "
     ]
   },
   {
@@ -101,6 +130,9 @@
     "href": "/wasserschadensanierung/",
     "topics": [
       "Sanierung"
+    ],
+    "titleWords": [
+      "Wasserschaden"
     ]
   }
 ]

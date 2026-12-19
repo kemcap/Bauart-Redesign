@@ -211,3 +211,24 @@
 /* Handy: Anruf-Knopf direkt im Kopf (Livegang-Checkliste) */
 .design .head-call{display:none}
 @container(max-width:600px){.design .head .head-call{display:inline-flex;align-items:center;margin-left:auto;margin-right:10px;min-height:40px;padding:8px 14px;background:var(--acc-action,#9c4a2c);color:#fff;font:700 13px/1 Arial,Helvetica,sans-serif;letter-spacing:.02em}}
+/* ---- UI/UX-Audit 19.12. ---- */
+/* Knöpfe nie unterstrichen (Fließtext-Linkregel griff auf .btn durch) */
+.design .btn,.design .btn *{text-decoration:none}
+/* Formular: normale Schrift in Feldern, ab 16 px auf dem Handy kein Auto-Zoom (iOS) */
+.design .form input,.design .form select,.design .form textarea{font-weight:400;font-size:15px}
+.design .form ::placeholder{font-weight:400;color:#6b7068}
+@container(max-width:600px){.design .form input,.design .form select,.design .form textarea{font-size:16px}}
+@container(max-width:480px){.design .form,.design.c .closing-screen .form{grid-template-columns:1fr}}
+/* Trefferflächen auf dem Handy (WCAG 2.5.8): Brotkrumen, Rechtslinks, Kontaktzeilen, Themenfilter */
+.crumbs a{display:inline-block;padding:6px 0}
+.design .brand-footer .footer-privacy{display:inline-block;padding:5px 0}
+.design .contact-lines a{display:inline-block;padding:4px 0}
+.design .topic-bar a{display:inline-flex;align-items:center;min-height:32px}
+/* Kleinste Schriften auf 11–12 px angehoben */
+.design .intro-c span{font-size:11px}
+@container(max-width:600px){.design .brand-footer h3{font-size:11px}.design .brand-footer .footer-bottom,.design.c .closing-screen .footer-bottom{font-size:12px}.design .brand-footer .footer-bottom a{display:inline-block;padding:4px 0}}
+.design .crumbs a{display:inline-block;padding:7px 0;line-height:1.2}
+@container(max-width:600px){.design.c .closing-screen .brand-footer h3{font-size:11px}.design .brand-footer .footer-contact a{padding:3px 0}.design .review-summary a{display:inline-block;padding:3px 0}}
+@container(min-width:601px){.design.c .closing-screen .form input,.design.c .closing-screen .form select,.design.c .closing-screen .form textarea{font-size:14px;padding-top:8px;padding-bottom:8px}}
+@container(min-width:601px){.design.c .closing-screen .form textarea{min-height:56px;height:56px}}
+.design .topic-links a{display:inline-flex;align-items:center;min-height:32px}

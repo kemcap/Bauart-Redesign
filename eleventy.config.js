@@ -175,7 +175,18 @@ export default function (eleventyConfig) {
       return { kicker, heading, body: rest.trim(), image: imgs[0] || "", hasSteps: /<h3[ >]/.test(rest) };
     }).filter((s) => s.heading || s.body || s.image);
   });
-  eleventyConfig.addFilter("serviceForTopics", (services, cats) => (services || []).find((s) => (cats || []).some((c) => s.topics.includes(c))));
+  // Passende Leistung zu einem Beitrag: die spezifischste Kategorie gewinnt (die mit den wenigsten Beiträgen),
+  // damit Sammelthemen wie „Innenausbau“ nicht vor „Putzarbeiten“ greifen.
+  // Vorrang hat ein Leistungsbegriff im Titel (titleWords in services.json).
+  eleventyConfig.addFilter("serviceForTopics", (services, cats, posts, title) => {
+    const t = String(title || "").toLowerCase();
+    const byTitle = (services || []).find((x) => (x.titleWords || []).some((w) => t.includes(w.toLowerCase())));
+    if (byTitle) return byTitle;
+    const freq = (c) => (posts || []).filter((p) => (p.data.categories || []).includes(c)).length || 1;
+    const ranked = [...(cats || [])].map((c, i) => ({ c, f: freq(c), i })).sort((a, b) => a.f - b.f || a.i - b.i);
+    for (const { c } of ranked) { const s = (services || []).find((x) => x.topics.includes(c)); if (s) return s; }
+    return undefined;
+  });
   eleventyConfig.addFilter("serviceByKey", (services, key) => (services || []).find((s) => s.key === key));
   eleventyConfig.addFilter("year", (iso) => String(iso).slice(0, 4));
   eleventyConfig.addFilter("pluck", (arr, key) => (arr || []).map((x) => x[key]));

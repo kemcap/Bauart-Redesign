@@ -41,7 +41,7 @@ Status: **offen** · **in Arbeit** · **wartet auf Angabe** · **erledigt**
 | Cache-Header | Auf der echten Domain prüfen; Bilder auf 1 Jahr Cache (Entscheidung offen) | offen |
 | CI-Sperre geschützte Pfade | Vor Merge nach main wieder scharf schalten oder bewusst so lassen | offen |
 | Produktions-Build | `SITE_ENV=production npm run check` muss ohne Fehler durchlaufen (indexierbar, Tracking aktiv) | offen |
-| UI/UX-Audit | Desktop und Handy: Hierarchie, Lesbarkeit, Abstände, Kontraste, Tastaturfokus, Alt-Texte, Navigation, Formulare, Animationen; Korrektur direkt (Bericht docs/AUDIT-UIUX.md) | offen |
+| UI/UX-Audit | Desktop und Handy: Hierarchie, Lesbarkeit, Abstände, Kontraste, Tastaturfokus, Alt-Texte, Navigation, Formulare, Animationen; Korrektur direkt (Bericht docs/AUDIT-UIUX.md) | erledigt (7 Punkte zur Entscheidung im Bericht) |
 | SEO-Audit und Optimierung | Nach dem UI/UX-Audit: Titles/Descriptions, Überschriften, interne Links, strukturierte Daten, Sitemap/robots, Weiterleitungen, Bilder/Alt-Texte, Ladezeit/Core Web Vitals, Ortsbezug auf Leistungsseiten, Kannibalisierung; Korrektur direkt | offen |
 | Monitoring nach Livegang | Erste Wochen: Search-Console-Fehler, Weiterleitungen stichprobenartig, Rankings der wichtigsten Seiten | offen |
 | Merge PR #1 | Nur mit Kemals Freigabe | offen |
