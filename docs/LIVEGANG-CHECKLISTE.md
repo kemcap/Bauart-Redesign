@@ -10,7 +10,7 @@ Status: **offen** · **in Arbeit** · **wartet auf Angabe** · **erledigt**
 
 | Punkt | Was zu tun ist | Status |
 |---|---|---|
-| Search Console | Property für bauart-nrw.de anlegen, Verifizierungs-Code in `src/modules/consent/config.json` (`searchConsoleToken`) eintragen, nach Livegang Sitemap einreichen und Indexierung prüfen | wartet auf Angabe (Code) |
+| Search Console | Property https://www.bauart-nrw.de/ ist bestätigt (per Google Analytics). Zusätzlich Meta-Tag `google-site-verification` fest auf der Startseite eingebaut (Produktions-Build, unabhängig von der Cookie-Einwilligung), damit die Bestätigung nicht an GA hängt. Nach Livegang: Sitemap `https://www.bauart-nrw.de/sitemap.xml` einreichen, alte Yoast-Sitemaps entfernen, Indexierung und Weiterleitungen beobachten | in Arbeit (Bestätigung erledigt, Sitemap nach Livegang) |
 | Kontaktformular | Versandweg festlegen (Dienst oder eigenes Backend), serverseitige Prüfung, Spam-Schutz (Honeypot + Zeit), Anfragen-Limit, Bestätigung nach Versand, Empfängeradresse; danach optionaler Foto-Upload; Datenschutz um den Versandweg ergänzen | offen |
 | Cloudflare | DNS/Proxy einrichten, danach Cache-Header und Ladezeiten neu messen, Konflikte mit one.com-Varnish prüfen | offen |
 | Google Analytics 4 | Mess-ID `G-JEM2588XSC` eingetragen (Stream „Webseite“, Property 544520579; lädt nur in Produktion auf https://www.bauart-nrw.de nach Einwilligung). Offen: Aufbewahrungsdauer festlegen (z. B. 14 Monate, auch in der Datenschutzerklärung), Google-Auftragsverarbeitung bestätigen | in Arbeit (ID erledigt) |
