@@ -1,7 +1,7 @@
 # Kontaktformular: privaten Teil (config.php, vendor/) außerhalb der Webordner installieren.
 # Nur manuell starten (Actions → „Kontaktformular installieren“), erst nach Kemals Freigabe.
 # Benötigte Secrets: SFTP_HOST, SFTP_USER, SFTP_PASSWORD, CONTACT_SMTP_USER, CONTACT_SMTP_PASSWORD,
-# CONTACT_RECIPIENT, optional CONTACT_TURNSTILE_SECRET. Danach Repo-Variable CONTACT_PRIVATE_DIR setzen
+# CONTACT_RECIPIENT, optional CONTACT_TURNSTILE_SECRET (wirkt nur mit Repo-Variable CONTACT_TURNSTILE_SITEKEY). Danach Repo-Variable CONTACT_PRIVATE_DIR setzen
 # (Pfad steht im Protokoll) und in src/modules/contact-form/config.json "endpoint": "/api/contact.php" eintragen.
 name: Kontaktformular installieren
 
@@ -66,4 +66,5 @@ jobs:
           CONTACT_SMTP_PASSWORD: ${{ secrets.CONTACT_SMTP_PASSWORD }}
           CONTACT_RECIPIENT: ${{ secrets.CONTACT_RECIPIENT }}
           CONTACT_TURNSTILE_SECRET: ${{ secrets.CONTACT_TURNSTILE_SECRET }}
+          CONTACT_TURNSTILE_SITEKEY: ${{ vars.CONTACT_TURNSTILE_SITEKEY }}
           CONTACT_ENABLED: ${{ steps.auftrag.outputs.versand == 'true' && 'true' || 'false' }}

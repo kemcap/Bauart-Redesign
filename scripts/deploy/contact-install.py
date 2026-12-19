@@ -46,7 +46,12 @@ for k in ("CONTACT_SMTP_USER", "CONTACT_RECIPIENT"):
         sys.exit(f"Abbruch: {k} fehlt oder ist keine E-Mail-Adresse.")
 if not check_only and not env.get("CONTACT_SMTP_PASSWORD"):
     sys.exit("Abbruch: CONTACT_SMTP_PASSWORD fehlt.")
-turnstile = env.get("CONTACT_TURNSTILE_SECRET", "")
+turnstile = env.get("CONTACT_TURNSTILE_SECRET", "").strip()
+# Pflicht nur, wenn auch der Site-Key gesetzt ist: sonst fehlt das Widget im Formular und jede Anfrage scheitert.
+if turnstile and not env.get("CONTACT_TURNSTILE_SITEKEY", "").strip():
+    print("Hinweis: CONTACT_TURNSTILE_SECRET ist gesetzt, aber die Variable CONTACT_TURNSTILE_SITEKEY fehlt. Turnstile bleibt aus.")
+    turnstile = ""
+print("Turnstile:", "an" if turnstile else "aus")
 config = f"""<?php
 declare(strict_types=1);
 // Erzeugt von scripts/deploy/contact-install.py – nicht von Hand ändern, nicht ins Repo.
@@ -60,7 +65,7 @@ return [
     'recipient' => {php_str(env.get('CONTACT_RECIPIENT', '').strip())},
     'turnstile_required' => {'true' if turnstile else 'false'},
     'turnstile_secret' => {php_str(turnstile)},
-    'turnstile_hostnames' => ['www.bauart-nrw.de'],
+    'turnstile_hostnames' => ['www.bauart-nrw.de', 'bauart-nrw.de'],
     'rate_secret' => {php_str(secrets.token_hex(32))},
 ];
 """

@@ -47,6 +47,12 @@ for (const name of fs.readdirSync(path.join(root, "src/modules"))) {
   modules[name] = manifest;
   const cfgPath = `src/modules/${name}/config.json`;
   const cfg = fs.existsSync(path.join(root, cfgPath)) ? readJson(cfgPath) : {};
+  // Turnstile-Site-Key (öffentlich) kann aus der Repo-Variable CONTACT_TURNSTILE_SITEKEY kommen.
+  const tsKey = (process.env.CONTACT_TURNSTILE_SITEKEY || "").trim();
+  if (name === "contact-form" && tsKey) {
+    if (!/^[0-9A-Za-z_-]{10,100}$/.test(tsKey)) throw new Error("CONTACT_TURNSTILE_SITEKEY hat kein gültiges Format.");
+    cfg.turnstileSitekey = tsKey;
+  }
   if (manifest.dataSchema) validate(manifest.dataSchema, cfg, cfgPath);
   moduleConfig[name] = cfg;
 }

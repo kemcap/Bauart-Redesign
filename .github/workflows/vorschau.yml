@@ -30,6 +30,7 @@ jobs:
         env:
           PATH_PREFIX: /redesign/
           CONTACT_PRIVATE_DIR: ${{ vars.CONTACT_PRIVATE_DIR }}
+          CONTACT_TURNSTILE_SITEKEY: ${{ vars.CONTACT_TURNSTILE_SITEKEY }}
       - run: pip install -q paramiko
       - name: Per SFTP hochladen
         run: python3 scripts/deploy/sftp-sync.py dist webroots/www/redesign

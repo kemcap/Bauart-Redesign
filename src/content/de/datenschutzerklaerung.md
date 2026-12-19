@@ -43,7 +43,7 @@ Beim ersten Besuch fragen wir Sie in einem Hinweisfenster, ob Sie die Statistik 
 
 Ihre Auswahl speichern wir im lokalen Speicher Ihres Browsers (Eintrag „bauart-consent-v1“, höchstens 180 Tage). Das ist für die von Ihnen gewünschte Funktion unbedingt erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG). Sie können Ihre Auswahl jederzeit über den Link „Cookie-Einstellungen“ unten auf jeder Seite ändern oder widerrufen.
 
-Darüber hinaus lädt diese Website keine Schriften, Karten oder Videos von Drittanbietern. Alle übrigen Dateien werden von unserem eigenen Webspace ausgeliefert.
+Darüber hinaus lädt diese Website keine Schriften, Karten oder Videos von Drittanbietern. Einzige Ausnahme ist der Spamschutz Cloudflare Turnstile im Kontaktformular (Abschnitt 8). Alle übrigen Dateien werden von unserem eigenen Webspace ausgeliefert.
 
 <span id="google-analytics"></span>
 
@@ -73,11 +73,15 @@ Wir löschen die Daten, sobald sie nicht mehr erforderlich sind und keine gesetz
 
 ## 8. Kontaktformular
 
-Wenn Sie unser Kontaktformular nutzen, verarbeiten wir die Angaben, die Sie eintragen (Name, E-Mail-Adresse, gewünschte Leistung, Nachricht), um Ihre Anfrage zu beantworten. Pflichtfelder sind gekennzeichnet. Die Angaben werden ⟦FEHLT: Übertragungsweg, z. B. „über unseren Webspace bei one.com per E-Mail an uns weitergeleitet“ oder Name des Formulardienstes⟧. Rechtsgrundlage und Speicherdauer entsprechen Abschnitt 7.
+Wenn Sie unser Kontaktformular nutzen, verarbeiten wir die Angaben, die Sie eintragen (Kundentyp, Name, E-Mail-Adresse, Objektort, gewünschte Leistung und Nachricht, freiwillig auch Telefonnummer und Zeitraum), um Ihre Anfrage zu beantworten. Pflichtfelder sind gekennzeichnet. Die Angaben werden über unseren Webspace bei unserem Hoster (Abschnitt 2) per verschlüsselter E-Mail an uns weitergeleitet. Rechtsgrundlage und Speicherdauer entsprechen Abschnitt 7.
+
+Zum Schutz vor Missbrauch speichert der Server für höchstens 10 Minuten einen nicht umkehrbaren Prüfwert (Hash) Ihrer IP-Adresse und Ihrer Anfrage. So begrenzen wir die Zahl der Anfragen in kurzer Zeit und verhindern doppelte Zusendungen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO; unser berechtigtes Interesse liegt im Schutz vor Spam und Überlastung.
+
+**Spamschutz mit Cloudflare Turnstile:** Um automatisierte Anfragen (Spam) abzuwehren, nutzen wir im Kontaktformular den Dienst Turnstile der Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, USA. Turnstile wird erst geladen, wenn das Formular in den sichtbaren Bereich kommt. Dabei werden Ihre IP-Adresse und technische Merkmale Ihres Browsers und Geräts (z. B. Browsertyp, Spracheinstellung, Interaktion mit der Seite) an Cloudflare übermittelt und geprüft, ob die Anfrage von einem Menschen stammt. Turnstile setzt nach Angaben von Cloudflare keine Cookies zu Werbe- oder Analysezwecken. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO; unser berechtigtes Interesse liegt im Schutz des Formulars vor Missbrauch. Cloudflare ist unter dem EU-US Data Privacy Framework zertifiziert (Art. 45 DSGVO). Weitere Informationen: [Datenschutzerklärung von Cloudflare](https://www.cloudflare.com/privacypolicy/) und [Turnstile-Datenschutzhinweise](https://www.cloudflare.com/turnstile-privacy-policy/).
 
 ## 9. Empfänger und Übermittlung in Drittländer
 
-Empfänger Ihrer Daten sind wir selbst, unser Hoster als Auftragsverarbeiter und, nur mit Ihrer Einwilligung, Google (Abschnitt 5). Eine Übermittlung in Länder außerhalb der EU oder des EWR findet nur im Rahmen von Google Analytics statt. Eine automatisierte Entscheidungsfindung einschließlich Profiling nutzen wir nicht.
+Empfänger Ihrer Daten sind wir selbst, unser Hoster als Auftragsverarbeiter, beim Kontaktformular Cloudflare (Abschnitt 8) und, nur mit Ihrer Einwilligung, Google (Abschnitt 5). Eine Übermittlung in Länder außerhalb der EU oder des EWR findet nur im Rahmen von Google Analytics und Cloudflare Turnstile statt. Eine automatisierte Entscheidungsfindung einschließlich Profiling nutzen wir nicht.
 
 ## 10. Links zu anderen Websites und unsere Profile in sozialen Netzwerken
 
