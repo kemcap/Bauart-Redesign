@@ -6,6 +6,10 @@
 name: Kontaktformular installieren
 
 on:
+  # Auslösen per Commit der Auftragsdatei (workflow_dispatch geht erst, wenn die Datei auf main liegt).
+  push:
+    branches: [claude/project-thread-5lwbkw]
+    paths: ['.github/kontakt-auftrag.json']
   workflow_dispatch:
     inputs:
       modus:
@@ -39,9 +43,20 @@ jobs:
           php -l backend/contact-public/contact.php
           php backend/tests/contact-test.php
           composer install --no-dev --no-interaction --working-dir=backend/contact
+      - name: Auftrag lesen
+        id: auftrag
+        run: |
+          if [ "${{ github.event_name }}" = "push" ]; then
+            modus=$(jq -r '.modus' .github/kontakt-auftrag.json); versand=$(jq -r '.versand' .github/kontakt-auftrag.json)
+          else
+            modus='${{ inputs.modus }}'; versand='${{ inputs.versand }}'
+          fi
+          case "$modus" in pruefen|installieren) ;; *) echo "unbekannter Modus"; exit 1;; esac
+          echo "modus=$modus" >> "$GITHUB_OUTPUT"; echo "versand=$versand" >> "$GITHUB_OUTPUT"
+          echo "Modus $modus, Versand $versand"
       - run: pip install -q paramiko
       - name: Per SFTP installieren
-        run: python3 scripts/deploy/contact-install.py backend/contact bauart-kontakt-privat ${{ inputs.modus == 'pruefen' && '--nur-pruefen' || '' }}
+        run: python3 scripts/deploy/contact-install.py backend/contact bauart-kontakt-privat ${{ steps.auftrag.outputs.modus == 'pruefen' && '--nur-pruefen' || '' }}
         env:
           SFTP_HOST: ${{ secrets.SFTP_HOST }}
           SFTP_USER: ${{ secrets.SFTP_USER }}
@@ -51,4 +66,4 @@ jobs:
           CONTACT_SMTP_PASSWORD: ${{ secrets.CONTACT_SMTP_PASSWORD }}
           CONTACT_RECIPIENT: ${{ secrets.CONTACT_RECIPIENT }}
           CONTACT_TURNSTILE_SECRET: ${{ secrets.CONTACT_TURNSTILE_SECRET }}
-          CONTACT_ENABLED: ${{ inputs.versand && 'true' || 'false' }}
+          CONTACT_ENABLED: ${{ steps.auftrag.outputs.versand == 'true' && 'true' || 'false' }}
