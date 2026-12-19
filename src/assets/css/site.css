@@ -296,9 +296,14 @@
 .brand-footer>.tex,.services#d1-leistungen>.tex{--tex-a:.11}
 
 /* Putz-Textur auf hellen Flächen (Kemal 19.12.: „Rauschen verstärken, vor allem auf hellen Flächen“): dunkles Rauschen als zweite Hintergrundebene, statisch */
-.design{--noise-d:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .19 0 0 0 0 .15 1.5 0 0 0 -.6'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23n)'/%3E%3C/svg%3E")}
-.design.c,.design.c .head,.design.c .intro-c,.design.c .stack-section,.design.c .stack-card span,.design.c .closing-screen,.design.c .contact,.design.c .services.related,.design.c .aside-box{background-image:var(--noise-d);background-size:200px}
+.design{--noise-d:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .19 0 0 0 0 .15 1.9 0 0 0 -.7'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23n)'/%3E%3C/svg%3E")}
+.design .head,.design .head nav{--noise-m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .19 0 0 0 0 .15 2.2 0 0 0 -.8'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23n)'/%3E%3C/svg%3E")}
+.design.c,.design.c .intro-c,.design.c .stack-section,.design.c .stack-card span,.design.c .closing-screen,.design.c .contact,.design.c .services.related,.design.c .aside-box{background-image:var(--noise-d);background-size:200px}
 /* Einblicke: seit dem <picture>-Rückfall ist das Bild nicht mehr direktes Flex-Kind der Karte; picture füllt den Rest, img füllt picture */
 .design .stack-card picture{display:block;flex:1 1 auto;min-height:0}
 .design .stack-card picture img{height:100%!important}
 .design.motion-off .stack-card picture img,.design.no-motion .stack-card picture img{height:auto!important}
+
+/* Menü: Kopfleiste und aufgeklapptes Menü mit stärkerer Körnung (Kemal 19.12.) */
+.design.c .head{background-image:var(--noise-m);background-size:200px}
+@container(max-width:680px){.design.c .head nav{background-image:var(--noise-m);background-size:200px}}
