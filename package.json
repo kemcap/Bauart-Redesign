@@ -16,9 +16,9 @@
   },
   "devDependencies": {
     "@11ty/eleventy": "3.1.8",
-    "@11ty/eleventy-img": "6.0.4",
+    "@11ty/eleventy-img": "7.1.1",
     "ajv": "8.20.0",
     "ajv-formats": "3.0.1",
-    "html-validate": "9.7.2"
+    "html-validate": "11.29.0"
   }
 }

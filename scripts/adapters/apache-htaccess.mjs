@@ -3,16 +3,22 @@
 const ORIGIN = "https://www.bauart-nrw.de";
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
-export function renderHtaccess({ redirects, siteEnv, pathPrefix = "/", analytics = false }) {
+export function renderHtaccess({ redirects, siteEnv, pathPrefix = "/", analytics = false, scriptHashes = [] }) {
   // Mit aktivem Einwilligungs-Modul (consent) darf der Browser Google Analytics erst nach Opt-in nachladen.
-  const gaScript = analytics ? " https://www.googletagmanager.com" : "";
-  const gaConnect = analytics ? " https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com" : "";
-  const gaImg = analytics ? " https://*.google-analytics.com https://www.googletagmanager.com" : "";
+  // Quellen laut Google-Anleitung für GA4 mit Content-Security-Policy.
+  const gaScript = analytics ? " https://*.googletagmanager.com" : "";
+  const gaConnect = analytics ? " https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com" : "";
+  const gaImg = analytics ? " https://*.google-analytics.com https://*.googletagmanager.com" : "";
+  const inline = scriptHashes.length ? ` ${scriptHashes.join(" ")}` : "";
   // In einem Unterordner (Vorschau) gelten die Weiterleitungen der Live-Seite nicht.
   const inSubfolder = pathPrefix !== "/";
   const lines = [
     "# Automatisch erzeugt aus src/_data/redirects.json – nicht von Hand ändern.",
     "Options -Indexes",
+    "# Versteckte Dateien (z. B. .deploy-manifest.json) nicht ausliefern",
+    '<FilesMatch "^\\.">',
+    "Require all denied",
+    "</FilesMatch>",
     "DirectoryIndex index.html",
     `ErrorDocument 404 ${pathPrefix}404.html`,
     "AddDefaultCharset utf-8",
@@ -46,9 +52,12 @@ export function renderHtaccess({ redirects, siteEnv, pathPrefix = "/", analytics
     'Header always set Strict-Transport-Security "max-age=31536000"',
     'Header always set X-Content-Type-Options "nosniff"',
     'Header always set Referrer-Policy "strict-origin-when-cross-origin"',
-    'Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), interest-cohort=()"',
-    // 'unsafe-inline' wegen der übernommenen Gutenberg-Module in den Ratgeber-Artikeln (docs/DECISIONS.md)
-    `Header always set Content-Security-Policy "default-src 'self'; img-src 'self' data:${gaImg}; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'${gaScript}; connect-src 'self'${gaConnect}; form-action 'self'; frame-ancestors 'self'; base-uri 'self'; object-src 'none'"`,
+    'Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"',
+    'Header always set X-Frame-Options "SAMEORIGIN"',
+    'Header always set Cross-Origin-Opener-Policy "same-origin"',
+    // Skripte: nur eigene Dateien plus die Hashes der Inline-Skripte aus den Gutenberg-Modulen der Ratgeber-Artikel.
+    // Stile: 'unsafe-inline' bleibt nötig wegen style-Attributen im übernommenen Gutenberg-HTML (docs/DECISIONS.md).
+    `Header always set Content-Security-Policy "default-src 'self'; img-src 'self' data:${gaImg}; style-src 'self' 'unsafe-inline'; script-src 'self'${inline}${gaScript}; connect-src 'self'${gaConnect}; form-action 'self'; frame-ancestors 'self'; base-uri 'self'; object-src 'none'${siteEnv === "production" ? "; upgrade-insecure-requests" : ""}"`,
   );
   if (siteEnv !== "production") lines.push('Header always set X-Robots-Tag "noindex, nofollow"');
   lines.push(

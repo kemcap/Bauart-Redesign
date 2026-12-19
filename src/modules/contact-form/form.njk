@@ -8,13 +8,13 @@
     <label><input type="radio" name="kundentyp" value="privat"{% if presetCustomer == 'privat' %} checked{% endif %}> {{ 'form.customerPrivate' | t }}</label>
     <label><input type="radio" name="kundentyp" value="immobilienwirtschaft"{% if presetCustomer == 'immobilienwirtschaft' %} checked{% endif %}> {{ 'form.customerRealEstate' | t }}</label>
   </fieldset>
-  <label>{{ 'form.name' | t }}<input name="name" autocomplete="name" placeholder="{{ 'form.namePh' | t }}" required></label>
-  <label>{{ 'form.email' | t }}<input name="email" autocomplete="email" placeholder="{{ 'form.emailPh' | t }}" required type="email"></label>
-  <label>{{ 'form.phone' | t }}<input name="telefon" autocomplete="tel" placeholder="{{ 'form.phonePh' | t }}" type="tel"></label>
-  <label>{{ 'form.location' | t }}<input name="objektort" autocomplete="address-level2" placeholder="{{ 'form.locationPh' | t }}" required></label>
+  <label>{{ 'form.name' | t }}<input name="name" maxlength="120" autocomplete="name" placeholder="{{ 'form.namePh' | t }}" required></label>
+  <label>{{ 'form.email' | t }}<input name="email" maxlength="254" autocomplete="email" placeholder="{{ 'form.emailPh' | t }}" required type="email"></label>
+  <label>{{ 'form.phone' | t }}<input name="telefon" maxlength="40" autocomplete="tel" placeholder="{{ 'form.phonePh' | t }}" type="tel"></label>
+  <label>{{ 'form.location' | t }}<input name="objektort" maxlength="120" autocomplete="address-level2" placeholder="{{ 'form.locationPh' | t }}" required></label>
   <label>{{ 'form.service' | t }}<select name="service" required><option value="">{{ 'form.choose' | t }}</option>{% for s in services %}<option{% if s.name == presetService %} selected{% endif %}>{{ s.name }}</option>{% endfor %}<option>{{ 'form.serviceOther' | t }}</option></select></label>
-  <label>{{ 'form.timeframe' | t }}<input name="zeitraum" placeholder="{{ 'form.timeframePh' | t }}"></label>
-  <label class="wide">{{ 'form.message' | t }}<textarea name="message" placeholder="{{ 'form.messagePh' | t }}" required rows="3"></textarea></label>
+  <label>{{ 'form.timeframe' | t }}<input name="zeitraum" maxlength="80" placeholder="{{ 'form.timeframePh' | t }}"></label>
+  <label class="wide">{{ 'form.message' | t }}<textarea name="message" maxlength="5000" placeholder="{{ 'form.messagePh' | t }}" required rows="3"></textarea></label>
   <button class="btn wide" type="submit">{{ 'form.submit' | t }}</button>
   {% if not moduleConfig['contact-form'].endpoint %}<small class="wide">{{ 'form.offline' | t }}</small>{% endif %}
   <p aria-live="polite" class="form-status wide"></p>

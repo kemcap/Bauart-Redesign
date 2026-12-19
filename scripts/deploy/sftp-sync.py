@@ -2,10 +2,10 @@
 
 Nur geänderte Dateien werden hochgeladen; Dateien, die im Build nicht mehr
 vorkommen, werden entfernt – ausschließlich innerhalb des Zielordners.
-Zugangsdaten kommen aus SFTP_HOST, SFTP_USER, SFTP_PASSWORD.
+Zugangsdaten kommen aus SFTP_HOST, SFTP_USER, SFTP_PASSWORD; SFTP_HOSTKEY prüft den Server-Schlüssel.
 Aufruf: python3 scripts/deploy/sftp-sync.py dist webroots/www/redesign
 """
-import hashlib, json, os, posixpath, sys
+import base64, hashlib, json, os, posixpath, sys
 import paramiko
 
 MANIFEST = ".deploy-manifest.json"
@@ -24,6 +24,17 @@ for dirpath, _, files in os.walk(src):
 
 t = paramiko.Transport((os.environ["SFTP_HOST"].strip(), 22))
 t.connect()
+# Server-Schlüssel prüfen, bevor das Passwort gesendet wird (Schutz gegen untergeschobene Server).
+# SFTP_HOSTKEY = Fingerabdruck "SHA256:…"; ist er nicht gesetzt, wird er nur angezeigt.
+key = t.get_remote_server_key()
+fp = "SHA256:" + base64.b64encode(hashlib.sha256(key.asbytes()).digest()).decode().rstrip("=")
+print(f"Server-Schlüssel {key.get_name()} {fp}")
+pinned = os.environ.get("SFTP_HOSTKEY", "").strip()
+if pinned and pinned != fp:
+    t.close()
+    sys.exit("Abbruch: Server-Schlüssel stimmt nicht mit SFTP_HOSTKEY überein.")
+if not pinned:
+    print("Hinweis: SFTP_HOSTKEY ist nicht gesetzt, Server-Schlüssel wurde nicht geprüft.")
 t.auth_password(os.environ["SFTP_USER"].strip(), os.environ["SFTP_PASSWORD"])
 sf = paramiko.SFTPClient.from_transport(t)
 sf.stat(target)  # Zielordner muss existieren

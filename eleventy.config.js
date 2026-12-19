@@ -109,7 +109,11 @@ export default function (eleventyConfig) {
     for (const a of [assets.css, assets.js, ...Object.values(assets.moduleJs)]) {
       fs.writeFileSync(path.join(out, a.file), a.content);
     }
-    const adapters = { "apache-htaccess": () => fs.writeFileSync(path.join(out, ".htaccess"), renderHtaccess({ redirects: readJson("src/_data/redirects.json"), siteEnv, pathPrefix, analytics: activeModules.includes("consent") && siteEnv === "production" })) };
+    // Inline-Skripte der übernommenen Gutenberg-Module: als SHA-256 in die CSP, statt 'unsafe-inline' für alle Skripte.
+    const scriptHashes = new Set();
+    const walkHtml = (d) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, e.name); if (e.isDirectory()) walkHtml(p); else if (p.endsWith(".html")) for (const m of fs.readFileSync(p, "utf8").matchAll(/<script(?![^>]*\bsrc=)(?![^>]*type="application\/ld\+json")[^>]*>([\s\S]*?)<\/script>/g)) if (m[1].trim()) scriptHashes.add(`'sha256-${crypto.createHash("sha256").update(m[1]).digest("base64")}'`); } };
+    walkHtml(out);
+    const adapters = { "apache-htaccess": () => fs.writeFileSync(path.join(out, ".htaccess"), renderHtaccess({ redirects: readJson("src/_data/redirects.json"), siteEnv, pathPrefix, analytics: activeModules.includes("consent") && siteEnv === "production", scriptHashes: [...scriptHashes].sort() })) };
     adapters[config.hosting.adapter]();
   });
   eleventyConfig.addWatchTarget("src/assets/");

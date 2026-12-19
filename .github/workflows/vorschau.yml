@@ -36,4 +36,6 @@ jobs:
           SFTP_HOST: ${{ secrets.SFTP_HOST }}
           SFTP_USER: ${{ secrets.SFTP_USER }}
           SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
+          # Fingerabdruck des one.com-Servers (öffentlich, kein Geheimnis); leer = nur anzeigen
+          SFTP_HOSTKEY: ""
       - run: echo "Vorschau https://www.bauart-nrw.de/redesign/" >> "$GITHUB_STEP_SUMMARY"
