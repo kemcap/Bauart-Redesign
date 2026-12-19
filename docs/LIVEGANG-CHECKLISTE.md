@@ -17,7 +17,7 @@ Status: **offen** · **in Arbeit** · **wartet auf Angabe** · **erledigt**
 | GA4 nicht doppelt | Der Stream bekommt derzeit Daten vom alten WordPress. Beim Umzug nach `/alt/` das GA-Tag/Plugin im alten WordPress abschalten, damit nicht beide Seiten in denselben Stream senden; danach in GA4 „Echtzeit“ prüfen | offen |
 | Google-Unternehmensprofil | Neue Website-URL im Profil eintragen (Profilverwaltung bei BAUART) | offen |
 | Strukturierte Daten | GeneralContractor, Service, BreadcrumbList, BlogPosting eingebaut; Öffnungszeiten/Geo nur nach Bestätigung; nach Livegang im Rich-Results-Test prüfen | in Arbeit |
-| Google-Bewertungen | Täglicher Abgleich per GitHub-Workflow; Weg klären (Business-Profile-API = alle Bewertungen, braucht Profilzugriff; Places-API = nur 5). Frage an BAUART, wer das Profil verwaltet | offen |
+| Google-Bewertungen | **Bewertungen: übernommene Stand-Texte (alte Seite, Trustindex, Stand 02.12.2026) bleiben als Lückenfüller, Live-Anbindung später, nach dem Livegang (Kemal 19.12.); bis dahin können sie veraltet sein.** Die alte Seite hatte keinen eigenen Google-Schlüssel. Danach: Täglicher Abgleich per GitHub-Workflow; Weg klären (Business-Profile-API = alle Bewertungen, braucht Profilzugriff; Places-API = nur 5). Frage an BAUART, wer das Profil verwaltet | offen |
 
 ## Inhalte und Recht
 
