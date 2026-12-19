@@ -28,6 +28,9 @@ Format: Datum · Regel-ID · Entscheidung · Grund. Verworfene Ansätze stehen u
 - 2026-12-18 · Q9 · Bilder: Varianten 480/960/1600 px als WebP + Original, Maße automatisch. Die Fotos sind Stock-/KI-Bilder aus dem Bestand.
 - 2026-12-18 · A10 · `src/system/` für sitemap.xml, robots.txt, feed.xml; `tools/` für einmalige Migrationsskripte.
 - 2026-12-18 · U6 · Themenseiten `/ratgeber/thema/<slug>/` sind indexierbar und stehen in der Sitemap.
+- 2026-12-19 · R10 · **Abweichung:** Transport per SFTP aus GitHub Actions (`.github/workflows/vorschau.yml`, `scripts/deploy/sftp-sync.py`, Python/paramiko). Jeder Push auf den Neubau-Branch lädt die Vorschau nach `webroots/www/redesign` (= bauart-nrw.de/redesign/, noindex). Das Skript schreibt nur in diesen Ordner. Zugangsdaten nur als Repository-Secrets. Livegang ist ein eigener, manueller Schritt nur durch Kemal und noch nicht eingerichtet. · Kemal: einfaches Deployment ohne komplizierte Standards.
+- 2026-12-19 · R10 · `PATH_PREFIX` (z. B. `/redesign/`) baut die Seite für einen Unterordner; im Unterordner entfallen die Weiterleitungen der Live-Seite. Ohne Variable bleibt alles wie bisher. · Vorschau neben der laufenden WordPress-Seite.
+- 2026-12-19 · K10 · **Abweichung:** Der CI-Job `protected-paths` blockiert nicht mehr (`continue-on-error`), kein Label `freigabe` nötig. · Kemal: keine Labels oder Pflichtprüfungen, die den Ablauf aufhalten.
 
 ## Verworfen
 - 2026-12-18 · Eigener Entwurf „angelehnt“ an das Design (Source Serif/Inter) – verworfen, kein Nachbau.

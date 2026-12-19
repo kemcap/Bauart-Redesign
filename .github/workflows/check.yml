@@ -23,6 +23,8 @@ jobs:
   protected-paths:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
+    # Nur Hinweis, blockiert nicht (docs/DECISIONS.md, 2026-12-19).
+    continue-on-error: true
     steps:
       - uses: actions/checkout@v4
         with:

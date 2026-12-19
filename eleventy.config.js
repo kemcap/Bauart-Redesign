@@ -6,6 +6,7 @@ import crypto from "node:crypto";
 import Ajv from "ajv";
 import addFormats from "ajv-formats";
 import Image, { eleventyImageTransformPlugin } from "@11ty/eleventy-img";
+import { HtmlBasePlugin } from "@11ty/eleventy";
 import { renderHtaccess } from "./scripts/adapters/apache-htaccess.mjs";
 
 const root = path.dirname(new URL(import.meta.url).pathname);
@@ -32,6 +33,8 @@ const moduleSchema = readJson("schemas/module.schema.json");
 
 // Vorschau ist Standard und nie indexierbar; nur SITE_ENV=production erzeugt den Livestand.
 const siteEnv = process.env.SITE_ENV === "production" ? "production" : "preview";
+// Unterordner für die Vorschau auf dem Webspace (z. B. PATH_PREFIX=/redesign/); Standard ist die Wurzel.
+const pathPrefix = process.env.PATH_PREFIX || "/";
 
 // ---------- Module (M1–M5) ----------
 const disabled = (process.env.MODULES_OFF || "").split(",").filter(Boolean);
@@ -96,7 +99,7 @@ export default function (eleventyConfig) {
     for (const a of [assets.css, assets.js, ...Object.values(assets.moduleJs)]) {
       fs.writeFileSync(path.join(out, a.file), a.content);
     }
-    const adapters = { "apache-htaccess": () => fs.writeFileSync(path.join(out, ".htaccess"), renderHtaccess({ redirects: readJson("src/_data/redirects.json"), siteEnv })) };
+    const adapters = { "apache-htaccess": () => fs.writeFileSync(path.join(out, ".htaccess"), renderHtaccess({ redirects: readJson("src/_data/redirects.json"), siteEnv, pathPrefix })) };
     adapters[config.hosting.adapter]();
   });
   eleventyConfig.addWatchTarget("src/assets/");
@@ -197,6 +200,7 @@ export default function (eleventyConfig) {
     api.getAll().filter((p) => p.data.indexing === "index" && p.outputPath && p.outputPath.endsWith(".html")));
 
   // ---------- Bilder (Q9): Maße, moderne Formate und Varianten aus einer Quelle ----------
+  eleventyConfig.addPlugin(HtmlBasePlugin);
   eleventyConfig.addPlugin(eleventyImageTransformPlugin, {
     formats: ["webp", "auto"],
     widths: [480, 960, 1600],
@@ -225,6 +229,7 @@ export default function (eleventyConfig) {
   eleventyConfig.amendLibrary("md", (md) => md.set({ html: true, typographer: false }));
 
   return {
+    pathPrefix,
     dir: { input: "src", includes: "_includes", data: "_data", output: "dist" },
     templateFormats: ["njk", "md", "html", "11ty.js"],
     htmlTemplateEngine: "njk",

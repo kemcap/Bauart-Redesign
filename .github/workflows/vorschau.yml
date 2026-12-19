@@ -1,0 +1,39 @@
+# Vorschau-Deployment: baut die Seite und lädt sie nach bauart-nrw.de/redesign/.
+# Immer noindex. Die Live-Seite (WordPress in webroots/www) wird nicht angefasst.
+name: Vorschau hochladen
+
+on:
+  push:
+    branches: [claude/project-thread-5lwbkw]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vorschau
+  cancel-in-progress: true
+
+jobs:
+  vorschau:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Bauen (Vorschau, Unterordner /redesign/)
+        run: npm run build
+        env:
+          PATH_PREFIX: /redesign/
+      - run: pip install -q paramiko
+      - name: Per SFTP hochladen
+        run: python3 scripts/deploy/sftp-sync.py dist webroots/www/redesign
+        env:
+          SFTP_HOST: ${{ secrets.SFTP_HOST }}
+          SFTP_USER: ${{ secrets.SFTP_USER }}
+          SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
+      - run: echo "Vorschau https://www.bauart-nrw.de/redesign/" >> "$GITHUB_STEP_SUMMARY"

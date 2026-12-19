@@ -2,12 +2,14 @@
 // Cache-Regeln in das Format des Servers. Kein Transport, keine Zugangsdaten.
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
-export function renderHtaccess({ redirects, siteEnv }) {
+export function renderHtaccess({ redirects, siteEnv, pathPrefix = "/" }) {
+  // In einem Unterordner (Vorschau) gelten die Weiterleitungen der Live-Seite nicht.
+  const inSubfolder = pathPrefix !== "/";
   const lines = [
     "# Automatisch erzeugt aus src/_data/redirects.json – nicht von Hand ändern.",
     "Options -Indexes",
     "DirectoryIndex index.html",
-    "ErrorDocument 404 /404.html",
+    `ErrorDocument 404 ${pathPrefix}404.html`,
     "AddDefaultCharset utf-8",
     "",
     "<IfModule mod_rewrite.c>",
@@ -21,7 +23,7 @@ export function renderHtaccess({ redirects, siteEnv }) {
       "RewriteRule ^(.*)$ https://www.bauart-nrw.de/$1 [R=301,L]",
     );
   }
-  for (const r of redirects) {
+  for (const r of inSubfolder ? [] : redirects) {
     const from = r.from.replace(/^\//, "");
     const pattern = `^${esc(from)}$`;
     const flag = r.status === 410 ? "G" : `R=${r.status}`;
