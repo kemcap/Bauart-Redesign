@@ -3,6 +3,11 @@ import json, secrets, sys, time, urllib.request, urllib.error
 
 ORIGIN = "https://www.bauart-nrw.de"
 
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *a, **k):
+        return None  # Weiterleitungen selbst prüfen, nicht folgen
+opener = urllib.request.build_opener(NoRedirect)
+
 def http(path, body=None):
     headers = {"Cache-Control": "no-cache", "User-Agent": "BAUART-Livecheck/1.0"}
     if body is not None:
@@ -10,7 +15,7 @@ def http(path, body=None):
     url = ORIGIN + path + ("&" if "?" in path else "?") + "v=" + secrets.token_hex(4)
     req = urllib.request.Request(url, data=body, headers=headers)
     try:
-        with urllib.request.urlopen(req, timeout=20) as r:
+        with opener.open(req, timeout=20) as r:
             return r.status, r.headers, r.read(400000)
     except urllib.error.HTTPError as e:
         return e.code, e.headers, e.read(400000)
@@ -28,7 +33,7 @@ def check():
     code, h, b = http("/sitemap.xml")
     assert code == 200 and b"/redesign/" not in b, f"Sitemap {code}"
     code, h, b = http("/2026/06/04/wasserschaden-in-der-wohnung-was-jetzt-zu-tun-ist/")
-    assert code == 301 and h.get("Location", "").endswith("/ratgeber/wasserschaden-in-der-wohnung-was-jetzt-zu-tun-ist/"), f"Weiterleitung {code}"
+    assert code == 301 and "/ratgeber/wasserschaden-in-der-wohnung-was-jetzt-zu-tun-ist/" in h.get("Location", ""), f"Weiterleitung {code}"
 
 last = None
 for i in range(3):
