@@ -85,7 +85,16 @@
     const meter = d.querySelector('.service-meter');
     if (meter) {
       const sv = [...d.querySelectorAll('.services .svc')]; let k = 0;
-      sv.forEach((el, i) => { if (el.getBoundingClientRect().top < innerHeight * 0.7) k = i; });
+      const grid = d.querySelector('.services .service-grid');
+      const swipe = grid && grid.scrollWidth > grid.clientWidth + 4; // Handy: Wischleiste
+      if (swipe) {
+        const gl = grid.getBoundingClientRect().left + parseFloat(getComputedStyle(grid).scrollPaddingLeft || 0);
+        sv.forEach((el, i) => {
+          const r = el.getBoundingClientRect(), dist = (r.left - gl) / (r.width + 14);
+          if (Math.abs(dist) < 0.5) k = i;
+          const link = el.firstElementChild; if (link) link.style.setProperty('--svc-d', Math.min(1, Math.abs(dist)).toFixed(3));
+        });
+      } else sv.forEach((el, i) => { if (el.getBoundingClientRect().top < innerHeight * 0.7) k = i; });
       meter.querySelector('span').textContent = `${String(k + 1).padStart(2, '0')} / ${String(sv.length).padStart(2, '0')}`;
       meter.querySelector('i').style.transform = `scaleX(${(k + 1) / sv.length})`;
     }
@@ -162,6 +171,7 @@
   });
 
   addEventListener('scroll', request, { passive: true });
+  document.querySelectorAll('.services .service-grid').forEach((g) => g.addEventListener('scroll', request, { passive: true }));
   addEventListener('resize', request, { passive: true });
   reduce.addEventListener('change', request);
   request();

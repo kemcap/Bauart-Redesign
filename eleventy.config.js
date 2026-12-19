@@ -67,8 +67,15 @@ function hashed(name, ext, content) {
   const h = crypto.createHash("sha256").update(content).digest("hex").slice(0, 10);
   return { file: `/assets/${name}.${h}.${ext}`, content };
 }
+// Vorsichtiges CSS-Verkleinern ohne Zusatzpaket: Kommentare raus, Leerraum zusammenfassen; Zeichenketten bleiben unberührt.
+function minifyCss(src) {
+  return src.split(/("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')/).map((part, i) => {
+    if (i % 2) return part;
+    return part.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\s+/g, " ").replace(/\s*([{};,>])\s*/g, "$1").replace(/;}/g, "}");
+  }).join("").trim();
+}
 function buildAssets() {
-  const css = hashed("site", "css", bundle(["src/assets/css/design.css", "src/assets/css/site.css", "src/assets/css/content.css"]));
+  const css = hashed("site", "css", minifyCss(bundle(["src/assets/css/design.css", "src/assets/css/site.css", "src/assets/css/content.css"])));
   const js = hashed("site", "js", bundle(["src/assets/js/site.js"]));
   const moduleJs = {};
   for (const name of activeModules) {

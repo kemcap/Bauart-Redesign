@@ -91,5 +91,6 @@
   "ticker.label": "Unsere Leistungen im Überblick",
   "ticker.label.quiet": "Unsere Leistungen (Laufband am Seitenende)",
   "header.call": "Anrufen",
-  "gallery.viewSuffix": " – Bild ansehen"
+  "gallery.viewSuffix": " – Bild ansehen",
+  "services.swipe": "Zum Blättern seitlich wischen →"
 }
