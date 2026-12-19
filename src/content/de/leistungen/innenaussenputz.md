@@ -1,5 +1,5 @@
 ---
-title: "Innen- & Außenputz in Gummersbach & Oberberg | BAUART"
+title: "Innenputz & Außenputz: Putzarten und Techniken | BAUART"
 description: "Innen- und Außenputz in Gummersbach und im Oberbergischen Kreis: Kratzputz, Glattputz, Kellenwurf-, Rillen- und Strukturputz sowie Spachteltechniken."
 lang: "de"
 translationKey: "service-innen-aussenputz"

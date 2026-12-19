@@ -1,6 +1,6 @@
 ---
-title: "Fassadenanstrich & -gestaltung in Gummersbach | BAUART"
-description: "Fassadenanstrich in Gummersbach und im Oberbergischen Kreis: Reinigung, Untergrundvorbereitung, abgestimmte Beschichtung und Beratung zur Farbgestaltung."
+title: "Fassade streichen lassen in Gummersbach & Oberberg | BAUART"
+description: "Fassade streichen lassen in Gummersbach und im Oberbergischen Kreis: Reinigung, Untergrundvorbereitung, abgestimmte Beschichtung und Farbberatung."
 lang: "de"
 translationKey: "service-fassadengestaltung"
 permalink: "/fassadengestaltung-2/"

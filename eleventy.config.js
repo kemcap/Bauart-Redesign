@@ -181,6 +181,17 @@ export default function (eleventyConfig) {
       .map((p) => ({ p, s: score(p) })).filter((x) => fill || x.s > 0)
       .sort((a, b) => b.s - a.s || b.p.date - a.p.date).slice(0, limit).map((x) => x.p);
   });
+  // Beiträge zu einer Leistungsseite: Leistungsbegriff im Titel zählt am stärksten (interne Verlinkung, SEO-Audit 2),
+  // danach gemeinsame Themen; bei Gleichstand der neuere Beitrag.
+  eleventyConfig.addFilter("postsForService", (posts, svc, exclude, limit = 3) => {
+    const words = (svc && svc.titleWords || []).map((w) => w.toLowerCase());
+    const score = (p) => {
+      const t = String(p.data.heading || p.data.title || "").toLowerCase();
+      return (words.some((w) => t.includes(w)) ? 3 : 0) + (p.data.categories || []).filter((c) => (svc.topics || []).includes(c)).length;
+    };
+    return (posts || []).filter((p) => p.url !== exclude).map((p) => ({ p, s: score(p) })).filter((x) => x.s > 0)
+      .sort((a, b) => b.s - a.s || b.p.date - a.p.date).slice(0, limit).map((x) => x.p);
+  });
   eleventyConfig.addFilter("postsInTopic", (posts, name) => (posts || []).filter((p) => (p.data.categories || []).includes(name)));
   // Teilt gerendertes HTML an <h2> in Abschnitte; ein kursiver Absatz direkt davor ist die Dachzeile.
   eleventyConfig.addFilter("sections", (html) => {

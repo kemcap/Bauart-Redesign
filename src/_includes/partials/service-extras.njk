@@ -1,5 +1,5 @@
 {%- set svc = services | serviceByKey(serviceKey) -%}
-{%- set related = collections.posts | postsByTopics(svc.topics, page.url, 3) -%}
+{%- set related = collections.posts | postsForService(svc, page.url, 3) -%}
 {%- if related.length %}
 <section class="section"><div class="section-title" data-reveal=""><span class="kicker">{{ 'blog.kicker' | t }}</span><h2>{{ 'blog.serviceArticles' | t }}</h2></div><div class="cards">{% for post in related %}{% include "partials/card.njk" %}{% endfor %}</div></section>
 {%- endif %}

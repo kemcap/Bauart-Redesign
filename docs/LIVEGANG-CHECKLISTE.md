@@ -37,11 +37,12 @@ Status: **offen** · **in Arbeit** · **wartet auf Angabe** · **erledigt**
 | Favicon und App-Symbol | Aus dem Logo-Zeichen: favicon.ico, favicon.png, apple-touch-icon.png | erledigt |
 | Social-Vorschau | og:title/description/image (1200 px aus dem Seitenbild), twitter:card; nach Livegang mit Facebook-/LinkedIn-Debugger prüfen | erledigt (Prüfung nach Livegang) |
 | Kontakt auf dem Handy | tel:/mailto:-Links überall; Anruf-Knopf im Kopf auf dem Handy | erledigt |
-| 301-Weiterleitungen | Alle alten URLs dauerhaft weiterleiten (`src/_data/redirects.json`), nach Livegang stichprobenartig prüfen | in Arbeit (angelegt, Prüfung nach Livegang) |
+| 301-Weiterleitungen | Alle alten URLs dauerhaft weiterleiten (`src/_data/redirects.json`), nach Livegang stichprobenartig prüfen; Pflicht: Startseite, /innenaussenputz/, /akustik-trockenbau/ und die alten Beitrags-URLs mit „²“ (als `²` und als `%C2%B2`) | in Arbeit (angelegt, Prüfung nach Livegang) |
 | Cache-Header | Auf der echten Domain prüfen; Bilder auf 1 Jahr Cache (Entscheidung offen) | offen |
 | CI-Sperre geschützte Pfade | Vor Merge nach main wieder scharf schalten oder bewusst so lassen | offen |
 | Produktions-Build | `SITE_ENV=production npm run check` muss ohne Fehler durchlaufen (indexierbar, Tracking aktiv) | offen |
 | UI/UX-Audit | Desktop und Handy: Hierarchie, Lesbarkeit, Abstände, Kontraste, Tastaturfokus, Alt-Texte, Navigation, Formulare, Animationen; Korrektur direkt (Bericht docs/AUDIT-UIUX.md) | erledigt (7 Punkte zur Entscheidung im Bericht) |
 | SEO-Audit und Optimierung | Nach dem UI/UX-Audit: Titles/Descriptions, Überschriften, interne Links, strukturierte Daten, Sitemap/robots, Weiterleitungen, Bilder/Alt-Texte, Ladezeit/Core Web Vitals, Ortsbezug auf Leistungsseiten, Kannibalisierung; Korrektur direkt | erledigt für die Vorschau (Bericht docs/AUDIT-SEO.md, 7 Punkte zur Entscheidung); nach Livegang mit Search Console und Keyword-Werkzeugen nachmessen |
+| OpenSEO-Projekt | Projekt für bauart-nrw.de anlegen, lokale Suchergebnisse und Rankings beobachten (siehe docs/AUDIT-SEO-2.md) | offen |
 | Monitoring nach Livegang | Erste Wochen: Search-Console-Fehler, Weiterleitungen stichprobenartig, Rankings der wichtigsten Seiten | offen |
 | Merge PR #1 | Nur mit Kemals Freigabe | offen |
