@@ -265,3 +265,8 @@
 @keyframes arrow-nudge{0%,62%,100%{transform:translate(0,0)}72%{transform:translate(3px,-3px)}82%{transform:translate(0,0)}90%{transform:translate(2px,-2px)}}
 @media(prefers-reduced-motion:reduce){.design .btn .btn-arrow{animation:none!important;transition:none;transform:none!important}}
 .design.motion-off .btn .btn-arrow{animation:none!important}
+/* Hero-Knöpfe gleich breit (Kemal 19.12.): beide Spalten so breit wie der längere Knopf, mittig */
+.design.home .hero .actions{display:inline-grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:12px;justify-content:center}
+.design.home .hero .actions .btn{justify-content:center;gap:18px;white-space:nowrap}
+@container(max-width:360px){.design.home .hero .actions{grid-auto-flow:row}}
+@container(max-width:600px){.design.home .hero .actions{gap:10px}.design.home .hero .actions .btn{padding-inline:14px;gap:12px}}
