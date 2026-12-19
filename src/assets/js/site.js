@@ -184,4 +184,31 @@
     arrows.forEach((a) => ao.observe(a));
     reduce.addEventListener('change', () => { if (!motionOn()) arrows.forEach((a) => a.classList.remove('is-live')); });
   }
+
+  // Glas-Glanz (Kemal 19.12.): Knöpfe und Fußzeile alle ~3 s, versetzt, nur sichtbare; Ticker an die Scrollposition gekoppelt
+  const glint = (host) => { const g = document.createElement('span'); g.className = 'glint'; g.setAttribute('aria-hidden', 'true'); host.prepend(g); return g; };
+  const shiners = [...document.querySelectorAll('.design .btn, .design .brand-footer')].map(glint);
+  if ('IntersectionObserver' in window && shiners.length) {
+    const seen = new Set();
+    const go = new IntersectionObserver((es) => es.forEach((e) => (e.isIntersecting ? seen.add(e.target) : seen.delete(e.target))), { threshold: 0.5 });
+    shiners.forEach((g) => { go.observe(g); g.addEventListener('animationend', () => g.classList.remove('run')); });
+    setInterval(() => {
+      if (!motionOn() || document.hidden) return;
+      [...seen].forEach((g, i) => setTimeout(() => g.classList.add('run'), i * 260));
+    }, 3000);
+  }
+  // Putz-Textur auf farbigen Flächen; verschiebt sich beim Scrollen leicht gegenläufig (bei „Bewegung reduzieren“ statisch)
+  const texes = [...document.querySelectorAll('.design .btn, .design .brand-footer, .design .ticker:not(.ticker-quiet), .design.c.home .services#d1-leistungen, .design .review, .design .dock-cta')].map((host) => { const t = document.createElement('span'); t.className = 'tex'; t.setAttribute('aria-hidden', 'true'); host.prepend(t); return t; });
+  const tickers = [...document.querySelectorAll('.design .ticker')].map(glint);
+  if (tickers.length || texes.length) {
+    let queued = false;
+    const move = () => {
+      queued = false;
+      const vh = innerHeight;
+      tickers.forEach((g) => { const r = g.getBoundingClientRect(); const p = (vh - r.top) / (vh + r.height); g.style.setProperty('--tg', Math.min(1, Math.max(0, p)).toFixed(4)); });
+      texes.forEach((t) => { const r = t.getBoundingClientRect(); if (r.bottom < 0 || r.top > vh) return; const p = (vh - r.top) / (vh + r.height); t.style.setProperty('--tx', Math.min(1, Math.max(0, p)).toFixed(3)); });
+    };
+    addEventListener('scroll', () => { if (!queued && motionOn()) { queued = true; requestAnimationFrame(move); } }, { passive: true });
+    move();
+  }
 })();
