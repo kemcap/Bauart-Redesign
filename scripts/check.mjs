@@ -126,12 +126,12 @@ if (checks.sitemap) {
 if (checks.redirects) {
   const seen = new Set();
   for (const r of redirects) {
-    const key = r.from + (r.query ? `?${r.query}` : "");
+    const key = r.from + (r.query ? `?${r.query}` : "") + (r.match === "prefix" ? "*" : "");
     if (seen.has(key)) fail("redirects", `doppelte Quelle ${key}`);
     seen.add(key);
     if (r.status === 410) continue;
     if (!resolve(r.to)) fail("redirects", `${key} → ${r.to}: Ziel existiert nicht`);
-    if (!r.query && resolve(r.from) && r.from !== r.to) fail("redirects", `${key}: Quelle ist zugleich eine Seite`);
+    if (!r.query && r.match !== "prefix" && resolve(r.from) && r.from !== r.to) fail("redirects", `${key}: Quelle ist zugleich eine Seite`);
     if (redirects.some((x) => !x.query && x.from === r.to)) fail("redirects", `${key} → ${r.to}: Kette`);
   }
   const ht = fs.readFileSync(path.join(dist, ".htaccess"), "utf8");

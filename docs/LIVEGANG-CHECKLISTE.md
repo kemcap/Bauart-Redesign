@@ -37,7 +37,9 @@ Status: **offen** · **in Arbeit** · **wartet auf Angabe** · **erledigt**
 | Favicon und App-Symbol | Aus dem Logo-Zeichen: favicon.ico, favicon.png, apple-touch-icon.png | erledigt |
 | Social-Vorschau | og:title/description/image (1200 px aus dem Seitenbild), twitter:card; nach Livegang mit Facebook-/LinkedIn-Debugger prüfen | erledigt (Prüfung nach Livegang) |
 | Kontakt auf dem Handy | tel:/mailto:-Links überall; Anruf-Knopf im Kopf auf dem Handy | erledigt |
-| 301-Weiterleitungen | Alle alten URLs dauerhaft weiterleiten (`src/_data/redirects.json`), nach Livegang stichprobenartig prüfen; Pflicht: Startseite, /innenaussenputz/, /akustik-trockenbau/ und die alten Beitrags-URLs mit „²“ (als `²` und als `%C2%B2`) | in Arbeit (angelegt, Prüfung nach Livegang) |
+| 301-Weiterleitungen | Alle alten URLs dauerhaft weiterleiten (`src/_data/redirects.json`, 91 Regeln inkl. Sammelregeln für Schlagwörter/Archive/Feeds), lokal auf Apache getestet (docs/AUDIT-LINKS.md); nach Livegang stichprobenartig prüfen; Pflicht: Startseite, /innenaussenputz/, /akustik-trockenbau/ und die alten Beitrags-URLs mit „²“ (als `²` und als `%C2%B2`) | in Arbeit (lokal grün, Prüfung nach Livegang) |
+| Alte Bild-Adressen | `/wp-content/uploads/…` nach dem WordPress-Umzug weiterleiten oder bewusst 404 (Entscheidung, docs/AUDIT-LINKS.md) | offen |
+| Externe Links | Nach Livegang einmal durchklicken (31 Stück, in der Arbeitsumgebung nicht prüfbar) | offen |
 | Cache-Header | Auf der echten Domain prüfen; Bilder auf 1 Jahr Cache (Entscheidung offen) | offen |
 | CI-Sperre geschützte Pfade | Vor Merge nach main wieder scharf schalten oder bewusst so lassen | offen |
 | Produktions-Build | `SITE_ENV=production npm run check` muss ohne Fehler durchlaufen (indexierbar, Tracking aktiv) | offen |

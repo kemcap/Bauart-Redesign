@@ -1,5 +1,6 @@
 // Hosting-Adapter "apache-htaccess" (R10): übersetzt nur Weiterleitungen, Kopfzeilen und
 // Cache-Regeln in das Format des Servers. Kein Transport, keine Zugangsdaten.
+const ORIGIN = "https://www.bauart-nrw.de";
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 export function renderHtaccess({ redirects, siteEnv, pathPrefix = "/", analytics = false }) {
@@ -19,21 +20,25 @@ export function renderHtaccess({ redirects, siteEnv, pathPrefix = "/", analytics
     "<IfModule mod_rewrite.c>",
     "RewriteEngine On",
   ];
-  if (siteEnv === "production") {
-    lines.push(
-      "# HTTPS und www erzwingen",
-      "RewriteCond %{HTTPS} !=on [OR]",
-      "RewriteCond %{HTTP_HOST} !^www\\. [NC]",
-      "RewriteRule ^(.*)$ https://www.bauart-nrw.de/$1 [R=301,L]",
-    );
-  }
   for (const r of inSubfolder ? [] : redirects) {
     const from = r.from.replace(/^\//, "");
-    const pattern = `^${esc(from)}$`;
+    // match "prefix": alles unterhalb des Pfads (z. B. alte Schlagwort-Seiten /tag/…).
+    // Exakte Pfade mit Schrägstrich am Ende greifen auch ohne ihn (/feed und /feed/).
+    const pattern = r.match === "prefix" ? `^${esc(from)}` : from.endsWith("/") ? `^${esc(from.slice(0, -1))}/?$` : `^${esc(from)}$`;
     const flag = r.status === 410 ? "G" : `R=${r.status}`;
     if (r.query) lines.push(`RewriteCond %{QUERY_STRING} (^|&)${esc(r.query)}(&|$)`);
-    const target = r.status === 410 ? "-" : `${r.to}${r.query ? "?" : ""}`;
+    // Live: Ziel absolut, damit alte http-/ohne-www-Adressen mit einem einzigen Sprung ankommen.
+    const origin = siteEnv === "production" ? ORIGIN : "";
+    const target = r.status === 410 ? "-" : `${origin}${r.to}${r.query ? "?" : ""}`;
     lines.push(`RewriteRule ${pattern} ${target} [${flag},L]`);
+  }
+  if (siteEnv === "production") {
+    lines.push(
+      "# HTTPS und www erzwingen (nach den Weiterleitungen, damit alte Adressen nur einen Sprung brauchen)",
+      "RewriteCond %{HTTPS} !=on [OR]",
+      "RewriteCond %{HTTP_HOST} !^www\\. [NC]",
+      `RewriteRule ^(.*)$ ${ORIGIN}/$1 [R=301,L]`,
+    );
   }
   lines.push("</IfModule>", "");
   lines.push(

@@ -281,9 +281,101 @@
     "status": 301
   },
   {
+    "from": "/",
+    "query": "page_id=1064",
+    "to": "/ratgeber/",
+    "status": 301,
+    "note": "WordPress-Kurzlink für Seiten"
+  },
+  {
+    "from": "/",
+    "query": "page_id=959",
+    "to": "/datenschutzerklaerung/",
+    "status": 301,
+    "note": "WordPress-Kurzlink für Seiten"
+  },
+  {
+    "from": "/",
+    "query": "page_id=855",
+    "to": "/kontakt/",
+    "status": 301,
+    "note": "WordPress-Kurzlink für Seiten"
+  },
+  {
+    "from": "/",
+    "query": "page_id=784",
+    "to": "/ueber-uns/",
+    "status": 301,
+    "note": "WordPress-Kurzlink für Seiten"
+  },
+  {
+    "from": "/",
+    "query": "page_id=686",
+    "to": "/wasserschadensanierung/",
+    "status": 301,
+    "note": "WordPress-Kurzlink für Seiten"
+  },
+  {
+    "from": "/",
+    "query": "page_id=667",
+    "to": "/fliesen-verlegung/",
+    "status": 301,
+    "note": "WordPress-Kurzlink für Seiten"
+  },
+  {
+    "from": "/",
+    "query": "page_id=654",
+    "to": "/innenaussenputz/",
+    "status": 301,
+    "note": "WordPress-Kurzlink für Seiten"
+  },
+  {
+    "from": "/",
+    "query": "page_id=636",
+    "to": "/fassadengestaltung-2/",
+    "status": 301,
+    "note": "WordPress-Kurzlink für Seiten"
+  },
+  {
+    "from": "/",
+    "query": "page_id=626",
+    "to": "/waermedaemmung/",
+    "status": 301,
+    "note": "WordPress-Kurzlink für Seiten"
+  },
+  {
+    "from": "/",
+    "query": "page_id=607",
+    "to": "/bodenlegen/",
+    "status": 301,
+    "note": "WordPress-Kurzlink für Seiten"
+  },
+  {
+    "from": "/",
+    "query": "page_id=596",
+    "to": "/akustik-trockenbau/",
+    "status": 301,
+    "note": "WordPress-Kurzlink für Seiten"
+  },
+  {
+    "from": "/",
+    "query": "page_id=569",
+    "to": "/tapezieren/",
+    "status": 301,
+    "note": "WordPress-Kurzlink für Seiten"
+  },
+  {
+    "from": "/",
+    "query": "page_id=513",
+    "to": "/anstrich-malerarbeiten/",
+    "status": 301,
+    "note": "WordPress-Kurzlink für Seiten"
+  },
+  {
     "from": "/category/bodenlegen/",
-    "to": "/ratgeber/thema/bodenlegen/",
-    "status": 301
+    "to": "/bodenlegen/",
+    "status": 301,
+    "note": "Themenseite hat weniger als 3 Beiträge (noindex), daher Ziel mit Inhalt"
   },
   {
     "from": "/category/foerderung/",
@@ -297,18 +389,21 @@
   },
   {
     "from": "/category/kernsanierung/",
-    "to": "/ratgeber/thema/kernsanierung/",
-    "status": 301
+    "to": "/kernsanierung/",
+    "status": 301,
+    "note": "Themenseite hat weniger als 3 Beiträge (noindex), daher Ziel mit Inhalt"
   },
   {
     "from": "/category/kosten-kernsanierung/",
-    "to": "/ratgeber/thema/kosten-kernsanierung/",
-    "status": 301
+    "to": "/ratgeber/kosten-kernsanierung/",
+    "status": 301,
+    "note": "Themenseite hat weniger als 3 Beiträge (noindex), daher Ziel mit Inhalt"
   },
   {
     "from": "/category/maler/",
-    "to": "/ratgeber/thema/maler/",
-    "status": 301
+    "to": "/ratgeber/thema/malerarbeiten/",
+    "status": 301,
+    "note": "Themenseite hat weniger als 3 Beiträge (noindex), daher Ziel mit Inhalt"
   },
   {
     "from": "/category/malerarbeiten/",
@@ -317,13 +412,15 @@
   },
   {
     "from": "/category/putzarbeiten/",
-    "to": "/ratgeber/thema/putzarbeiten/",
-    "status": 301
+    "to": "/innenaussenputz/",
+    "status": 301,
+    "note": "Themenseite hat weniger als 3 Beiträge (noindex), daher Ziel mit Inhalt"
   },
   {
     "from": "/category/ratgeber/",
-    "to": "/ratgeber/thema/ratgeber/",
-    "status": 301
+    "to": "/ratgeber/",
+    "status": 301,
+    "note": "Themenseite hat weniger als 3 Beiträge (noindex), daher Ziel mit Inhalt"
   },
   {
     "from": "/category/ratgeber-foerderung/",
@@ -342,8 +439,9 @@
   },
   {
     "from": "/category/tapezieren/",
-    "to": "/ratgeber/thema/tapezieren/",
-    "status": 301
+    "to": "/tapezieren/",
+    "status": 301,
+    "note": "Themenseite hat weniger als 3 Beiträge (noindex), daher Ziel mit Inhalt"
   },
   {
     "from": "/author/admin/",
@@ -365,5 +463,71 @@
     "to": null,
     "status": 410,
     "note": "Kommentarfunktion entfällt"
+  },
+  {
+    "from": "/category/allgemein/",
+    "to": "/ratgeber/",
+    "status": 301,
+    "note": "Kategorie stand in der alten Kategorie-Sitemap"
+  },
+  {
+    "from": "/sitemap_index.xml",
+    "to": "/sitemap.xml",
+    "status": 301,
+    "note": "alte Yoast-Sitemaps"
+  },
+  {
+    "from": "/post-sitemap.xml",
+    "to": "/sitemap.xml",
+    "status": 301
+  },
+  {
+    "from": "/page-sitemap.xml",
+    "to": "/sitemap.xml",
+    "status": 301
+  },
+  {
+    "from": "/category-sitemap.xml",
+    "to": "/sitemap.xml",
+    "status": 301
+  },
+  {
+    "from": "/wp-sitemap.xml",
+    "to": "/sitemap.xml",
+    "status": 301
+  },
+  {
+    "from": "/tag/",
+    "match": "prefix",
+    "to": "/ratgeber/",
+    "status": 301,
+    "note": "82 alte Schlagwort-Seiten"
+  },
+  {
+    "from": "/category/",
+    "match": "prefix",
+    "to": "/ratgeber/",
+    "status": 301,
+    "note": "übrige Kategorie-Unterseiten (Feeds, Blätterseiten)"
+  },
+  {
+    "from": "/author/",
+    "match": "prefix",
+    "to": "/ratgeber/",
+    "status": 301
+  },
+  {
+    "from": "/bauart-blog/",
+    "match": "prefix",
+    "to": "/ratgeber/",
+    "status": 301,
+    "note": "weitere Blätterseiten /bauart-blog/page/N/"
+  },
+  {
+    "from": "/2026/",
+    "match": "prefix",
+    "to": "/ratgeber/",
+    "status": 301,
+    "note": "Datumsarchive und Kommentar-Feeds alter Beiträge"
   }
 ]
