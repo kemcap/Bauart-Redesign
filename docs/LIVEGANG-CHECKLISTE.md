@@ -51,7 +51,7 @@ Status: **offen** · **in Arbeit** · **wartet auf Angabe** · **erledigt**
 | Performance | Lighthouse Handy 97–100, Desktop 100, CLS 0; WebP mit JPEG-Rückfall, Größen 480–1600 px (docs/AUDIT-PERFORMANCE.md); nach Livegang PageSpeed auf echter Domain und nach Cloudflare messen, nach 28 Tagen Core Web Vitals in der Search Console | erledigt für die Vorschau |
 | Sicherheit | Kopfzeilen, CSP mit Skript-Hashes, versteckte Dateien gesperrt, Upload prüft Server-Schlüssel, 0 bekannte Lücken (docs/AUDIT-SICHERHEIT.md); nach Livegang und nach Cloudflare Kopfzeilen auf der echten Domain prüfen (z. B. securityheaders.com) | erledigt für die Vorschau |
 | Lokale SEO | NAP einheitlich, Logo im Markup repariert (docs/AUDIT-LOKAL.md); nach Livegang Google-Profil, Apple/Bing, Das Örtliche, Gelbe Seiten, 11880, Social-Profile mit exakt gleichem NAP; alte verdrehte Telefonnummer suchen | offen (Website erledigt) |
-| Inhaltsaudit | 3 wichtige Punkte zur Entscheidung (Referenzpaket, Garantie, Markenschreibweise), docs/AUDIT-INHALT.md | wartet auf Entscheidung |
+| Inhaltsaudit | Markenschreibweise erledigt; offen: Referenzpaket, Garantie, docs/AUDIT-INHALT.md | wartet auf Entscheidung |
 | OpenSEO-Projekt | Projekt für bauart-nrw.de anlegen, lokale Suchergebnisse und Rankings beobachten (siehe docs/AUDIT-SEO-2.md) | offen |
 | Monitoring nach Livegang | Erste Wochen: Search-Console-Fehler, Weiterleitungen stichprobenartig, Rankings der wichtigsten Seiten | offen |
 | Merge PR #1 | Nur mit Kemals Freigabe | offen |

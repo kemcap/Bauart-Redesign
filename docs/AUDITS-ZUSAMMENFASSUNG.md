@@ -13,7 +13,7 @@
 
 1. **Startseite „Motive aus dem BAUART-Referenzpaket“** umformulieren oder Bereich bis zu echten Fotos ausblenden (Inhalt, AUDIT-INHALT 1).
 2. **„100 % Garantie auf die Qualität“** auf Über uns streichen oder ersetzen (Inhalt, AUDIT-INHALT 2).
-3. **Markenschreibweise** einheitlich „BAUART“ / „BAUART Projekte GmbH“; auf Go ersetze ich alle Stellen (AUDIT-INHALT 3).
+3. **Markenschreibweise** erledigt 19.12.: „BAUART“ im Text, voller Name nur wo nötig (AUDIT-INHALT 3).
 4. **Alte Bild-Adressen `/wp-content/uploads/…`** nach dem WordPress-Umzug weiterleiten oder 404 (AUDIT-LINKS).
 5. **Datenschutz Abschnitt 8** an die neuen Formularfelder anpassen und Hinweis am Absende-Knopf festlegen (bei der Formular-Anbindung, AUDIT-RECHT).
 6. **Berufsbezeichnung im Impressum** mit dem Handwerksrollen-Eintrag abgleichen (AUDIT-RECHT).

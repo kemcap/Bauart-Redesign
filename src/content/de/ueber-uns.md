@@ -1,12 +1,12 @@
 ---
-title: "Über uns – BAUART Projekte GmbH in Gummersbach"
-description: "BAUART Projekte GmbH aus Gummersbach: seit 2019 Renovierung, Innenausbau und Handwerksleistungen im Oberbergischen Kreis. Lernen Sie uns kennen."
+title: "Über uns – BAUART in Gummersbach"
+description: "BAUART aus Gummersbach: seit 2019 Renovierung, Innenausbau und Handwerksleistungen im Oberbergischen Kreis. Lernen Sie uns kennen."
 lang: "de"
 translationKey: "about"
 permalink: "/ueber-uns/"
 indexing: "index"
-heading: "Wer ist BauArt?"
-heroTitle: "Wer ist <em>BauArt?</em>"
+heading: "Wer ist BAUART?"
+heroTitle: "Wer ist <em>BAUART?</em>"
 crumbs: [{ "label": "Über uns" }]
 lead: "Seit 2019 begleiten wir Renovierungs- und Innenausbauprojekte in Gummersbach und im Oberbergischen Kreis."
 heroSwap: true

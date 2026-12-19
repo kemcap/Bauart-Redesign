@@ -7,7 +7,7 @@ Stand 19.12.2026 · Geprüft: sichtbarer Text aller 48 Seiten (Startseite, 10 Le
 
 1. **„Motive aus dem BAUART-Referenzpaket“ (Startseite, Bereich „Einblicke“)**: Die Bilder sind Stock- und KI-Bilder, keine eigenen Projekte. „Referenz“ legt eigene Arbeiten nahe und kann als irreführend gelesen werden. Vorschlag: „Beispielbilder“ oder „Gestaltungsideen“, oder den Bereich erst mit echten Fotos zeigen. Gleiches gilt für den Alt-Text „Motiv aus dem BAUART-Bildbestand“.
 2. **„100 % Garantie auf die Qualität“ (Über uns, Tapezierarbeiten)**: Eine Garantie ist rechtlich ein bindendes Versprechen (§ 443 BGB) mit Pflichtangaben. Vorschlag: streichen oder konkret machen („Wir verwenden ausschließlich Tapeten aus dem Fachhandel.“).
-3. **Markenschreibweise uneinheitlich**: „BAUART“ (Design-Seiten, Firmenname), „BauArt“ (91×, vor allem Ratgeber), „BauArt NRW“ (61×), „Bauart“ (4×), dazu „Wer ist BauArt?“ als H1 auf Über uns. Vorschlag: überall „BAUART“ im Text, „BAUART Projekte GmbH“ für die Firma. Das ist eine Inhaltsentscheidung; auf Go ersetze ich es in einem Durchgang.
+3. **Markenschreibweise uneinheitlich**: „BAUART“ (Design-Seiten, Firmenname), „BauArt“ (91×, vor allem Ratgeber), „BauArt NRW“ (61×), „Bauart“ (4×), dazu „Wer ist BauArt?“ als H1 auf Über uns. Vorschlag: überall „BAUART“ im Text, „BAUART Projekte GmbH“ für die Firma. **Erledigt 19.12. (Kemal):** Kurzname „BAUART“ im Text, voller Name nur in Impressum, Datenschutz, Startseiten-Title und strukturierten Daten. Kundenzitate in den Bewertungen bleiben wörtlich.
 
 ## Unbelegte oder sehr allgemeine Aussagen
 
