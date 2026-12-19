@@ -13,7 +13,8 @@ Status: **offen** · **in Arbeit** · **wartet auf Angabe** · **erledigt**
 | Search Console | Property für bauart-nrw.de anlegen, Verifizierungs-Code in `src/modules/consent/config.json` (`searchConsoleToken`) eintragen, nach Livegang Sitemap einreichen und Indexierung prüfen | wartet auf Angabe (Code) |
 | Kontaktformular | Versandweg festlegen (Dienst oder eigenes Backend), serverseitige Prüfung, Spam-Schutz (Honeypot + Zeit), Anfragen-Limit, Bestätigung nach Versand, Empfängeradresse; danach optionaler Foto-Upload; Datenschutz um den Versandweg ergänzen | offen |
 | Cloudflare | DNS/Proxy einrichten, danach Cache-Header und Ladezeiten neu messen, Konflikte mit one.com-Varnish prüfen | offen |
-| Google Analytics 4 | Mess-ID (`G-…`) in `src/modules/consent/config.json` eintragen, Aufbewahrungsdauer festlegen, Google-Auftragsverarbeitung bestätigen | wartet auf Angabe |
+| Google Analytics 4 | Mess-ID `G-JEM2588XSC` eingetragen (Stream „Webseite“, Property 544520579; lädt nur in Produktion auf https://www.bauart-nrw.de nach Einwilligung). Offen: Aufbewahrungsdauer festlegen (z. B. 14 Monate, auch in der Datenschutzerklärung), Google-Auftragsverarbeitung bestätigen | in Arbeit (ID erledigt) |
+| GA4 nicht doppelt | Der Stream bekommt derzeit Daten vom alten WordPress. Beim Umzug nach `/alt/` das GA-Tag/Plugin im alten WordPress abschalten, damit nicht beide Seiten in denselben Stream senden; danach in GA4 „Echtzeit“ prüfen | offen |
 | Google-Unternehmensprofil | Neue Website-URL im Profil eintragen (Profilverwaltung bei BAUART) | offen |
 | Strukturierte Daten | GeneralContractor, Service, BreadcrumbList, BlogPosting eingebaut; Öffnungszeiten/Geo nur nach Bestätigung; nach Livegang im Rich-Results-Test prüfen | in Arbeit |
 | Google-Bewertungen | Täglicher Abgleich per GitHub-Workflow; Weg klären (Business-Profile-API = alle Bewertungen, braucht Profilzugriff; Places-API = nur 5). Frage an BAUART, wer das Profil verwaltet | offen |

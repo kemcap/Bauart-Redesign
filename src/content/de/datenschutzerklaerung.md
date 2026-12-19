@@ -49,7 +49,7 @@ Darüber hinaus lädt diese Website keine Schriften, Karten oder Videos von Drit
 
 ## 5. Statistik mit Google Analytics 4
 
-Nur wenn Sie einwilligen, nutzen wir Google Analytics 4, einen Webanalysedienst der Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland („Google“). Damit sehen wir, wie Besucher die Website nutzen, zum Beispiel welche Seiten aufgerufen werden, und können Inhalte verbessern. Die Messung läuft unter der Mess-ID [PLATZHALTER: GA4-MESSID].
+Nur wenn Sie einwilligen, nutzen wir Google Analytics 4, einen Webanalysedienst der Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland („Google“). Damit sehen wir, wie Besucher die Website nutzen, zum Beispiel welche Seiten aufgerufen werden, und können Inhalte verbessern. Die Messung läuft unter der Mess-ID G-JEM2588XSC.
 
 **Verarbeitete Daten:** gekürzte IP-Adresse, Geräte- und Browserinformationen, ungefährer Standort (Land/Stadt), aufgerufene Seiten, Verweildauer, Herkunft des Besuchs. Dazu setzt Google Cookies wie „_ga“ und „_ga_*“ mit einer Laufzeit von bis zu 2 Jahren. Werbefunktionen und Google Signals nutzen wir nicht; wir arbeiten mit dem Google Consent Mode, bei dem Werbe-Speicherung immer abgelehnt bleibt.
 
