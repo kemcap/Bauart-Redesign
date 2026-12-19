@@ -13,7 +13,7 @@ order: 8
 
 ## Fliesen Verlegen
 
-![Fliesenverlegung](/assets/images/uploads/2023/02/fliesen-3d-illustration-modern-geometric-wallpaper-white-tiles-with-wooden-walnut-decor-klein.jpg)
+![Fliesenverlegung](/assets/images/uploads/2023/02/fliesenleger-bei-der-arbeit.jpg)
 
 *Vorbereitung, Verlegearten und Fliesengrößen - alles was Sie wissen müssen*
 

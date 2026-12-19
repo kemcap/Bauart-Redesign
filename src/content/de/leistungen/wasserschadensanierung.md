@@ -25,4 +25,4 @@ In manchen Fällen kann auch eine Nachbehandlung des betroffenen Bereichs erford
 
 Insgesamt ist eine professionelle Wasserschadensanierung eine komplexe Aufgabe, die eine genaue Planung und Durchführung erfordert. Nur so kann ein effektives Ergebnis erzielt werden.
 
-![Wasserschadensanierung](/assets/images/uploads/2023/02/wasserschadensanierung-water-damager-after-flooding-in-basement-with-furniture-floating.jpg)
+![Wasserschadensanierung](/assets/images/uploads/2023/02/wasserschadensanierung-bautrockner.jpg)

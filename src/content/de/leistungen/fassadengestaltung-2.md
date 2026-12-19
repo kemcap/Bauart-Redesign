@@ -6,6 +6,7 @@ translationKey: "service-fassadengestaltung"
 permalink: "/fassadengestaltung-2/"
 indexing: "index"
 heading: "Fassadengestaltung"
+heroImage: "/assets/images/uploads/2023/02/fassadengestaltung-pinsel-fassade.jpg"
 serviceKey: "fassadengestaltung"
 order: 6
 ---

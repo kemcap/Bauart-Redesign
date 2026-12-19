@@ -214,7 +214,7 @@ export default function (eleventyConfig) {
   eleventyConfig.addPlugin(HtmlBasePlugin);
   eleventyConfig.addPlugin(eleventyImageTransformPlugin, {
     formats: ["webp", "auto"],
-    widths: [480, 960, 1600],
+    widths: [480, 960, 1600, "auto"],
     failOnError: true,
     htmlOptions: {
       imgAttributes: { loading: "lazy", decoding: "async", sizes: "(max-width: 900px) 100vw, 60vw" },

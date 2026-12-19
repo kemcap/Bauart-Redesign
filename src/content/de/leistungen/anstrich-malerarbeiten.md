@@ -74,4 +74,4 @@ Es ist jedoch wichtig zu beachten, dass Farben von Person zu Person unterschiedl
 
 [Farben bei Brillux erkunden](https://www.brillux.de/farbtoene-muster/farbtoene/)
 
-![Malerarbeiten](/assets/images/uploads/2023/02/painting-service-40-1.jpg)
+![Maler mit Farbfächer streicht eine Wand blau](/assets/images/uploads/2023/02/anstricharbeiten-farbpalette-maler.jpg)

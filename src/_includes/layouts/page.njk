@@ -8,7 +8,7 @@ layout: layouts/base.njk
 {%- if s.image %}
 <section class="section about{% if loop.index is even %} about-flip{% endif %}"><div class="about-pic" data-reveal="">{{ s.image | safe }}</div><div class="about-copy" data-reveal="">{% if s.kicker or s.heading %}<span class="kicker">{{ loop.index | pad2 }} / {{ s.kicker or heading }}</span>{% endif %}{% if s.heading %}<h2>{{ s.heading | safe }}</h2>{% endif %}<div class="prose">{{ s.body | safe }}</div></div></section>
 {%- else %}
-<section class="section{% if legal %} legal-section{% endif %}"><div class="section-title" data-reveal="">{% if s.kicker or s.heading %}<span class="kicker">{{ loop.index | pad2 }}{% if s.kicker %} / {{ s.kicker }}{% endif %}</span>{% endif %}{% if s.heading %}<h2>{{ s.heading | safe }}</h2>{% endif %}</div><div class="prose{% if s.hasSteps %} steps{% endif %}{% if legal %} legal{% endif %}" data-reveal="">{{ s.body | safe }}</div></section>
+<section class="section{% if legal %} legal-section{% else %} text-section{% endif %}"><div class="section-title" data-reveal="">{% if s.kicker or s.heading %}<span class="kicker">{{ loop.index | pad2 }}{% if s.kicker %} / {{ s.kicker }}{% endif %}</span>{% endif %}{% if s.heading %}<h2>{{ s.heading | safe }}</h2>{% endif %}</div><div class="prose{% if s.hasSteps %} steps{% endif %}{% if legal %} legal{% endif %}" data-reveal="">{{ s.body | safe }}</div></section>
 {%- endif %}
 {%- endfor %}
 {% if serviceKey %}{% include "partials/service-extras.njk" %}{% endif %}

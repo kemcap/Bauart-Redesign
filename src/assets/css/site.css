@@ -194,3 +194,9 @@
 /* Startseite: großer Claim ist nur Gestaltung (p.hero-title), die inhaltliche Aussage ist die H1 (h1.hero-lead). Optik unverändert. */
 .design .hero .hero-title{font-family:Georgia,serif;font-weight:400}
 .design .hero h1.hero-lead{font-family:Arial,Helvetica,sans-serif;font-weight:400;letter-spacing:normal;margin-top:0}
+
+/* Textsektionen auf Unterseiten: Titel links (mitlaufend), Text rechts – statt schmal links angeschlagen */
+.design .section.text-section{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);column-gap:clamp(32px,6vw,96px);align-items:start}
+.design .section.text-section > .section-title{position:sticky;top:110px;margin:0}
+.design .section.text-section > .prose{max-width:72ch}
+@container(max-width:850px){.design .section.text-section{display:block}.design .section.text-section > .section-title{position:static;margin-bottom:23px}}
