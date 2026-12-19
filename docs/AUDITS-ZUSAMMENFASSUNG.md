@@ -11,14 +11,14 @@
 
 ## Offene Entscheidungen (neu aus diesen Audits)
 
-1. **Startseite „Motive aus dem BAUART-Referenzpaket“** umformulieren oder Bereich bis zu echten Fotos ausblenden (Inhalt, AUDIT-INHALT 1).
-2. **„100 % Garantie auf die Qualität“** auf Über uns streichen oder ersetzen (Inhalt, AUDIT-INHALT 2).
+1. **Startseite „Motive aus dem BAUART-Referenzpaket“** umformulieren oder Bereich bis zu echten Fotos ausblenden (Inhalt, AUDIT-INHALT 1). **Kemal 19.12.: bleibt so.**
+2. **„100 % Garantie auf die Qualität“** auf Über uns streichen oder ersetzen (Inhalt, AUDIT-INHALT 2). **Kemal 19.12.: bleibt so.**
 3. **Markenschreibweise** erledigt 19.12.: „BAUART“ im Text, voller Name nur wo nötig (AUDIT-INHALT 3).
 4. **Alte Bild-Adressen `/wp-content/uploads/…`** nach dem WordPress-Umzug weiterleiten oder 404 (AUDIT-LINKS).
 5. **Datenschutz Abschnitt 8** an die neuen Formularfelder anpassen und Hinweis am Absende-Knopf festlegen (bei der Formular-Anbindung, AUDIT-RECHT).
 6. **Berufsbezeichnung im Impressum** mit dem Handwerksrollen-Eintrag abgleichen (AUDIT-RECHT).
 7. **Bildrechte** für alle Fotos bestätigen (AUDIT-RECHT).
-8. **Brandschutz, bauhistorische Putze, Gründungsjahr 2019** bestätigen (AUDIT-INHALT).
+8. **Brandschutz, bauhistorische Putze, Gründungsjahr 2019** bestätigen (AUDIT-INHALT). **Kemal 19.12.: bestätigt.**
 9. **HSTS `includeSubDomains`** erst nach Cloudflare (AUDIT-SICHERHEIT).
 
 Weiter offen aus früheren Runden: Platzhalter Impressum/Datenschutz, GA4-Mess-ID, Search-Console-Code,
