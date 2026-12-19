@@ -21,10 +21,10 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function get(url, method = "GET") {
   for (let i = 0; i < 4; i++) {
     const r = await fetch(url, { method, redirect: "manual", headers: { "User-Agent": "BAUART-Audit/1.0" } }).catch((e) => ({ status: 0, error: e }));
-    if (r.status !== 429) return r;
-    await sleep(3000 * (i + 1));
+    if (r.status !== 429 && r.status !== 0) return r;
+    await sleep(3000 * (i + 1)); // 429 = Server bremst, 0 = Netzwerkfehler: erneut versuchen
   }
-  return { status: 429 };
+  return { status: "429/Netzwerkfehler nach 4 Versuchen" };
 }
 
 // ---------- 1. Kopfzeilen ----------
