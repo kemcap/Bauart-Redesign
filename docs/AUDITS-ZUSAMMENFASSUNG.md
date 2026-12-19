@@ -21,6 +21,6 @@
 8. **Brandschutz, bauhistorische Putze, Gründungsjahr 2019** bestätigen (AUDIT-INHALT). **Kemal 19.12.: bestätigt.**
 9. **HSTS `includeSubDomains`** erst nach Cloudflare (AUDIT-SICHERHEIT).
 
-Weiter offen aus früheren Runden: Platzhalter Impressum/Datenschutz, GA4-Mess-ID, Search-Console-Code,
+Weiter offen aus früheren Runden (GA4-Mess-ID und Search-Console-Code erledigt 19.12.): Platzhalter Impressum/Datenschutz,
 Öffnungszeiten/Geo, Bergneustadt, H1 mit Ort, Bilder-Cache 1 Jahr, Merge PR #1.
 Stand aller Punkte: [LIVEGANG-CHECKLISTE.md](LIVEGANG-CHECKLISTE.md).
