@@ -13,5 +13,5 @@ layout: layouts/base.njk
 <div class="aside-box"><span class="kicker">{{ 'blog.questions' | t }}</span><h3><a href="{{ organization.phoneHref }}">{{ organization.phoneDisplay }}</a></h3><p><a href="mailto:{{ organization.email }}">{{ organization.email }}</a></p><a class="btn" href="{{ navigation.cta.href }}">{{ navigation.cta.key | t }}<span aria-hidden="true">↗</span></a></div>
 <div class="aside-box"><span class="kicker">{{ 'blog.topics' | t }}</span><p class="topic-links">{% for c in categories %}<a href="{{ site.urls.topic | replace('{slug}', c | slugify) }}">{{ c }}</a>{% endfor %}</p></div>
 </aside></div></section>
-{%- set related = collections.posts | postsByTopics(categories, page.url, 3) -%}
-{% if related.length %}<section class="section services related"><div class="section-title" data-reveal=""><span class="kicker">{{ 'blog.relatedKicker' | t }}</span><h2>{{ 'blog.related' | t }}</h2></div><div class="cards">{% for post in related %}{% include "partials/card.njk" %}{% endfor %}</div></section>{% endif %}
+{%- set related = collections.posts | postsByTopics(categories, page.url, 9, tags, true) -%}
+{% if related.length %}<section class="section services related"><div class="section-title" data-reveal=""><span class="kicker">{{ 'blog.relatedKicker' | t }}</span><h2>{{ 'blog.related' | t }}</h2></div><div class="cards related-cards">{% for post in related %}{% include "partials/card.njk" %}{% endfor %}</div></section>{% endif %}

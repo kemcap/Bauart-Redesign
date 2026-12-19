@@ -148,8 +148,15 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("moduleActive", function (name, pageModules) {
     return activeModules.includes(name) && (pageModules || []).includes(name);
   });
-  eleventyConfig.addFilter("postsByTopics", (posts, topics, exclude, limit = 3) =>
-    (posts || []).filter((p) => p.url !== exclude && (p.data.categories || []).some((c) => topics.includes(c))).slice(0, limit));
+  // Passende Beiträge: nach Überschneidung sortiert (gemeinsame Kategorien zählen doppelt, gemeinsame Schlagwörter einfach),
+  // bei Gleichstand neuere zuerst. Mit fill werden fehlende Plätze mit den neuesten übrigen Artikeln aufgefüllt.
+  eleventyConfig.addFilter("postsByTopics", (posts, topics, exclude, limit = 3, tags = [], fill = false) => {
+    const score = (p) => 2 * (p.data.categories || []).filter((c) => topics.includes(c)).length
+      + (p.data.tags || []).filter((t) => (tags || []).includes(t)).length;
+    return (posts || []).filter((p) => p.url !== exclude)
+      .map((p) => ({ p, s: score(p) })).filter((x) => fill || x.s > 0)
+      .sort((a, b) => b.s - a.s || b.p.date - a.p.date).slice(0, limit).map((x) => x.p);
+  });
   eleventyConfig.addFilter("postsInTopic", (posts, name) => (posts || []).filter((p) => (p.data.categories || []).includes(name)));
   // Teilt gerendertes HTML an <h2> in Abschnitte; ein kursiver Absatz direkt davor ist die Dachzeile.
   eleventyConfig.addFilter("sections", (html) => {
