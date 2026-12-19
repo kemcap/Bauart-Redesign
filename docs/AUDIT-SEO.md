@@ -31,8 +31,8 @@ Komprimierung, Cache-Laufzeiten und blockierendes CSS meldet Lighthouse nur auf 
 
 ## Zur Entscheidung (Inhalt, nicht geändert)
 
-1. **Kannibalisierung Malerarbeiten:** Die Beiträge „Malerarbeiten: Kosten, Ablauf und worauf Kunden achten sollten“ und „Malerarbeiten Kosten: Was kostet ein Maler pro m²?“ zielen auf dieselbe Suche, dazu kommt die Leistungsseite. Vorschlag: die beiden Beiträge zusammenlegen und den schwächeren per 301 umleiten.
-2. **Kannibalisierung Badumbau/Pflegekasse:** Zwei fast gleiche Beiträge. Vorschlag wie oben.
+1. **Malerarbeiten (entschieden 19.12.):** nicht zusammenlegen. Der Kosten-Beitrag bleibt auf „Malerarbeiten Kosten“ optimiert. Der andere Beitrag ist jetzt auf Ablauf und Vorbereitung ausgerichtet (Title, H1, Description ohne „Kosten“, URL unverändert). Beide sind gegenseitig verlinkt. **Erledigt.**
+2. **Badumbau/Pflegekasse (entschieden 19.12.):** Die Beiträge ergänzen sich (Grundlagen und Eigenleistung), bleiben getrennt und sind gegenseitig verlinkt. **Erledigt.**
 3. **Kernsanierung ohne Leistungsseite:** Die Kachel „Kernsanierung“ führt auf einen Ratgeber-Beitrag. Die neue Seite Immobilienwirtschaft behandelt Wohnungs- und Kernsanierung. Vorschlag: die Kachel dorthin verlinken oder eine eigene Leistungsseite Kernsanierung (Privatkunden) anlegen.
 4. **Doppelte Themen:** „Maler“ und „Malerarbeiten“ sowie „Kernsanierung“ und „kosten kernsanierung“ sind getrennte Kategorien aus WordPress. Vorschlag: zusammenlegen und die alten Themen-URLs auf die verbleibende umleiten.
 5. **H1 der Leistungsseiten ohne Ort:** Die Titles haben jetzt Ortsbezug. Ob auch die sichtbaren H1 „… in Gummersbach“ bekommen sollen, ist eine Gestaltungsfrage; die H1 sind unverändert.
