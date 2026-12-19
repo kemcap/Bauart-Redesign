@@ -1,7 +1,7 @@
 # Offene Fragen – vor dem Livegang klären
 
-- **Datenschutzerklärung** neu erstellen; der jetzige Text beschreibt die alte WordPress-Seite (K9, Release-Blocker).
-- **Impressum** rechtlich prüfen (u. a. Hinweis EU-Streitschlichtung, Bild- und Webdesign-Nachweise) (K9, Release-Blocker).
+- **Datenschutzerklärung**: Entwurf für die neue Seite liegt vor (Stand 19.12.2026). Rechtlich prüfen; Hosting-Vertrag (one.com, AV-Vertrag) und Formulardienst ergänzen (K9, Release-Blocker).
+- **Impressum**: Entwurf aktualisiert (§ 5 DDG statt TMG, Hinweis auf EU-OS-Plattform entfernt, leere Zeile „berufsrechtliche Regelungen“ entfernt, Webdesign CreAid-Media, Fotobearbeitung pixeldreams.de). Rechtlich prüfen, ob berufsrechtliche Regelungen anzugeben sind (K9, Release-Blocker).
 - **Formular-Backend**: Dienst oder eigenes Backend festlegen; bis dahin sendet das Formular nichts (A7, S4).
 - **Transportweg und Server**: one.com als Apache mit `.htaccess` bestätigen; Zugang nur für das Zielverzeichnis (R10, S7).
 - **Vorschau-Domain** und Schutz der Vorschau festlegen (R4).

@@ -32,6 +32,10 @@ Format: Datum · Regel-ID · Entscheidung · Grund. Verworfene Ansätze stehen u
 - 2026-12-19 · R10 · `PATH_PREFIX` (z. B. `/redesign/`) baut die Seite für einen Unterordner; im Unterordner entfallen die Weiterleitungen der Live-Seite. Ohne Variable bleibt alles wie bisher. · Vorschau neben der laufenden WordPress-Seite.
 - 2026-12-19 · K10 · **Abweichung:** Der CI-Job `protected-paths` blockiert nicht mehr (`continue-on-error`), kein Label `freigabe` nötig. · Kemal: keine Labels oder Pflichtprüfungen, die den Ablauf aufhalten.
 
+- 2026-12-19 · V4.3 · Farben der Gutenberg-Module in den Ratgeber-Artikeln auf die Farbwelt des Designs abgebildet (Blau → Grün #465b48, Rot → Dunkelgrün #344338, Hellgrün → Linienton, Flächen → Beige). Struktur unverändert. Skript: `tools/ratgeber-farben.py`. · Kemal: Artikel sollen ruhiger und im neuen Design erscheinen.
+- 2026-12-19 · V4.3 · Startseite: Leistungs-Laufband (nur CSS) unter dem Hero; Hero + Laufband = 100svh. Einblicke: Kartenbeschriftung oben, abgelegte Karten gleiten zur Seite und blenden aus. · Kemal.
+- 2026-12-19 · K9 · Impressum und Datenschutz als Entwurf mit heutigem Stand; nur Fakten der neuen Website, keine erfundenen Angaben. · Kemal.
+
 ## Verworfen
 - 2026-12-18 · Eigener Entwurf „angelehnt“ an das Design (Source Serif/Inter) – verworfen, kein Nachbau.
 - 2026-12-18 · Einarbeitung des Kundenbriefings in die Startseite – verworfen auf Anweisung.

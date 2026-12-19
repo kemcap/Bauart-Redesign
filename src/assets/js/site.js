@@ -92,11 +92,14 @@
     const deck = sec.querySelector('.stack-deck');
     cards.forEach((c, i) => {
       const t = val - i, old = Math.max(0, t), future = Math.max(0, -t);
-      const yy = t >= 0 ? old * base : future <= 1 ? future * (deck.clientHeight * 0.92) : deck.clientHeight * (0.92 + (future - 1) * 0.15);
+      // Abgelegte Karten wandern sanft zur Seite aus dem Stapel und blenden dabei aus,
+      // kommende Karten blenden weich ein; nichts verschwindet schlagartig.
+      const out = Math.min(old, 1.2);
+      const yy = t >= 0 ? out * base : future <= 1 ? future * (deck.clientHeight * 0.92) : deck.clientHeight * (0.92 + (future - 1) * 0.15);
       c.style.setProperty('--stack-y', `${yy}px`);
-      c.style.setProperty('--stack-x', `${t >= 0 ? old * (compact ? 4 : 8) : 0}px`);
-      c.style.setProperty('--stack-scale', t >= 0 ? 1 - Math.min(old, 3) * 0.025 : 1);
-      c.style.setProperty('--stack-opacity', future > 1.1 ? 0 : 1);
+      c.style.setProperty('--stack-x', `${t >= 0 ? out * deck.clientWidth * (compact ? 0.35 : 0.5) : 0}px`);
+      c.style.setProperty('--stack-scale', t >= 0 ? 1 - out * 0.06 : 1);
+      c.style.setProperty('--stack-opacity', t >= 0 ? clamp(1 - old * 0.9, 0, 1) : clamp(1 - (future - 1) / 0.35, 0, 1));
       c.style.setProperty('--stack-z', i + 1);
       c.classList.toggle('is-current', i === idx);
       c.tabIndex = i === idx ? 0 : -1;

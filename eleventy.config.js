@@ -154,6 +154,10 @@ export default function (eleventyConfig) {
   // Teilt gerendertes HTML an <h2> in Abschnitte; ein kursiver Absatz direkt davor ist die Dachzeile.
   eleventyConfig.addFilter("sections", (html) => {
     const parts = String(html).split(/(?=(?:<p><em>[^<]*<\/em><\/p>\s*)?<h2[ >])/);
+    // Eine allein stehende Dachzeile entsteht, wenn der Split auch direkt vor <h2> greift: an den nächsten Teil hängen.
+    for (let i = parts.length - 2; i >= 0; i--) {
+      if (/^\s*<p><em>[^<]*<\/em><\/p>\s*$/.test(parts[i])) { parts[i + 1] = parts[i].trim() + parts[i + 1]; parts.splice(i, 1); }
+    }
     return parts.map((chunk) => {
       const kicker = (chunk.match(/^<p><em>([^<]*)<\/em><\/p>\s*/) || [])[1] || "";
       let rest = chunk.replace(/^<p><em>[^<]*<\/em><\/p>\s*/, "");

@@ -6,24 +6,24 @@ translationKey: "imprint"
 permalink: "/impressum/"
 indexing: "noindex"
 heading: "Impressum"
-releaseBlocker: "Text unverändert von der alten Website. Vor dem Livegang rechtlich prüfen (u. a. EU-Streitschlichtung, Webdesign- und Bildnachweise)."
+releaseBlocker: "Entwurf, Stand 19.12.2026, auf Basis des bisherigen Impressums. Vor dem Livegang rechtlich prüfen."
 heroAsset: "paper"
 legal: true
 crumbs: [{ "label": "Impressum" }]
 ---
-Angaben gemäß § 5 TMG
+Angaben gemäß § 5 Digitale-Dienste-Gesetz (DDG)
 
-**BAUART Projekte GmbH**  
+**{{ organization.legalName }}**  
 {{ organization.street }}  
-51645 Gummersbach
+{{ organization.postalCode }} {{ organization.city }}
 
 **Vertreten durch:**  
 Ramazan Yorulmaz & Ali Yorulmaz
 
 ## Kontakt
 
-Telefon: 022615896404  
-E-Mail: info(at)BauArt-nrw.de
+Telefon: [{{ organization.phoneDisplay }}]({{ organization.phoneHref }})  
+E-Mail: [{{ organization.email }}](mailto:{{ organization.email }})
 
 ## Umsatzsteuer-ID
 
@@ -38,39 +38,26 @@ Handwerkskammer zu Köln, Heumarkt 12, 50667 Köln
 
 Verliehen in: Deutschland
 
-Es gelten folgende berufsrechtliche Regelungen:
-
 ## Angaben zur Berufshaftpflichtversicherung
 
 **Name und Sitz des Versicherers:**
 
-Mecklenburgische Versicherungs-Gesellschaft auf Gegenseitigkeit
-
-(Versicherungsverein auf Gegenseitigkeit, VVaG)
-
+Mecklenburgische Versicherungs-Gesellschaft auf Gegenseitigkeit  
+(Versicherungsverein auf Gegenseitigkeit, VVaG)  
 Platz der Mecklenburgischen 1  
 30625 Hannover
 
 Telefon: 0511 5351-0  
 Telefax: 0511 5351-4444
 
-## EU-Streitschlichtung
-
-Die Europäische Kommission stellt eine Plattform zur Online-Streitbeilegung (OS) bereit:
-
-https://ec.europa.eu/consumers/odr/.
-
-Unsere E-Mail-Adresse finden Sie oben im Impressum.
-
 ## Verbraucherstreitbeilegung/Universalschlichtungsstelle
 
-Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer
+Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.
 
-Verbraucherschlichtungsstelle teilzunehmen.
+## Webdesign und Bildnachweise
 
-Quelle: e-recht24.de
-
-Webdesign: [pixeldreams.de](https://www.pixeldreams.de)  
+Webdesign: [CreAid-Media]({{ organization.agency.url }})  
+Fotobearbeitung: [pixeldreams.de](https://www.pixeldreams.de)  
 Fotos: [freepik](https://www.freepik.com/)
 
 Hier gelangen Sie zu unserer [Datenschutzerklärung](/datenschutzerklaerung/).
