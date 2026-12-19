@@ -274,17 +274,16 @@
 @container(max-width:600px){.design.home .hero .actions{gap:10px}.design.home .hero .actions .btn{padding-inline:14px;gap:12px}}
 /* Glas-Glanz (Kemal 19.12.): schräger Lichtstreifen; nur transform/opacity, aus bei „Bewegung reduzieren“ */
 .design .btn,.design .brand-footer,.design .ticker{position:relative}
-.glint{position:absolute;inset:0;overflow:hidden;pointer-events:none;border-radius:inherit;z-index:1}
-.glint::before{content:"";position:absolute;top:-20%;bottom:-20%;left:0;width:var(--glint-w,38%);background:linear-gradient(100deg,transparent 0,rgba(255,255,255,0) 22%,rgba(255,255,255,var(--glint-a,.32)) 50%,rgba(255,255,255,0) 78%,transparent 100%);transform:translateX(-120%) skewX(-18deg);opacity:0;will-change:transform}
-.glint.run::before{animation:glint var(--glint-t,1.1s) cubic-bezier(.45,.05,.25,1) both}
-@keyframes glint{0%{transform:translateX(-120%) skewX(-18deg);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translateX(calc(100cqw + 120%)) skewX(-18deg);opacity:0}}
-.glint{container-type:inline-size}
-.brand-footer>.glint{--glint-w:22%;--glint-a:.09;--glint-t:2.2s}
-.btn.outline>.glint{--glint-a:.22}
-/* Ticker: Glanz wandert mit der Scrollposition (--tg von 0 bis 1 aus site.js) */
-.ticker>.glint{--glint-w:16%;--glint-a:.16}
-.ticker>.glint::before{opacity:1;transform:translateX(calc(var(--tg,0) * (100cqw + 100%) - 100%)) skewX(-18deg)}
-.ticker-quiet>.glint{--glint-a:.5}
+/* Glas-Glanz mit EINER Lichtquelle (Kemal 19.12.): alle Reflexe haben denselben Winkel, dieselbe Breite, Farbe und Stärke.
+   Alle ~3 s wandert ein einziges Lichtband schräg über die ganze Seite (Position aus site.js: --gx je Fläche),
+   im Ticker hängt derselbe Reflex an der Scrollposition (--tg). */
+.design{--light-angle:-18deg;--light-w:150px;--light-a:.13}
+.glint{position:absolute;inset:0;overflow:hidden;pointer-events:none;border-radius:inherit;z-index:1;container-type:inline-size}
+.glint::before{content:"";position:absolute;top:-20%;bottom:-20%;left:0;width:var(--light-w);background:linear-gradient(90deg,rgba(255,255,255,0) 0,rgba(255,255,255,calc(var(--light-a) * var(--glint-k,1))) 50%,rgba(255,255,255,0) 100%);transform:translateX(calc(var(--gx,-400) * 1px)) skewX(var(--light-angle));opacity:var(--gon,0);will-change:transform}
+.brand-footer>.glint{--glint-k:.45}
+.btn.outline>.glint{--glint-k:.75}
+.ticker>.glint::before{opacity:1;transform:translateX(calc(var(--tg,0) * (100cqw + var(--light-w)) - var(--light-w))) skewX(var(--light-angle))}
+.ticker-quiet>.glint{--glint-k:1.6}
 @media (prefers-reduced-motion:reduce){.glint{display:none}}
 .design.motion-off .glint{display:none}
 
@@ -296,8 +295,7 @@
 .brand-footer>.tex,.services#d1-leistungen>.tex{--tex-a:.11}
 
 /* Putz-Textur auf hellen Flächen (Kemal 19.12.: „Rauschen verstärken, vor allem auf hellen Flächen“): dunkles Rauschen als zweite Hintergrundebene, statisch */
-.design{--noise-d:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .19 0 0 0 0 .15 .8 0 0 0 -.34'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23n)'/%3E%3C/svg%3E")}
-.design .head,.design .head nav{--noise-m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .19 0 0 0 0 .15 .95 0 0 0 -.4'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23n)'/%3E%3C/svg%3E")}
+.design{--noise-d:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .19 0 0 0 0 .15 .55 0 0 0 -.24'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23n)'/%3E%3C/svg%3E")}
 .design.c,.design.c .intro-c,.design.c .stack-section,.design.c .stack-card span,.design.c .closing-screen,.design.c .contact,.design.c .services.related,.design.c .aside-box{background-image:var(--noise-d);background-size:200px}
 /* Einblicke: seit dem <picture>-Rückfall ist das Bild nicht mehr direktes Flex-Kind der Karte; picture füllt den Rest, img füllt picture */
 .design .stack-card picture{display:block;flex:1 1 auto;min-height:0}
@@ -305,8 +303,6 @@
 .design.motion-off .stack-card picture img,.design.no-motion .stack-card picture img{height:auto!important}
 
 /* Menü: Kopfleiste und aufgeklapptes Menü mit stärkerer Körnung (Kemal 19.12.) */
-.design.c .head{background-image:var(--noise-m);background-size:200px}
-@container(max-width:680px){.design.c .head nav{background-image:var(--noise-m);background-size:200px}}
 /* Ticker: Textur läuft im Tempo und in Richtung des Texts (Dauer aus site.js: --tex-dur = Laufzeit je 220 px Kachel) */
 .ticker>.tex::before{inset:0 -220px 0 0;transform:none;animation:texslide var(--tex-dur,20s) linear infinite}
 @keyframes texslide{to{transform:translate3d(-220px,0,0)}}
@@ -325,3 +321,10 @@
 @container(max-width:850px){.contact-fold .contact-cards{gap:10px}.contact-fold .contact-cards>div{padding:16px 18px}.contact-fold .contact-cards strong{font-size:20px;margin:4px 0 6px}.design .contact-fold .page-hero{padding-top:84px}}
 /* Zweispaltige Textabschnitte: lange Überschriften (z. B. „Handwerksbetrieb“, „Fassadengestaltung“) passen in ihre Spalte, statt in den Abstand zu ragen (Kemal 19.12.) */
 .design .section.text-section > .section-title h2{font-size:clamp(30px,3cqw,54px);overflow-wrap:break-word}
+
+/* Menü als Milchglas (Kemal 19.12.): kein Rauschen, ca. 90 % deckend, Hintergrund scheint leicht weichgezeichnet durch;
+   beim Scrollen läuft derselbe Lichtreflex wie überall (eine Lichtquelle) über die Leiste. */
+.design.c .head{background:rgba(243,238,229,.9);-webkit-backdrop-filter:blur(16px) saturate(1.15);backdrop-filter:blur(16px) saturate(1.15)}
+.design.c .head nav{background-color:rgba(243,238,229,.92);-webkit-backdrop-filter:blur(16px) saturate(1.15);backdrop-filter:blur(16px) saturate(1.15)}
+@container(min-width:851px){.design.c .head nav{background-color:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}}
+.head>.glint{--glint-k:1.4}

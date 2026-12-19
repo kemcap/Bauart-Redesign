@@ -185,17 +185,34 @@
     reduce.addEventListener('change', () => { if (!motionOn()) arrows.forEach((a) => a.classList.remove('is-live')); });
   }
 
-  // Glas-Glanz (Kemal 19.12.): Knöpfe und Fußzeile alle ~3 s, versetzt, nur sichtbare; Ticker an die Scrollposition gekoppelt
+  // Glas-Glanz (Kemal 19.12.): eine gemeinsame Lichtquelle. Alle ~3 s läuft EIN schräges Lichtband über die ganze Seite;
+  // jede sichtbare Fläche zeigt den Reflex genau dort, wo das Band sie gerade schneidet (gleicher Winkel, gleiche Stärke).
   const glint = (host) => { const g = document.createElement('span'); g.className = 'glint'; g.setAttribute('aria-hidden', 'true'); host.prepend(g); return g; };
   const shiners = [...document.querySelectorAll('.design .btn, .design .brand-footer')].map(glint);
   if ('IntersectionObserver' in window && shiners.length) {
     const seen = new Set();
-    const go = new IntersectionObserver((es) => es.forEach((e) => (e.isIntersecting ? seen.add(e.target) : seen.delete(e.target))), { threshold: 0.5 });
-    shiners.forEach((g) => { go.observe(g); g.addEventListener('animationend', () => g.classList.remove('run')); });
-    setInterval(() => {
+    const io = new IntersectionObserver((es) => es.forEach((e) => (e.isIntersecting ? seen.add(e.target) : seen.delete(e.target))), { threshold: 0.3 });
+    shiners.forEach((g) => io.observe(g));
+    const SWEEP = 1800, tan = Math.tan(18 * Math.PI / 180);
+    const sweep = (targets) => {
       if (!motionOn() || document.hidden) return;
-      [...seen].forEach((g, i) => setTimeout(() => g.classList.add('run'), i * 260));
-    }, 3000);
+      const lit = targets || [...seen]; if (!lit.length) return;
+      const w = parseFloat(getComputedStyle(lit[0]).getPropertyValue('--light-w')) || 150;
+      const span = innerWidth + innerHeight * tan + 2 * w, t0 = performance.now();
+      lit.forEach((g) => g.style.setProperty('--gon', '1'));
+      const frame = (now) => {
+        const k = Math.min(1, (now - t0) / SWEEP), e = k < .5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2;
+        const X = e * span - w; // Lage des Bandes am oberen Bildrand (Seitenkoordinate x)
+        lit.forEach((g) => { const r = g.getBoundingClientRect(); g.style.setProperty('--gx', (X - (r.top + r.height / 2) * tan - r.left).toFixed(1)); });
+        if (k < 1) requestAnimationFrame(frame); else lit.forEach((g) => { g.style.setProperty('--gon', '0'); g.style.setProperty('--gx', '-400'); });
+      };
+      requestAnimationFrame(frame);
+    };
+    setInterval(() => sweep(), 3000);
+    // Menüleiste: Reflex wird durch Bewegung ausgelöst (Scrollen nach mindestens 0,8 s Ruhe)
+    const headGlint = [...document.querySelectorAll('.design .head')].map(glint);
+    let lastScroll = 0;
+    addEventListener('scroll', () => { const now = performance.now(); if (now - lastScroll > 800) sweep(headGlint); lastScroll = now; }, { passive: true });
   }
   // Putz-Textur auf farbigen Flächen; verschiebt sich beim Scrollen leicht gegenläufig (bei „Bewegung reduzieren“ statisch)
   const texes = [...document.querySelectorAll('.design .btn, .design .brand-footer, .design .ticker:not(.ticker-quiet), .design.c.home .services#d1-leistungen, .design .review, .design .dock-cta')].map((host) => { const t = document.createElement('span'); t.className = 'tex'; t.setAttribute('aria-hidden', 'true'); host.prepend(t); return t; });
