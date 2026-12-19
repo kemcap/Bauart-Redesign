@@ -1,0 +1,43 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Projektdatei (site.config.json)",
+  "type": "object",
+  "required": ["standardVersion", "projectType", "domains", "languages", "modules", "hosting", "urls", "protectedPaths", "checks", "budgets"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "standardVersion": { "const": "1.0" },
+    "projectType": { "enum": ["live", "demo"] },
+    "name": { "type": "string" },
+    "domains": {
+      "type": "object", "required": ["production", "preview"], "additionalProperties": false,
+      "properties": {
+        "production": { "type": "string", "pattern": "^https://[^/]+$" },
+        "preview": { "type": ["string", "null"], "pattern": "^https://[^/]+$" }
+      }
+    },
+    "languages": {
+      "type": "object", "required": ["default", "available"], "additionalProperties": false,
+      "properties": {
+        "default": { "type": "string", "pattern": "^[a-z]{2}$" },
+        "available": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^[a-z]{2}$" }, "uniqueItems": true }
+      }
+    },
+    "modules": { "type": "array", "items": { "type": "string", "pattern": "^[a-z0-9-]+$" }, "uniqueItems": true },
+    "hosting": { "type": "object", "required": ["adapter"], "properties": { "adapter": { "type": "string" } } },
+    "urls": {
+      "type": "object", "required": ["post", "topic", "blog"],
+      "properties": {
+        "post": { "type": "string", "pattern": "^/.*\\{slug\\}.*/$" },
+        "topic": { "type": "string", "pattern": "^/.*\\{slug\\}.*/$" },
+        "blog": { "type": "string", "pattern": "^/.*/$" }
+      }
+    },
+    "protectedPaths": { "type": "array", "items": { "type": "string" } },
+    "checks": { "type": "object", "additionalProperties": { "type": "boolean" } },
+    "budgets": {
+      "type": "object", "required": ["jsKbPerPage", "cssKbPerPage", "imageKbPerPage", "htmlKbPerPage"],
+      "additionalProperties": { "type": "number", "exclusiveMinimum": 0 }
+    }
+  },
+  "additionalProperties": false
+}

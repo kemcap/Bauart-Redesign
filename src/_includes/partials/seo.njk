@@ -1,0 +1,50 @@
+{%- set canonical = canonical or (page.url | absoluteUrl) -%}
+<meta name="description" content="{{ description }}">
+{% if siteEnv != 'production' %}<meta name="robots" content="noindex,nofollow,noarchive">
+{% elif indexing == 'noindex' %}<meta name="robots" content="noindex,follow">
+{% endif %}<link rel="canonical" href="{{ canonical }}">
+<meta property="og:type" content="{{ 'article' if layout == 'layouts/post.njk' else 'website' }}">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="{{ organization.legalName }}">
+<meta property="og:title" content="{{ heading or title }}">
+<meta property="og:description" content="{{ description }}">
+<meta property="og:url" content="{{ canonical }}">
+{%- set ogSrc = image or heroImage or ('/assets/images/design/' + (heroAsset or 'wall') + '.webp') %}
+<meta property="og:image" content="{{ ogSrc | ogImage | absoluteUrl }}">
+<meta property="og:image:alt" content="{{ heading or title }}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="{{ 'nav.blog' | t }} – {{ organization.name }}" href="/feed.xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+{%- if siteEnv == "production" and ("consent" | moduleActive(modules)) and page.url == "/" %}
+<meta name="google-site-verification" content="{{ moduleConfig['consent'].searchConsoleToken }}">{% endif %}
+{%- if page.url == '/' %}
+<script type="application/ld+json">{{ {
+  "@context": "https://schema.org", "@type": "GeneralContractor", "@id": site.domains.production + "/#organisation", "name": organization.legalName,
+  "url": site.domains.production + "/", "logo": "/assets/images/design/logo.webp" | absoluteUrl, "image": "/assets/images/design/room.webp" | absoluteUrl,
+  "areaServed": [{ "@type": "City", "name": "Gummersbach" }, { "@type": "AdministrativeArea", "name": "Oberbergischer Kreis" }], "telephone": organization.phoneHref | replace("tel:", ""), "email": organization.email,
+  "foundingDate": organization.founded,
+  "address": { "@type": "PostalAddress", "streetAddress": organization.street, "postalCode": organization.postalCode, "addressLocality": organization.city, "addressCountry": organization.country },
+  "sameAs": organization.social | pluck('url')
+} | jsonld | safe }}</script>
+{%- endif %}
+{%- if layout == 'layouts/post.njk' %}
+<script type="application/ld+json">{{ {
+  "@context": "https://schema.org", "@type": "BlogPosting", "headline": heading, "description": description,
+  "datePublished": date, "dateModified": updated or date, "inLanguage": lang, "mainEntityOfPage": canonical,
+  "author": { "@type": "Organization", "name": organization.legalName },
+  "publisher": { "@type": "Organization", "name": organization.legalName, "@id": site.domains.production + "/#organisation" },
+  "image": ogSrc | ogImage | absoluteUrl
+} | jsonld | safe }}</script>
+{%- endif %}
+{%- if serviceKey or translationKey == "real-estate" %}{% set svcLd = services | serviceByKey(serviceKey) if serviceKey else { name: heading } %}
+<script type="application/ld+json">{{ {
+  "@context": "https://schema.org", "@type": "Service", "name": heading, "serviceType": svcLd.name, "description": description, "url": canonical,
+  "provider": { "@type": "GeneralContractor", "@id": site.domains.production + "/#organisation", "name": organization.legalName },
+  "areaServed": [{ "@type": "City", "name": "Gummersbach" }, { "@type": "AdministrativeArea", "name": "Oberbergischer Kreis" }]
+} | jsonld | safe }}</script>
+{%- endif %}
+{%- if crumbs and crumbs.length %}
+<script type="application/ld+json">{{ crumbs | breadcrumbLd(canonical, 'nav.home' | t, heading | plain) | jsonld | safe }}</script>
+{%- endif %}

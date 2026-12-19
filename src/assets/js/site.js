@@ -1,0 +1,178 @@
+// BAUART – Verhalten aus dem Entwurf (main:index.html), verallgemeinert für alle Seiten.
+// Ohne JavaScript bleiben alle Inhalte sichtbar und alle Links nutzbar.
+(() => {
+  const d = document.querySelector('.design');
+  if (!d) return;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+  const rail = d.querySelector('.nav-rail');
+  const nav = rail.querySelector('nav');
+  const menu = rail.querySelector('.menu');
+  const motionOn = () => !reduce.matches && !d.classList.contains('motion-off');
+  let lastY = scrollY, up = 0, down = 0, raf = 0, scrollTween = 0;
+  const progress = new WeakMap();
+
+  // Menü
+  const closeMenu = () => { nav.classList.remove('open'); menu.setAttribute('aria-expanded', 'false'); };
+  menu.addEventListener('click', () => menu.setAttribute('aria-expanded', String(nav.classList.toggle('open'))));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('open')) { closeMenu(); menu.focus(); } });
+  document.addEventListener('click', (e) => { if (nav.classList.contains('open') && !rail.contains(e.target)) closeMenu(); });
+  const setAway = (state) => { rail.classList.toggle('nav-away', state); if (state) closeMenu(); };
+
+  // Weiches Scrollen zu Ankern auf derselben Seite
+  function go(y) {
+    cancelAnimationFrame(scrollTween);
+    const start = scrollY, dist = y - start;
+    if (!motionOn()) { window.scrollTo({ top: y, behavior: 'instant' }); return; }
+    const t0 = performance.now(), dur = clamp(Math.abs(dist) * 0.42, 750, 1600);
+    const step = (now) => {
+      const p = clamp((now - t0) / dur, 0, 1);
+      window.scrollTo({ top: start + dist * (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2), behavior: 'instant' });
+      if (p < 1) scrollTween = requestAnimationFrame(step);
+    };
+    scrollTween = requestAnimationFrame(step);
+  }
+  // Bildschirmfüllende Blöcke (Stapel-Galerie, Kontakt + Footer) beginnen exakt an der Oberkante des Fensters.
+  // Ziele darin (z. B. #d1-kontakt unter dem Ticker) springen auf die Kante des ganzen Blocks, nicht auf ihre eigene Lage.
+  const scrollToEl = (t) => {
+    const block = t.closest('.closing-screen') || (t.classList.contains('stack-section') ? t : null);
+    go(Math.max(0, scrollY + (block || t).getBoundingClientRect().top - (block ? 0 : 85)));
+  };
+  ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach((ev) => addEventListener(ev, () => cancelAnimationFrame(scrollTween), { passive: true }));
+  d.querySelectorAll('a[href*="#"]').forEach((a) => {
+    const url = new URL(a.href, location.href);
+    if (url.pathname !== location.pathname || !url.hash || url.hash === '#inhalt') return;
+    a.addEventListener('click', (e) => {
+      const t = document.getElementById(decodeURIComponent(url.hash.slice(1)));
+      if (!t) return;
+      e.preventDefault(); closeMenu(); history.pushState(null, '', url.hash); scrollToEl(t);
+    });
+  });
+  if (location.hash) { const t = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (t) addEventListener('load', () => scrollToEl(t), { once: true }); }
+
+  // Einblenden beim Scrollen
+  const observer = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.remove('waiting'); observer.unobserve(e.target); } }), { threshold: 0.06 });
+  function setup() {
+    d.classList.toggle('no-motion', reduce.matches);
+    if (!motionOn()) { d.querySelectorAll('.waiting').forEach((el) => el.classList.remove('waiting')); return; }
+    d.classList.add('motion-ready');
+    d.querySelectorAll('[data-reveal]').forEach((el) => {
+      if (el.dataset.observed) return;
+      el.dataset.observed = '1';
+      if (el.getBoundingClientRect().top > innerHeight + 10) el.classList.add('waiting');
+      observer.observe(el);
+    });
+  }
+
+  function frame() {
+    raf = 0;
+    setup();
+    const y = Math.max(0, scrollY), delta = y - lastY; lastY = y;
+    const focus = rail.contains(document.activeElement);
+    if (y < 20) { up = down = 0; setAway(false); }
+    else if (delta > 0) { down += delta; up = 0; if (down >= 8 && !focus) setAway(true); }
+    else if (delta < 0) { up -= delta; down = 0; if (up >= 50) setAway(false); }
+    const motion = motionOn();
+
+    // Startseite: Zeile „Bauen auf moderne Art“ bleibt oben stehen, bis Sektion 2 endet (CSS sticky).
+    // Ist das Menü eingeblendet, rückt sie darunter (Klasse is-stuck, Versatz in CSS).
+    const strip = d.querySelector('.intro-wrap > .intro-c');
+    if (strip) {
+      const w = strip.parentElement.getBoundingClientRect();
+      strip.classList.toggle('is-stuck', w.top < 0 && w.bottom > strip.offsetHeight + 120);
+    }
+
+    const meter = d.querySelector('.service-meter');
+    if (meter) {
+      const sv = [...d.querySelectorAll('.services .svc')]; let k = 0;
+      const grid = d.querySelector('.services .service-grid');
+      const swipe = grid && grid.scrollWidth > grid.clientWidth + 4; // Handy: Wischleiste
+      if (swipe) {
+        const gl = grid.getBoundingClientRect().left + parseFloat(getComputedStyle(grid).scrollPaddingLeft || 0);
+        sv.forEach((el, i) => {
+          const r = el.getBoundingClientRect(), dist = (r.left - gl) / (r.width + 14);
+          if (Math.abs(dist) < 0.5) k = i;
+          const link = el.firstElementChild; if (link) link.style.setProperty('--svc-d', Math.min(1, Math.abs(dist)).toFixed(3));
+        });
+      } else sv.forEach((el, i) => { if (el.getBoundingClientRect().top < innerHeight * 0.7) k = i; });
+      meter.querySelector('span').textContent = `${String(k + 1).padStart(2, '0')} / ${String(sv.length).padStart(2, '0')}`;
+      meter.querySelector('i').style.transform = `scaleX(${(k + 1) / sv.length})`;
+    }
+
+    const sec = d.querySelector('.stack-section');
+    if (!sec) return;
+    const cards = [...sec.querySelectorAll('.stack-card')];
+    if (!motion) { cards.forEach((c) => { c.tabIndex = 0; c.removeAttribute('aria-hidden'); }); return; }
+    const rect = sec.getBoundingClientRect();
+    const target = clamp(-rect.top / Math.max(1, sec.offsetHeight - innerHeight), 0, 1) * (cards.length - 1);
+    let val = progress.has(sec) ? progress.get(sec) : target;
+    val += (target - val) * 0.085; if (Math.abs(target - val) < 0.001) val = target;
+    progress.set(sec, val);
+    const idx = clamp(Math.floor(val + 0.48), 0, cards.length - 1), compact = d.clientWidth <= 700, base = compact ? 9 : 18;
+    const deck = sec.querySelector('.stack-deck');
+    cards.forEach((c, i) => {
+      const t = val - i, old = Math.max(0, t), future = Math.max(0, -t);
+      // Abgelegte Karten wandern sanft zur Seite aus dem Stapel und blenden dabei aus,
+      // kommende Karten blenden weich ein; nichts verschwindet schlagartig.
+      const out = Math.min(old, 1.2);
+      const yy = t >= 0 ? out * base : future <= 1 ? future * (deck.clientHeight * 0.92) : deck.clientHeight * (0.92 + (future - 1) * 0.15);
+      c.style.setProperty('--stack-y', `${yy}px`);
+      c.style.setProperty('--stack-x', `${t >= 0 ? out * deck.clientWidth * (compact ? 0.35 : 0.5) : 0}px`);
+      c.style.setProperty('--stack-scale', t >= 0 ? 1 - out * 0.06 : 1);
+      c.style.setProperty('--stack-opacity', t >= 0 ? clamp(1 - old * 0.9, 0, 1) : clamp(1 - (future - 1) / 0.35, 0, 1));
+      c.style.setProperty('--stack-z', i + 1);
+      c.classList.toggle('is-current', i === idx);
+      c.tabIndex = i === idx ? 0 : -1;
+      if (i === idx) c.removeAttribute('aria-hidden'); else c.setAttribute('aria-hidden', 'true');
+    });
+    sec.querySelectorAll('[data-stack-jump]').forEach((b, i) => b.setAttribute('aria-current', String(i === idx)));
+    sec.querySelector('.stack-meter i').style.transform = `scaleX(${(val + 1) / cards.length})`;
+    if (Math.abs(target - val) > 0.001) request();
+  }
+  function request() { if (!raf) raf = requestAnimationFrame(frame); }
+
+  // Stapel-Galerie: Sprungmarken
+  const sec = d.querySelector('.stack-section');
+  if (sec) {
+    const n = sec.querySelectorAll('.stack-card').length - 1 || 1;
+    sec.querySelectorAll('[data-stack-jump]').forEach((b) => b.addEventListener('click', () => go(scrollY + sec.getBoundingClientRect().top + (sec.offsetHeight - innerHeight) * Number(b.dataset.stackJump) / n)));
+  }
+
+  // Bewertungs-Karussell
+  const rev = d.querySelector('.review-carousel');
+  if (rev) {
+    const slides = [...rev.querySelectorAll('.review-slide')]; let n = 0;
+    const show = (i) => { n = (i + slides.length) % slides.length; slides.forEach((s, j) => { s.hidden = j !== n; }); rev.querySelector('.review-count').textContent = `${String(n + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`; };
+    rev.querySelector('[data-review-prev]').addEventListener('click', () => show(n - 1));
+    rev.querySelector('[data-review-next]').addEventListener('click', () => show(n + 1));
+  }
+
+  // Galerie-Dialog (Startseite)
+  const dlg = document.querySelector('.gallery-dialog');
+  if (dlg) {
+    document.querySelectorAll('[data-gallery]').forEach((b) => b.addEventListener('click', () => {
+      const src = b.querySelector('img');
+      dlg.querySelector('h2').textContent = b.dataset.name || '';
+      const img = dlg.querySelector('img'); img.src = src.currentSrc || src.src; img.alt = b.dataset.name || '';
+      dlg.showModal();
+    }));
+    dlg.querySelector('.close').addEventListener('click', () => dlg.close());
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+  }
+
+  // Gutenberg-Akkordeon (Ratgeber-Artikel)
+  document.querySelectorAll('.wp-block-accordion-heading__toggle').forEach((btn) => {
+    const item = btn.closest('.wp-block-accordion-item');
+    btn.addEventListener('click', () => {
+      const open = !item.classList.contains('is-open');
+      item.classList.toggle('is-open', open);
+      btn.setAttribute('aria-expanded', String(open));
+    });
+  });
+
+  addEventListener('scroll', request, { passive: true });
+  document.querySelectorAll('.services .service-grid').forEach((g) => g.addEventListener('scroll', request, { passive: true }));
+  addEventListener('resize', request, { passive: true });
+  reduce.addEventListener('change', request);
+  request();
+})();

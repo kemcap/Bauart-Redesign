@@ -1,0 +1,141 @@
+[
+  {
+    "key": "kernsanierung",
+    "name": "Kernsanierung",
+    "asset": "dry",
+    "text": "Innenausbau und Umbau Ihres Vorhabens.",
+    "href": "/ratgeber/haus-kernsanieren-ablauf-gewerke-und-richtige-reihenfolge/",
+    "topics": [
+      "Kernsanierung",
+      "kosten kernsanierung",
+      "Sanierung"
+    ],
+    "titleWords": [
+      "Kernsan"
+    ]
+  },
+  {
+    "key": "malerarbeiten",
+    "name": "Malerarbeiten",
+    "asset": "paint",
+    "text": "Individuelle Farbgestaltung für Wände und Decken.",
+    "href": "/anstrich-malerarbeiten/",
+    "topics": [
+      "Malerarbeiten",
+      "Maler"
+    ],
+    "titleWords": [
+      "Maler",
+      "Spachtel"
+    ]
+  },
+  {
+    "key": "tapezierarbeiten",
+    "name": "Tapezierarbeiten",
+    "asset": "paper",
+    "text": "Wandgestaltung für Wohn- und Geschäftsräume.",
+    "href": "/tapezieren/",
+    "topics": [
+      "Tapezieren"
+    ],
+    "titleWords": [
+      "Tapez"
+    ]
+  },
+  {
+    "key": "akustik-trockenbau",
+    "name": "Akustik- und Trockenbau",
+    "asset": "dry",
+    "text": "Flexible Räume, Wände und Deckensysteme.",
+    "href": "/akustik-trockenbau/",
+    "topics": [
+      "Innenausbau"
+    ],
+    "titleWords": [
+      "Trockenbau",
+      "Akustik"
+    ]
+  },
+  {
+    "key": "bodenlegen",
+    "name": "Bodenlegen",
+    "asset": "worker",
+    "text": "Laminat, Vinyl und weitere Bodenbeläge.",
+    "href": "/bodenlegen/",
+    "topics": [
+      "Bodenlegen"
+    ],
+    "titleWords": [
+      "Boden"
+    ]
+  },
+  {
+    "key": "waermedaemmung",
+    "name": "Wärmedämmung",
+    "asset": "insul",
+    "text": "Weniger Energieverluste, mehr Wohnkomfort.",
+    "href": "/waermedaemmung/",
+    "topics": [
+      "Förderung",
+      "Sanierung"
+    ],
+    "titleWords": [
+      "Wärmedämmung",
+      "Dämmung"
+    ]
+  },
+  {
+    "key": "fassadengestaltung",
+    "name": "Fassadengestaltung",
+    "asset": "facade",
+    "text": "Schutz und Gestaltung für Ihre Fassade.",
+    "href": "/fassadengestaltung-2/",
+    "topics": [
+      "Sanierung"
+    ],
+    "titleWords": [
+      "Fassade"
+    ]
+  },
+  {
+    "key": "innen-aussenputz",
+    "name": "Innen- & Außenputz",
+    "asset": "plaster",
+    "text": "Glatte und strukturierte Oberflächen.",
+    "href": "/innenaussenputz/",
+    "topics": [
+      "Putzarbeiten"
+    ],
+    "titleWords": [
+      "Putz"
+    ]
+  },
+  {
+    "key": "fliesenverlegung",
+    "name": "Fliesenverlegung",
+    "asset": "tile",
+    "text": "Präzise Arbeiten an Wänden und Böden.",
+    "href": "/fliesen-verlegung/",
+    "topics": [
+      "Renovierung"
+    ],
+    "titleWords": [
+      "Fliesen",
+      "Badumbau",
+      "Bad "
+    ]
+  },
+  {
+    "key": "wasserschadensanierung",
+    "name": "Wasserschadensanierung",
+    "asset": "water",
+    "text": "Sanierung beschädigter Wand- und Bodenflächen.",
+    "href": "/wasserschadensanierung/",
+    "topics": [
+      "Sanierung"
+    ],
+    "titleWords": [
+      "Wasserschaden"
+    ]
+  }
+]

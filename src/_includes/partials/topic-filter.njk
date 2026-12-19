@@ -1,0 +1,7 @@
+{#- Themenzeile für Ratgeber und Themenseiten. Erwartet optional currentTopic (Slug). Das Sammelthema „Ratgeber“ wird hier nicht wiederholt. -#}
+<nav class="topic-bar" aria-label="{{ 'blog.filterLabel' | t }}"><span class="kicker">{{ 'blog.topics' | t }}</span><ul>
+<li><a href="{{ site.urls.blog }}"{% if not currentTopic %} aria-current="page"{% endif %}>{{ 'blog.all' | t }}<sup>{{ collections.posts.length }}</sup></a></li>
+{%- for tp in collections.topics %}{% if tp.slug != 'ratgeber' %}
+<li><a href="{{ tp.url }}"{% if tp.slug == currentTopic %} aria-current="page"{% endif %}>{{ tp.name }}<sup>{{ tp.count }}</sup></a></li>
+{%- endif %}{% endfor %}
+</ul></nav>

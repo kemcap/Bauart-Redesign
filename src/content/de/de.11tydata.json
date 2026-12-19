@@ -1,0 +1,6 @@
+{
+  "lang": "de",
+  "layout": "layouts/page.njk",
+  "modules": ["contact-form", "consent"],
+  "indexing": "index"
+}

@@ -1,0 +1,8 @@
+{%- set svc = services | serviceByKey(serviceKey) -%}
+{%- set related = collections.posts | postsForService(svc, page.url, 3) -%}
+{%- if related.length %}
+<section class="section"><div class="section-title" data-reveal=""><span class="kicker">{{ 'blog.kicker' | t }}</span><h2>{{ 'blog.serviceArticles' | t }}</h2></div><div class="cards">{% for post in related %}{% include "partials/card.njk" %}{% endfor %}</div></section>
+{%- endif %}
+<section class="section services related"><div class="section-title" data-reveal=""><span class="kicker">{{ 'services.more' | t }}</span><h2>{{ 'services.moreTitle' | t }}</h2></div><div class="service-grid">
+{%- set shown = 0 %}{% for s in services %}{% if s.key != serviceKey and loop.index0 < 5 and s.href != page.url %}<article class="svc" data-reveal=""><a class="service-open" href="{{ s.href }}"><img alt="" src="/assets/images/design/{{ s.asset }}.webp" sizes="(max-width: 600px) 100vw, 30vw"><div class="svc-copy"><h3>{{ s.name }}</h3><p>{{ s.text }}</p><span class="arrow" aria-hidden="true">↗</span></div></a></article>{% endif %}{% endfor -%}
+</div></section>
