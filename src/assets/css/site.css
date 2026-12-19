@@ -240,7 +240,9 @@
   .design.home .services .service-grid::-webkit-scrollbar{display:none}
   .design.home .services .service-grid>.svc{flex:0 0 80%;scroll-snap-align:start;scroll-snap-stop:always;min-width:0}
   .design.home .services .service-grid>.svc[data-reveal].waiting{opacity:1;transform:none}
-  .design.home .services .service-open{transform-origin:left center;transform:scale(calc(1 - .07 * var(--svc-d,0)));opacity:calc(1 - .35 * var(--svc-d,0));will-change:transform}
+  .design.home .services .service-open{transform-origin:left center;transform:scale(calc(1 - .07 * var(--svc-d,0)));will-change:transform}
+  /* Nur das Bild abdunkeln: Text der Nachbarkarten behält vollen Kontrast */
+  .design.home .services .service-open img{opacity:calc(1 - .35 * var(--svc-d,0))}
   .design.home .services .svc img{aspect-ratio:1.25!important}
   .design.home .services .service-meter{display:block;margin-top:18px}
   .design.home .services .svc-swipe-hint{display:block}

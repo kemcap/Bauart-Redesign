@@ -259,8 +259,9 @@ export default function (eleventyConfig) {
   // ---------- Bilder (Q9): Maße, moderne Formate und Varianten aus einer Quelle ----------
   eleventyConfig.addPlugin(HtmlBasePlugin);
   eleventyConfig.addPlugin(eleventyImageTransformPlugin, {
-    formats: ["webp", "auto"],
-    widths: [480, 960, 1600, "auto"],
+    // WebP zuerst, JPEG als Rückfall für ältere Browser; Bilder mit Transparenz behalten ihr PNG ("auto").
+    formats: ["webp", "jpeg", "auto"],
+    widths: [480, 800, 1200, 1600, "auto"],
     failOnError: true,
     htmlOptions: {
       imgAttributes: { loading: "lazy", decoding: "async", sizes: "(max-width: 900px) 100vw, 60vw" },
