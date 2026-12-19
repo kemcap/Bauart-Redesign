@@ -1,6 +1,6 @@
 ---
-title: "Wohnungs- & Kernsanierung für Bestandshalter in Gummersbach | BAUART"
-description: "Wohnungssanierung und Kernsanierung aus einer Hand für Hausverwaltungen, Wohnungsgenossenschaften und Wohnungsbaugesellschaften in Gummersbach und im Oberbergischen Kreis."
+title: "Wohnungs- & Kernsanierung für Bestandshalter | BAUART"
+description: "Wohnungs- und Kernsanierung aus einer Hand für Hausverwaltungen, Genossenschaften und Wohnungsbaugesellschaften in Gummersbach und Oberberg."
 lang: "de"
 translationKey: "real-estate"
 permalink: "/immobilienwirtschaft/"

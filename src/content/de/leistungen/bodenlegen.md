@@ -1,6 +1,6 @@
 ---
-title: "Bodenlegen – BAUART"
-description: "Erfahren Sie mehr über das Bodenlegen: Von der Vorbereitung des Untergrunds bis zur Wahl des Bodenbelags. Tipps und Informationen hier!"
+title: "Bodenlegen in Gummersbach & Oberberg | BAUART"
+description: "Bodenlegen in Gummersbach und im Oberbergischen Kreis: Laminat- und Vinylböden mit Sockelleisten, vom vorbereiteten Untergrund bis zur sauberen Verlegung."
 lang: "de"
 translationKey: "service-bodenlegen"
 permalink: "/bodenlegen/"

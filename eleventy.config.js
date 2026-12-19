@@ -83,6 +83,9 @@ const slugify = (s) =>
   String(s).replace(/²/g, "2").replace(/ß/g, "ss").replace(/ä/gi, "ae").replace(/ö/gi, "oe").replace(/ü/gi, "ue")
     .normalize("NFKD").replace(/[^\x00-\x7f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
 
+// Themenseiten erst ab 3 Beiträgen indexieren; das Sammelthema „Ratgeber“ nie (gleiche Regel in ratgeber-thema.njk).
+const topicIndexable = (t) => !t || (t.count >= 3 && t.slug !== "ratgeber");
+
 export default function (eleventyConfig) {
   const assets = buildAssets();
   eleventyConfig.addGlobalData("site", config);
@@ -137,7 +140,21 @@ export default function (eleventyConfig) {
     return t(key, lang, vars || {});
   });
   eleventyConfig.addFilter("slugify", slugify);
+  eleventyConfig.addFilter("topicIndexable", topicIndexable);
   eleventyConfig.addFilter("absoluteUrl", (url) => new URL(url, config.domains.production).href);
+  // Strukturierte Daten: Brotkrumen aus den Seitendaten (Sprungmarken wie /#d1-leistungen werden ausgelassen).
+  eleventyConfig.addFilter("breadcrumbLd", (crumbs, canonical, homeLabel, pageName) => {
+    const abs = (u) => new URL(u, config.domains.production).href;
+    const items = [{ name: homeLabel, item: abs("/") }];
+    (crumbs || []).forEach((c, i, all) => {
+      if (!c.label) return;
+      if (c.href && c.href.includes("#")) return;
+      items.push({ name: c.label, item: c.href ? abs(c.href) : canonical });
+    });
+    if (items[items.length - 1].item !== canonical && pageName) items.push({ name: pageName, item: canonical });
+    return { "@context": "https://schema.org", "@type": "BreadcrumbList",
+      itemListElement: items.map((x, i) => ({ "@type": "ListItem", position: i + 1, name: x.name, item: x.item })) };
+  });
   eleventyConfig.addFilter("pad2", (n) => String(n).padStart(2, "0"));
   eleventyConfig.addFilter("dateDe", function (iso) {
     const months = t("date.months", "de").split("|");

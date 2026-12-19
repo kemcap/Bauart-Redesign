@@ -90,5 +90,6 @@
   "consent.settings": "Cookie-Einstellungen",
   "ticker.label": "Unsere Leistungen im Überblick",
   "ticker.label.quiet": "Unsere Leistungen (Laufband am Seitenende)",
-  "header.call": "Anrufen"
+  "header.call": "Anrufen",
+  "gallery.viewSuffix": " – Bild ansehen"
 }

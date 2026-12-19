@@ -1,6 +1,6 @@
 ---
-title: "Akustik und Trockenbau – BAUART"
-description: "Wenn es um Raumgestaltung geht, spielt nicht nur das Aussehen eine wichtige Rolle, sondern auch die Akustik. Eine schlechte Raumakustik kann zu …"
+title: "Akustik- & Trockenbau in Gummersbach & Oberberg | BAUART"
+description: "Akustik- und Trockenbau in Gummersbach und im Oberbergischen Kreis: Wände, Decken und Raumakustik für Wohn- und Geschäftsräume. BAUART berät und führt aus."
 lang: "de"
 translationKey: "service-akustik-trockenbau"
 permalink: "/akustik-trockenbau/"

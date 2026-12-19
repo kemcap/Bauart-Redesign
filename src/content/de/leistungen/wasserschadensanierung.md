@@ -1,6 +1,6 @@
 ---
-title: "Wasserschadensanierung – BAUART"
-description: "Wasserschaden im Haus? Wir sind Experten für schnelle und professionelle Sanierung von Wasserschäden. Wir helfen Ihnen."
+title: "Wasserschadensanierung in Gummersbach & Oberberg | BAUART"
+description: "Wasserschadensanierung in Gummersbach und im Oberbergischen Kreis: Sanierung beschädigter Wand- und Bodenflächen nach einem Wasserschaden im Haus."
 lang: "de"
 translationKey: "service-wasserschadensanierung"
 permalink: "/wasserschadensanierung/"

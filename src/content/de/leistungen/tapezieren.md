@@ -1,6 +1,6 @@
 ---
-title: "Tapezierarbeiten – BAUART"
-description: "Die Wahl der richtigen Tapete kann einen erheblichen Einfluss auf das Erscheinungsbild eines Raumes haben. Es ist wichtig, die Art der Tapete auf den …"
+title: "Tapezierarbeiten in Gummersbach & Oberberg | BAUART"
+description: "Tapezierarbeiten in Gummersbach und im Oberbergischen Kreis: Auswahl der Tapete, Entfernen alter Tapeten, Grundierung und sauberes Tapezieren aus einer Hand."
 lang: "de"
 translationKey: "service-tapezierarbeiten"
 permalink: "/tapezieren/"

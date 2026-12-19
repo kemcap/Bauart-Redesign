@@ -15,7 +15,7 @@ Status: **offen** · **in Arbeit** · **wartet auf Angabe** · **erledigt**
 | Cloudflare | DNS/Proxy einrichten, danach Cache-Header und Ladezeiten neu messen, Konflikte mit one.com-Varnish prüfen | offen |
 | Google Analytics 4 | Mess-ID (`G-…`) in `src/modules/consent/config.json` eintragen, Aufbewahrungsdauer festlegen, Google-Auftragsverarbeitung bestätigen | wartet auf Angabe |
 | Google-Unternehmensprofil | Neue Website-URL im Profil eintragen (Profilverwaltung bei BAUART) | offen |
-| Strukturierte Daten | LocalBusiness nur mit gesicherten Angaben (Name, Adresse, Telefon, Öffnungszeiten erst nach Bestätigung); im SEO-Audit prüfen | offen |
+| Strukturierte Daten | GeneralContractor, Service, BreadcrumbList, BlogPosting eingebaut; Öffnungszeiten/Geo nur nach Bestätigung; nach Livegang im Rich-Results-Test prüfen | in Arbeit |
 | Google-Bewertungen | Täglicher Abgleich per GitHub-Workflow; Weg klären (Business-Profile-API = alle Bewertungen, braucht Profilzugriff; Places-API = nur 5). Frage an BAUART, wer das Profil verwaltet | offen |
 
 ## Inhalte und Recht
@@ -42,6 +42,6 @@ Status: **offen** · **in Arbeit** · **wartet auf Angabe** · **erledigt**
 | CI-Sperre geschützte Pfade | Vor Merge nach main wieder scharf schalten oder bewusst so lassen | offen |
 | Produktions-Build | `SITE_ENV=production npm run check` muss ohne Fehler durchlaufen (indexierbar, Tracking aktiv) | offen |
 | UI/UX-Audit | Desktop und Handy: Hierarchie, Lesbarkeit, Abstände, Kontraste, Tastaturfokus, Alt-Texte, Navigation, Formulare, Animationen; Korrektur direkt (Bericht docs/AUDIT-UIUX.md) | erledigt (7 Punkte zur Entscheidung im Bericht) |
-| SEO-Audit und Optimierung | Nach dem UI/UX-Audit: Titles/Descriptions, Überschriften, interne Links, strukturierte Daten, Sitemap/robots, Weiterleitungen, Bilder/Alt-Texte, Ladezeit/Core Web Vitals, Ortsbezug auf Leistungsseiten, Kannibalisierung; Korrektur direkt | offen |
+| SEO-Audit und Optimierung | Nach dem UI/UX-Audit: Titles/Descriptions, Überschriften, interne Links, strukturierte Daten, Sitemap/robots, Weiterleitungen, Bilder/Alt-Texte, Ladezeit/Core Web Vitals, Ortsbezug auf Leistungsseiten, Kannibalisierung; Korrektur direkt | erledigt für die Vorschau (Bericht docs/AUDIT-SEO.md, 7 Punkte zur Entscheidung); nach Livegang mit Search Console und Keyword-Werkzeugen nachmessen |
 | Monitoring nach Livegang | Erste Wochen: Search-Console-Fehler, Weiterleitungen stichprobenartig, Rankings der wichtigsten Seiten | offen |
 | Merge PR #1 | Nur mit Kemals Freigabe | offen |

@@ -7,7 +7,7 @@ permalink: "/sitemap.xml"
   <url><loc>{{ p.url | absoluteUrl }}</loc>{% if p.data.updated or p.data.date %}<lastmod>{{ (p.data.updated or p.data.date) | string | truncate(10, true, '') }}</lastmod>{% endif %}</url>
 {%- endfor %}
 {#- Themenseiten entstehen per Paginierung und stehen deshalb nicht in collections.indexable -#}
-{%- for tp in collections.topics %}
-  <url><loc>{{ tp.url | absoluteUrl }}</loc></url>
+{%- for tp in collections.topics %}{% if tp | topicIndexable %}
+  <url><loc>{{ tp.url | absoluteUrl }}</loc></url>{% endif %}
 {%- endfor %}
 </urlset>

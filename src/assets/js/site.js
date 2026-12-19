@@ -143,8 +143,8 @@
   if (dlg) {
     document.querySelectorAll('[data-gallery]').forEach((b) => b.addEventListener('click', () => {
       const src = b.querySelector('img');
-      dlg.querySelector('h2').textContent = src.alt;
-      const img = dlg.querySelector('img'); img.src = src.currentSrc || src.src; img.alt = src.alt;
+      dlg.querySelector('h2').textContent = b.dataset.name || '';
+      const img = dlg.querySelector('img'); img.src = src.currentSrc || src.src; img.alt = b.dataset.name || '';
       dlg.showModal();
     }));
     dlg.querySelector('.close').addEventListener('click', () => dlg.close());

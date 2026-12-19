@@ -18,7 +18,7 @@
 {% include "partials/closing.njk" %}
 </article>
 </main>
-{% if gallery and page.url == '/' %}<dialog class="gallery-dialog"><button class="close" type="button">{{ 'dialog.close' | t }}</button><h2></h2><img alt="" src="/assets/images/design/room.webp" eleventy:ignore><p>{{ 'gallery.dialogNote' | t }}</p></dialog>{% endif %}
+{% if gallery and page.url == '/' %}<dialog class="gallery-dialog"><button class="close" type="button">{{ 'dialog.close' | t }}</button><h2></h2><img alt="" loading="lazy" src="/assets/images/design/room.webp" eleventy:ignore><p>{{ 'gallery.dialogNote' | t }}</p></dialog>{% endif %}
 {% if "consent" | moduleActive(modules) %}{% include "modules/consent/consent.njk" %}{% endif %}
 <script src="{{ assets.js.file }}" defer></script>
 {%- for m in modules or [] %}{% if m | moduleActive(modules) and assets.moduleJs[m] %}

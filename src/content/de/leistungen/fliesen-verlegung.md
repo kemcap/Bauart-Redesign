@@ -1,6 +1,6 @@
 ---
-title: "Fliesen Verlegung – BAUART"
-description: "Entdecken Sie die Welt der Fliesen! Von Keramik bis Naturstein – erfahren Sie hier, welche Fliesenart am besten zu Ihrem Projekt passt."
+title: "Fliesen verlegen in Gummersbach & Oberberg | BAUART"
+description: "Fliesenverlegung in Gummersbach und im Oberbergischen Kreis: präzise Fliesenarbeiten an Wänden und Böden, von Keramik bis Naturstein, passend zu Ihrem Projekt."
 lang: "de"
 translationKey: "service-fliesenverlegung"
 permalink: "/fliesen-verlegung/"

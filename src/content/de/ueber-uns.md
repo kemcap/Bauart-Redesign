@@ -1,6 +1,6 @@
 ---
-title: "Über uns – BAUART"
-description: "Erfahre mehr über unser Handwerksunternehmen und unser Team. Professionelle Lösungen für alle Ihre Bedürfnisse. Kontaktieren Sie uns jetzt!"
+title: "Über uns – BAUART Projekte GmbH in Gummersbach"
+description: "BAUART Projekte GmbH aus Gummersbach: seit 2019 Renovierung, Innenausbau und Handwerksleistungen im Oberbergischen Kreis. Lernen Sie uns kennen."
 lang: "de"
 translationKey: "about"
 permalink: "/ueber-uns/"

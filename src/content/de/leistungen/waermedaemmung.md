@@ -1,6 +1,6 @@
 ---
-title: "Wärmedämmung – BAUART"
-description: "Erfahren Sie welche Methoden der Wärmedämmung es gib, wie eine effektive Dämmung Energiekosten senken und den Komfort erhöhen kann."
+title: "Wärmedämmung in Gummersbach & Oberberg | BAUART"
+description: "Wärmedämmung in Gummersbach und im Oberbergischen Kreis: Fassaden-, Decken- und Wanddämmung gegen Energieverluste, mit Beratung zur passenden Methode."
 lang: "de"
 translationKey: "service-waermedaemmung"
 permalink: "/waermedaemmung/"

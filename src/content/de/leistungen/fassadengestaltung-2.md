@@ -1,6 +1,6 @@
 ---
-title: "Fassadenanstrich & Fassadengestaltung in Gummersbach | BAUART"
-description: "Fassadenanstrich und Fassadengestaltung in Gummersbach und im Oberbergischen Kreis: Reinigung, Untergrundvorbereitung, abgestimmte Beschichtung und Beratung zur Farbgestaltung."
+title: "Fassadenanstrich & -gestaltung in Gummersbach | BAUART"
+description: "Fassadenanstrich in Gummersbach und im Oberbergischen Kreis: Reinigung, Untergrundvorbereitung, abgestimmte Beschichtung und Beratung zur Farbgestaltung."
 lang: "de"
 translationKey: "service-fassadengestaltung"
 permalink: "/fassadengestaltung-2/"

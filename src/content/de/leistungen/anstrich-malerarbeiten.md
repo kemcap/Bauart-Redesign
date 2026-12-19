@@ -1,6 +1,6 @@
 ---
-title: "Professioneller Anstrich für Ihre Räume – BAUART"
-description: "Professioneller Anstrich für Ihre Räume. Wir bieten Ihnen hochwertige Malerarbeiten & Farben. Wir beraten Sie gerne."
+title: "Malerarbeiten & Anstrich in Gummersbach & Oberberg | BAUART"
+description: "Malerarbeiten in Gummersbach und im Oberbergischen Kreis: Beratung zu Farben, Vorbereitung der Untergründe und fachgerechter Anstrich für Wände und Decken."
 lang: "de"
 translationKey: "service-malerarbeiten"
 permalink: "/anstrich-malerarbeiten/"

@@ -9,10 +9,12 @@ heroAsset: "plaster"
 section: "blog"
 eleventyComputed:
   permalink: "{{ topic.url }}"
-  title: "{{ topic.name }} – Ratgeber – BAUART"
+  title: "{{ topic.name }}: Ratgeber mit Tipps & Kosten | BAUART"
   heading: "{{ topic.name }}"
   description: "Beiträge aus dem BauArt-Ratgeber zum Thema {{ topic.name }}: Tipps, Kosten und Abläufe für Ihr Vorhaben."
   translationKey: "blog-topic-{{ topic.slug }}"
+  # Dünne Themenseiten (unter 3 Beiträgen) und das Sammelthema „Ratgeber“ nicht indexieren, Links bleiben verfolgbar (SEO-Audit).
+  indexing: "{{ 'index' if (topic | topicIndexable) else 'noindex' }}"
   crumbs: [{ "label": "Ratgeber", "href": "/ratgeber/" }, { "label": "{{ topic.name }}" }]
 ---
 {% include "partials/page-hero.njk" %}
