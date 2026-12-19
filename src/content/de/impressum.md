@@ -6,7 +6,6 @@ translationKey: "imprint"
 permalink: "/impressum/"
 indexing: "noindex"
 heading: "Impressum"
-releaseBlocker: "Fast fertig, Stand 19.12.2026. Alle Angaben der alten Seite sind übernommen. Offen sind nur die mit [PLATZHALTER] markierten Angaben, die auch die alte Seite nicht hatte (Handelsregister, Geltungsraum der Versicherung, Verantwortlicher nach MStV). Ersetzt keine Rechtsberatung."
 heroAsset: "paper"
 legal: true
 crumbs: [{ "label": "Impressum" }]
