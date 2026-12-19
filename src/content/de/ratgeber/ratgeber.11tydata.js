@@ -9,7 +9,11 @@ export default {
   eleventyComputed: {
     // URL-Muster zentral in site.config.json (urls.post)
     permalink: (d) => config.urls.post.replace("{slug}", d.slug),
-    heroAsset: (d) => (services.find((s) => (d.categories || []).some((c) => s.topics.includes(c))) || { asset: "wall" }).asset,
+    heroAsset: (d) => {
+      const t = String(d.heading || d.title || "").toLowerCase();
+      const byTitle = services.find((s) => (s.titleWords || []).some((w) => t.includes(w.toLowerCase())));
+      return (byTitle || services.find((s) => (d.categories || []).some((c) => s.topics.includes(c))) || { asset: "wall" }).asset;
+    },
     crumbs: (d) => {
       const cat = (d.categories || []).find((c) => c !== "Ratgeber") || "";
       return [{ label: "Ratgeber", href: config.urls.blog }, { label: cat, href: cat ? config.urls.topic.replace("{slug}", slugify(cat)) : "" }];
