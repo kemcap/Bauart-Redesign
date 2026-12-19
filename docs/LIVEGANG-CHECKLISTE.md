@@ -25,7 +25,7 @@ Status: **offen** · **in Arbeit** · **wartet auf Angabe** · **erledigt**
 | Platzhalter Impressum/Datenschutz | 9 `[PLATZHALTER: …]` füllen (Geschäftsführer, Registergericht, HRB, Versicherung, MStV-Verantwortlicher, DSB, one.com/AV-Vertrag, Log-Speicherdauer, Formular-Transportweg). Produktions-Build scheitert, solange welche übrig sind | wartet auf Angabe |
 | Rechtliche Prüfung | Impressum, Datenschutz und Cookie-Banner prüfen lassen | offen |
 | Echte Fotos | Freigegebene Baustellen-/Teamfotos von BAUART; erst dann Referenzen, Vorher-Nachher, Fachwerkseite | wartet auf Angabe |
-| Farbtest-Seite | `/farbtest/` löschen (erst auf Kemals Go) | offen |
+| Farbtest-Seite | `/farbtest/` gelöscht (Kemals Go 19.12.) | erledigt |
 
 ## Technik und Umzug
 
