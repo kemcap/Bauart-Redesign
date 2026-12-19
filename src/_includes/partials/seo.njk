@@ -2,7 +2,7 @@
 <meta name="description" content="{{ description }}">
 {% if siteEnv != 'production' %}<meta name="robots" content="noindex,nofollow,noarchive">
 {% elif indexing == 'noindex' %}<meta name="robots" content="noindex,follow">
-{% endif %}<link rel="canonical" href="{{ canonical }}">
+{% endif %}{% if page.url != '/404.html' %}<link rel="canonical" href="{{ canonical }}">{% endif %}
 <meta property="og:type" content="{{ 'article' if layout == 'layouts/post.njk' else 'website' }}">
 <meta property="og:locale" content="de_DE">
 <meta property="og:site_name" content="{{ organization.legalName }}">
