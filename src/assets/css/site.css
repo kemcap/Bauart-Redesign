@@ -322,9 +322,12 @@
 /* Zweispaltige Textabschnitte: lange Überschriften (z. B. „Handwerksbetrieb“, „Fassadengestaltung“) passen in ihre Spalte, statt in den Abstand zu ragen (Kemal 19.12.) */
 .design .section.text-section > .section-title h2{font-size:clamp(30px,3cqw,54px);overflow-wrap:break-word}
 
-/* Menü als Milchglas (Kemal 19.12.): kein Rauschen, ca. 90 % deckend, Hintergrund scheint leicht weichgezeichnet durch;
-   beim Scrollen läuft derselbe Lichtreflex wie überall (eine Lichtquelle) über die Leiste. */
-.design.c .head{background:rgba(243,238,229,.9);-webkit-backdrop-filter:blur(16px) saturate(1.15);backdrop-filter:blur(16px) saturate(1.15)}
-.design.c .head nav{background-color:rgba(243,238,229,.92);-webkit-backdrop-filter:blur(16px) saturate(1.15);backdrop-filter:blur(16px) saturate(1.15)}
-@container(min-width:851px){.design.c .head nav{background-color:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}}
+/* Menü als Milchglas (Kemal 19.12.): echter Frosted-Glass-Aufbau statt Rauschen.
+   1) halbtransparente Tönung (~66 %), 2) starker Weichzeichner + Sättigung/Helligkeit auf den Hintergrund,
+   3) feines helles Glaskorn (Ø ~3 %), 4) heller Lichtverlauf von oben und helle Innenkante, 5) Reflex bei Bewegung.
+   Ohne backdrop-filter (alte Browser) fast deckend, damit die Schrift lesbar bleibt. */
+.design{--glass-grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.15' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 .5 0 0 0 -.18'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.design.c .head,.design.c .head nav{background-color:rgba(243,238,229,.66);background-image:linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,.06) 60%,rgba(255,255,255,0)),var(--glass-grain);background-size:100% 100%,160px;-webkit-backdrop-filter:blur(22px) saturate(1.45) brightness(1.06);backdrop-filter:blur(22px) saturate(1.45) brightness(1.06);border-color:rgba(255,255,255,.55);box-shadow:0 8px 30px rgba(24,28,24,.16),inset 0 1px 0 rgba(255,255,255,.7),inset 0 -1px 0 rgba(255,255,255,.18)}
+@container(min-width:851px){.design.c .head nav{background:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.design.c .head,.design.c .head nav{background-color:rgba(243,238,229,.95)}}
 .head>.glint{--glint-k:1.4}
