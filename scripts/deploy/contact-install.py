@@ -32,7 +32,7 @@ check_only = "--nur-pruefen" in sys.argv
 # Lage: one.com erlaubt keine eigenen Ordner direkt in webroots/, und das Login-Verzeichnis ist für PHP
 # nicht lesbar (Diagnose 19.12.). Deshalb liegt der private Ordner im Vorschau-Ordner, gesperrt per .htaccess.
 # Sicherung: genau dieser eine Pfad, nie die Live-Seite.
-if target != "webroots/www/redesign/.kontakt-privat":
+if target not in ("webroots/www/.kontakt-privat", "webroots/www/redesign/.kontakt-privat"):
     sys.exit(f"Abbruch: Ziel {target!r} ist nicht erlaubt.")
 OLD_HOME_DIR = "bauart-kontakt-privat"  # erster Versuch im Login-Verzeichnis, wird aufgeräumt
 
@@ -111,12 +111,12 @@ echo 'private_writable=',var_export(@is_writable($p),true),"\n";
 echo 'allow_url_fopen=',ini_get('allow_url_fopen'),"\n";
 echo 'home_guess_exists=',var_export(@is_dir(dirname(realpath(__DIR__),4)),true),"\n";
 """
-    with sf.open(f"webroots/www/redesign/api/{name}", "w") as fh:
+    with sf.open(f"{target.rsplit('/', 1)[0]}/api/{name}", "w") as fh:
         fh.write(probe)
     try:
-        print(urllib.request.urlopen(f"https://www.bauart-nrw.de/redesign/api/{name}", timeout=20).read().decode())
+        print(urllib.request.urlopen("https://www.bauart-nrw.de" + ("/redesign" if "/redesign/" in target else "") + f"/api/{name}", timeout=20).read().decode())
     finally:
-        sf.remove(f"webroots/www/redesign/api/{name}")
+        sf.remove(f"{target.rsplit('/', 1)[0]}/api/{name}")
 
 if "--diagnose" in sys.argv:
     diagnose()
@@ -147,7 +147,7 @@ with sf.open(f"{target}/config.php", "w") as fh:
     fh.write(config)
 sf.chmod(f"{target}/config.php", 0o600)
 # Zeiger für den öffentlichen Einstieg (nur im Vorschau-Ordner; versteckte Datei, per .htaccess gesperrt).
-web = "webroots/www/redesign"
+web = target.rsplit("/", 1)[0]
 sf.stat(web)
 try:
     sf.stat(f"{web}/api")

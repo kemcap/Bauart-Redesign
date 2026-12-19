@@ -1,0 +1,68 @@
+# Live-Deployment (Kemal 19.12.: künftig jeder Push direkt live, Versionen liegen auf GitHub).
+# Baut die Produktion, lädt nur geänderte Dateien nach webroots/www und prüft danach die Live-Seite.
+# Geschützt bleiben: /alt/ (WordPress-Archiv), .kontakt-privat/, /redesign/, onewebmedia/ – siehe sftp-sync.py.
+# Rückweg: fehlerhaften Commit mit "git revert" rückgängig machen und pushen – der Workflow spielt den alten Stand wieder aus.
+name: Live deployen
+
+on:
+  push:
+    branches: [claude/project-thread-5lwbkw]
+    paths-ignore: ['docs/**', '**.md', '.github/kontakt-auftrag.json']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: live
+  cancel-in-progress: false
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Produktion bauen und prüfen
+        env:
+          SITE_ENV: production
+          CONTACT_TURNSTILE_SITEKEY: ${{ vars.CONTACT_TURNSTILE_SITEKEY }}
+        run: |
+          set +e
+          npm run check > /tmp/check.log 2>&1
+          status=$?
+          set -e
+          tail -20 /tmp/check.log
+          if [ "$status" -ne 0 ]; then
+            # Kemal 19.12.: offene Impressum-/Datenschutz-Angaben werden nachgetragen und blockieren nicht. Jeder andere Fehler stoppt.
+            python3 - <<'PY'
+          import re
+          s = open('/tmp/check.log').read()
+          m = re.search(r'\n(\d+) Fehler:\n(.*)\Z', s, re.S)
+          assert m, 'Prüfung fehlgeschlagen'
+          errors = [l for l in m.group(2).strip().splitlines() if l.strip()]
+          ok = re.compile(r'^\[inhalt\] /(impressum|datenschutzerklaerung)/: \d+ offene \[PLATZHALTER\] – vor dem Livegang ausfüllen$')
+          bad = [e for e in errors if not ok.match(e)]
+          assert not bad, 'Nicht freigegebene Fehler: ' + '; '.join(bad)
+          print('Nur offene Platzhalter in Impressum/Datenschutz – freigegeben.')
+          PY
+          fi
+          test -f dist/index.html && test -f dist/.htaccess && test -f dist/api/contact.php
+          if grep -q 'noindex' dist/index.html; then echo 'Abbruch: noindex im Produktions-Build'; exit 1; fi
+      - run: pip install -q paramiko
+      - name: Per SFTP live hochladen
+        run: python3 scripts/deploy/sftp-sync.py dist webroots/www
+        env:
+          SFTP_HOST: ${{ secrets.SFTP_HOST }}
+          SFTP_USER: ${{ secrets.SFTP_USER }}
+          SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
+          SFTP_HOSTKEY: "SHA256:iDgAh/1dj9HyXk3nOztS6nK7jJI1IyR2uUrxDCF9kI8"
+      - name: Live-Seite prüfen
+        run: python3 scripts/deploy/live-check.py
