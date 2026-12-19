@@ -15,30 +15,64 @@ document.querySelectorAll('[data-contact-form]').forEach((form) => {
   let widget = null;
   let busy = false;
 
-  // Optional: Cloudflare Turnstile, erst geladen, wenn das Formular in Sicht kommt.
-  if (sitekey) {
-    const slot = form.querySelector('[data-captcha]');
+  // Wie bei CreAid-Media: Prüfbalken und echter Button teilen denselben Platz.
+  const submitSlot = form.querySelector('[data-submit-slot]');
+  const captcha = form.querySelector('[data-captcha]');
+  const showVerified = (verified) => {
+    if (!sitekey) return;
+    submitSlot?.classList.toggle('is-verified', verified);
+    if (captcha) captcha.inert = verified;
+    submit.disabled = busy || !verified;
+  };
+  const invalidate = (message) => {
+    token = '';
+    showVerified(false);
+    if (message && !busy) say(message, 'captcha');
+  };
+  // Optional: Cloudflare erst laden, wenn der Absendeplatz in Sicht kommt.
+  if (sitekey && submitSlot && captcha) {
+    showVerified(false);
+    let loading = false;
+    const compact = () => submitSlot.getBoundingClientRect().width < 300;
+    submitSlot.classList.toggle('is-compact', compact());
+    const render = () => {
+      if (widget !== null) return;
+      const small = compact();
+      submitSlot.classList.toggle('is-compact', small);
+      try {
+        widget = window.turnstile.render(captcha, {
+          sitekey, action: 'contact', language: 'de', theme: 'light',
+          size: small ? 'compact' : 'flexible', appearance: 'always',
+          callback: (t) => {
+            token = t;
+            showVerified(true);
+            if (!busy && status.dataset.state === 'captcha') say('', '');
+          },
+          'expired-callback': () => invalidate(),
+          'timeout-callback': () => invalidate(msgs.captcha),
+          'error-callback': () => invalidate(msgs.captcha),
+        });
+      } catch { invalidate(msgs.error); }
+    };
     const load = () => {
-      if (window.turnstile?.render) return render();
-      window.bauartTurnstileLoaded = render;
+      if (loading || widget !== null) return;
+      loading = true;
+      submitSlot.classList.remove('is-awaiting');
+      if (window.turnstile?.render) { render(); return; }
+      const timer = setTimeout(() => invalidate(msgs.error), 20000);
+      window.bauartTurnstileLoaded = () => { clearTimeout(timer); render(); };
       const s = document.createElement('script');
       s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=bauartTurnstileLoaded';
       s.async = true;
+      s.onerror = () => { clearTimeout(timer); invalidate(msgs.error); };
       document.head.append(s);
     };
-    const render = () => {
-      if (widget !== null || !slot) return;
-      widget = window.turnstile.render(slot, {
-        sitekey, action: 'contact', language: 'de', size: 'flexible',
-        callback: (t) => { token = t; },
-        'expired-callback': () => { token = ''; },
-        'error-callback': () => { token = ''; },
-      });
-    };
-    const io = new IntersectionObserver((entries) => {
-      if (entries.some((e) => e.isIntersecting)) { io.disconnect(); load(); }
-    }, { rootMargin: '300px' });
-    io.observe(form);
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        if (entries.some((e) => e.isIntersecting)) { io.disconnect(); load(); }
+      }, { rootMargin: '400px 0px' });
+      io.observe(submitSlot);
+    } else load();
     form.addEventListener('focusin', load, { once: true });
   }
 
@@ -85,9 +119,11 @@ document.querySelectorAll('[data-contact-form]').forEach((form) => {
     } finally {
       clearTimeout(timer);
       busy = false;
-      submit.disabled = false;
       form.removeAttribute('aria-busy');
-      if (sitekey && widget !== null) { token = ''; try { window.turnstile.reset(widget); } catch { /* bleibt leer */ } }
+      if (sitekey) {
+        invalidate();
+        if (widget !== null) { try { window.turnstile.reset(widget); } catch { /* bleibt gesperrt */ } }
+      } else submit.disabled = false;
     }
   });
 });

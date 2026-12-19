@@ -19,10 +19,16 @@
   <label class="wide">{{ 'form.message' | t }}<textarea name="message" maxlength="5000" placeholder="{{ 'form.messagePh' | t }}" required rows="3"></textarea></label>
   {%- if cfEndpoint %}
   <label class="form-hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off" maxlength="200"></label>
-  {%- if cf.turnstileSitekey %}<div class="wide form-captcha" data-captcha></div>{% endif %}
   <small class="wide">{{ 'form.privacy' | t }} <a href="/datenschutzerklaerung/">{{ 'form.privacyLink' | t }}</a></small>
   {%- endif %}
+  {% if cfEndpoint and cf.turnstileSitekey %}
+  <div class="form-submit-slot wide is-protected is-awaiting" data-submit-slot>
+    <button class="btn" type="submit" disabled>{{ 'form.submit' | t }}</button>
+    <div class="form-captcha" data-captcha></div>
+  </div>
+  {% else %}
   <button class="btn wide" type="submit">{{ 'form.submit' | t }}</button>
+  {% endif %}
   {% if not cfEndpoint %}<small class="wide">{{ 'form.offline' | t }}</small>{% endif %}
   <p aria-live="polite" class="form-status wide"></p>
 </form>
