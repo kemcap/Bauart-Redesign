@@ -32,7 +32,12 @@
     };
     scrollTween = requestAnimationFrame(step);
   }
-  const scrollToEl = (t) => go(Math.max(0, scrollY + t.getBoundingClientRect().top - (t.classList.contains('stack-section') ? 0 : 85)));
+  // Bildschirmfüllende Blöcke (Stapel-Galerie, Kontakt + Footer) beginnen exakt an der Oberkante des Fensters.
+  // Ziele darin (z. B. #d1-kontakt unter dem Ticker) springen auf die Kante des ganzen Blocks, nicht auf ihre eigene Lage.
+  const scrollToEl = (t) => {
+    const block = t.closest('.closing-screen') || (t.classList.contains('stack-section') ? t : null);
+    go(Math.max(0, scrollY + (block || t).getBoundingClientRect().top - (block ? 0 : 85)));
+  };
   ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach((ev) => addEventListener(ev, () => cancelAnimationFrame(scrollTween), { passive: true }));
   d.querySelectorAll('a[href*="#"]').forEach((a) => {
     const url = new URL(a.href, location.href);

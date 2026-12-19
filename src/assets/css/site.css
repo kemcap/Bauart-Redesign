@@ -130,3 +130,7 @@
 .ticker-quiet li{font-size:12px}
 .ticker-quiet li::after{background:#5a6258;opacity:.45}
 @container(max-width:600px){.ticker.ticker-quiet{height:40px}.ticker-quiet li{font-size:11px}}
+/* Sprung zum Kontakt: Oberkante des ganzen Abschlussblocks (inkl. Ticker) an die Fensterkante, auch beim direkten Aufruf mit #d1-kontakt */
+.design .closing-screen [id]{scroll-margin-top:0}
+.design.home .closing-screen .contact{scroll-margin-top:46px}
+@container(max-width:600px){.design.home .closing-screen .contact{scroll-margin-top:40px}}
