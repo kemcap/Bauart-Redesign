@@ -43,7 +43,7 @@ for (const [url, html] of pages) {
   const h1 = (html.match(/<h1[\s>]/g) || []).length;
   if (h1 !== 1) fail("struktur", `${where}: ${h1} × <h1> statt genau 1`);
   // Platzhalter in eckigen Klammern (z. B. Impressum/Datenschutz): in der Vorschau Hinweis, im Produktions-Build Fehler.
-  const ph = (html.replace(/data-ga="[^"]*"/g, "").match(/\[PLATZHALTER[^\]]*\]/g) || []).length;
+  const ph = (html.replace(/data-ga="[^"]*"/g, "").match(/\[PLATZHALTER[^\]]*\]|⟦FEHLT[^⟧]*⟧/g) || []).length;
   if (ph) {
     if (process.env.SITE_ENV === "production") fail("inhalt", `${where}: ${ph} offene [PLATZHALTER] – vor dem Livegang ausfüllen`);
     else notes.push(`${where}: ${ph} offene [PLATZHALTER] (blockiert den Produktions-Build)`);

@@ -23,7 +23,9 @@ Status: **offen** · **in Arbeit** · **wartet auf Angabe** · **erledigt**
 | Punkt | Was zu tun ist | Status |
 |---|---|---|
 | Platzhalter Impressum/Datenschutz | 9 `[PLATZHALTER: …]` füllen (Geschäftsführer, Registergericht, HRB, Versicherung, MStV-Verantwortlicher, DSB, one.com/AV-Vertrag, Log-Speicherdauer, Formular-Transportweg). Produktions-Build scheitert, solange welche übrig sind | wartet auf Angabe |
-| Rechtliche Prüfung | Impressum, Datenschutz und Cookie-Banner prüfen lassen | offen |
+| Rechtliche Prüfung | Impressum, Datenschutz und Cookie-Banner prüfen lassen; technische Vorprüfung und Vollständigkeitsliste in docs/AUDIT-RECHT.md (kein Tracking vor Einwilligung, im Browser getestet) | offen (Vorprüfung erledigt) |
+| Datenschutz an Formular anpassen | Abschnitt 8 nennt nur Name, E-Mail, Leistung, Nachricht; Formular hat zusätzlich Kundentyp, Telefon, Objektort, Zeitraum. Mit der Formular-Anbindung ergänzen, Hinweis am Absende-Knopf festlegen (docs/AUDIT-RECHT.md) | offen |
+| Bildrechte | Lizenzen für alle Bilder prüfen (freepik, pixeldreams), KI-Bilder ggf. kennzeichnen | offen |
 | Echte Fotos | Freigegebene Baustellen-/Teamfotos von BAUART; erst dann Referenzen, Vorher-Nachher, Fachwerkseite | wartet auf Angabe |
 | Farbtest-Seite | `/farbtest/` gelöscht (Kemals Go 19.12.) | erledigt |
 
