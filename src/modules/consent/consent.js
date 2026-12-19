@@ -12,8 +12,10 @@
   function gtag() { layer.push(arguments); }
   gtag('consent', 'default', { ...denied });
   const $ = (s) => root.querySelector(s);
-  const steps = { first: $('[data-consent-step="first"]'), settings: $('[data-consent-step="settings"]') };
-  const stats = $('#consent-stats');
+  const steps = { first: $('#first'), settings: $('#settings') };
+  const stats = $('#stats');
+  const feedback = $('#feedback');
+  $('#preview').hidden = live;
   let started = false, returnFocus = null;
 
   function read() {
@@ -53,9 +55,9 @@
     steps.first.hidden = step !== 'first';
     steps.settings.hidden = step !== 'settings';
     stats.checked = !!choice?.analytics;
-    root.setAttribute('aria-labelledby', step === 'settings' ? 'consent-settings-title' : 'consent-title');
-    $('[data-consent-feedback]').textContent = '';
-    if (focus) root.querySelector(step === 'settings' ? '#consent-settings-title' : '#consent-title').focus({ preventScroll: true });
+    root.setAttribute('aria-labelledby', step === 'settings' ? 'settingsHeading' : 'heading');
+    feedback.textContent = '';
+    if (focus) $(step === 'settings' ? '#settingsHeading' : '#heading').focus({ preventScroll: true });
   }
   function hide() {
     root.hidden = true;
@@ -75,16 +77,16 @@
     if (analytics) grant(); else stop();
     status();
     if (!analytics && wasStarted && ok) { location.reload(); return; }
-    if (!ok) { $('[data-consent-feedback]').textContent = 'Die Auswahl konnte nicht dauerhaft gespeichert werden. Sie gilt nur für diese Seite.'; return; }
+    if (!ok) { feedback.textContent = 'Die Auswahl konnte nicht dauerhaft gespeichert werden. Sie gilt nur für diese Seite.'; return; }
     hide();
   }
 
-  root.querySelectorAll('[data-consent-choice]').forEach((b) => b.addEventListener('click', () => {
-    const c = b.dataset.consentChoice;
+  root.querySelectorAll('[data-choice]').forEach((b) => b.addEventListener('click', () => {
+    const c = b.dataset.choice;
     save(c === 'all' || (c === 'save' && stats.checked));
   }));
-  $('[data-consent-custom]').addEventListener('click', () => show('settings'));
-  $('[data-consent-back]').addEventListener('click', () => show('first'));
+  $('#custom').addEventListener('click', () => show('settings'));
+  $('#back').addEventListener('click', () => show('first'));
   root.addEventListener('keydown', (e) => { if (e.key === 'Escape' && choice) hide(); });
   document.querySelectorAll('[data-consent-open]').forEach((el) => el.addEventListener('click', (e) => {
     e.preventDefault(); returnFocus = document.activeElement; show('settings');
