@@ -14,6 +14,7 @@ document.querySelectorAll('[data-contact-form]').forEach((form) => {
   let token = '';
   let widget = null;
   let busy = false;
+  let verificationPause = 0;
 
   // Wie bei CreAid-Media: Prüfbalken und echter Button teilen denselben Platz.
   const submitSlot = form.querySelector('[data-submit-slot]');
@@ -25,6 +26,7 @@ document.querySelectorAll('[data-contact-form]').forEach((form) => {
     submit.disabled = busy || !verified;
   };
   const invalidate = (message) => {
+    clearTimeout(verificationPause);
     token = '';
     showVerified(false);
     if (message && !busy) say(message, 'captcha');
@@ -45,7 +47,12 @@ document.querySelectorAll('[data-contact-form]').forEach((form) => {
           size: small ? 'compact' : 'flexible', appearance: 'always',
           callback: (t) => {
             token = t;
-            showVerified(true);
+            clearTimeout(verificationPause);
+            // Den sichtbaren Erfolg kurz stehen lassen, bevor der Button einblendet.
+            const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+            verificationPause = setTimeout(() => {
+              if (token === t) showVerified(true);
+            }, reduced ? 0 : 450);
             if (!busy && status.dataset.state === 'captcha') say('', '');
           },
           'expired-callback': () => invalidate(),

@@ -311,17 +311,19 @@
 /* Modul contact-form: Honeypot unsichtbar, Status nach Versand */
 .form .form-hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
 .form{position:relative}.form-status[data-state=ok]{color:var(--ink);font-weight:700}.form-status[data-state=error]{color:#9c4a2c;font-weight:700}.form small a{text-decoration:underline}
-/* Turnstile wie bei CreAid: fester gemeinsamer Platz für Prüfung und Absende-Button. */
-.form .form-submit-slot.is-protected{display:grid;grid-template:1fr / minmax(0,1fr);width:100%;height:65px;min-width:0}
+/* Turnstile: dieselbe Fläche wie die Absende-Schaltfläche, sanfte Überblendung ohne Layoutsprung. */
+.form .form-submit-slot.is-protected{display:grid;grid-template:1fr / minmax(0,1fr);width:100%;height:65px;min-width:0;--submit-fade:.9s cubic-bezier(.4,0,.2,1)}
 .form .form-submit-slot.is-protected.is-compact{height:140px}
-.form .form-submit-slot.is-protected>.btn,.form .form-submit-slot.is-protected>.form-captcha{grid-area:1/1;box-sizing:border-box;min-width:0;width:100%;height:100%;margin:0;transition:opacity .35s ease,visibility .35s step-end}
+.form .form-submit-slot.is-protected>.btn,.form .form-submit-slot.is-protected>.form-captcha{grid-area:1/1;box-sizing:border-box;min-width:0;width:100%;height:100%;margin:0;transition:opacity var(--submit-fade),visibility .9s step-end}
 .form .form-submit-slot.is-protected>.btn{justify-content:center;opacity:0;visibility:hidden;pointer-events:none}
-.form .form-submit-slot.is-protected>.form-captcha{display:flex;align-items:center;justify-content:center;opacity:1;visibility:visible;transition:opacity .35s ease,visibility .35s step-start;z-index:1}
-.form .form-submit-slot.is-protected.is-verified>.btn{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .35s ease,visibility .35s step-start}
-.form .form-submit-slot.is-protected.is-verified>.form-captcha{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .35s ease,visibility .35s step-end}
+.form .form-submit-slot.is-protected>.form-captcha{display:block;opacity:1;visibility:visible;transition:opacity var(--submit-fade),visibility .9s step-start;z-index:1}
+.form .form-submit-slot.is-protected:not(.is-compact)>.form-captcha>div{width:100%;min-width:0}
+.form .form-submit-slot.is-protected.is-compact>.form-captcha{display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid #d6d6d6}
+.form .form-submit-slot.is-protected.is-verified>.btn{opacity:1;visibility:visible;pointer-events:auto;transition:opacity var(--submit-fade),visibility .9s step-start}
+.form .form-submit-slot.is-protected.is-verified>.form-captcha{opacity:0;visibility:hidden;pointer-events:none;transition:opacity var(--submit-fade),visibility .9s step-end}
 .form .form-submit-slot.is-protected>.btn:hover{transform:none}
 .form .form-submit-slot.is-protected.is-awaiting>.btn{opacity:.6;visibility:visible;pointer-events:none}
-.form .form-submit-slot.is-protected.is-awaiting>.form-captcha{display:none}
+.form .form-submit-slot.is-protected.is-awaiting>.form-captcha{visibility:hidden;opacity:0}
 .form-status[data-state=captcha]{color:#9c4a2c}
 @media(prefers-reduced-motion:reduce){.form .form-submit-slot.is-protected>.btn,.form .form-submit-slot.is-protected>.form-captcha{transition:none!important}}
 
