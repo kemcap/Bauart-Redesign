@@ -109,8 +109,10 @@ export default function (eleventyConfig) {
   eleventyConfig.addGlobalData("buildTime", new Date().toISOString());
   eleventyConfig.addGlobalData("siteEnv", siteEnv);
 
-  eleventyConfig.on("eleventy.after", ({ dir }) => {
-    const out = dir.output;
+  eleventyConfig.on("eleventy.after", ({ dir, directories }) => {
+    // Tatsächliches Ausgabeziel inkl. --output (dir.output bleibt "dist"). Sonst überschreiben die
+    // Prüf-Builds ohne Modul (check.mjs, M7) dist/.htaccess – so fehlte GA in der Live-CSP.
+    const out = directories?.output || dir.output;
     fs.mkdirSync(path.join(out, "assets"), { recursive: true });
     for (const a of [assets.css, assets.js, ...Object.values(assets.moduleJs)]) {
       fs.writeFileSync(path.join(out, a.file), a.content);

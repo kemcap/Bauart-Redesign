@@ -56,6 +56,8 @@ jobs:
           fi
           test -f dist/index.html && test -f dist/.htaccess && test -f dist/api/contact.php
           if grep -q 'noindex' dist/index.html; then echo 'Abbruch: noindex im Produktions-Build'; exit 1; fi
+          # GA (consent) und Turnstile müssen in der CSP stehen, sonst blockiert der Browser sie (Audit 19.12., K1).
+          grep -q 'Content-Security-Policy.*googletagmanager' dist/.htaccess || { echo 'Abbruch: GA fehlt in der CSP'; exit 1; }
       - run: pip install -q paramiko
       - name: Per SFTP live hochladen
         run: python3 scripts/deploy/sftp-sync.py dist webroots/www

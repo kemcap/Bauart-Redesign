@@ -24,6 +24,9 @@ def check():
     code, h, b = http("/")
     assert code == 200 and b"data-indexing" in b, f"Startseite {code}"
     assert "noindex" not in (h.get("X-Robots-Tag") or "").lower() and b'name="robots" content="noindex' not in b, "Startseite noindex"
+    csp = h.get("Content-Security-Policy") or ""
+    for src in ("googletagmanager.com", "google-analytics.com", "challenges.cloudflare.com"):
+        assert src in csp, f"CSP ohne {src}"
     code, h, b = http("/kontakt/")
     assert code == 200 and b'data-endpoint="/api/contact.php"' in b, f"Kontakt {code}"
     code, h, b = http("/api/contact.php", b"{}")
