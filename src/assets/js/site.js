@@ -68,8 +68,6 @@
     else if (delta > 0) { down += delta; up = 0; if (down >= 8 && !focus) setAway(true); }
     else if (delta < 0) { up -= delta; down = 0; if (up >= 50) setAway(false); }
     const motion = motionOn();
-    const hero = d.querySelector('.hero');
-    if (hero) hero.style.setProperty('--hero-shift', motion && d.clientWidth > 600 ? `${clamp(y * 0.09, 0, innerHeight * 0.05)}px` : '0px');
 
     const meter = d.querySelector('.service-meter');
     if (meter) {
@@ -110,14 +108,6 @@
     if (Math.abs(target - val) > 0.001) request();
   }
   function request() { if (!raf) raf = requestAnimationFrame(frame); }
-
-  // Motion-Schalter
-  const toggle = d.querySelector('.motion-toggle');
-  if (toggle) {
-    const sync = () => { const on = motionOn(); toggle.textContent = on ? toggle.dataset.on : toggle.dataset.off; toggle.setAttribute('aria-pressed', String(on)); };
-    toggle.addEventListener('click', () => { d.classList.toggle('motion-off'); sync(); request(); });
-    reduce.addEventListener('change', sync); sync();
-  }
 
   // Stapel-Galerie: Sprungmarken
   const sec = d.querySelector('.stack-section');
