@@ -1,27 +1,19 @@
 # Dauerhafte UI/UX- und Technikprüfung der Live-Seite (docs/AUDIT-UIUX-LIVE.md).
-# Läuft nach jedem erfolgreichen Live-Deployment, montags früh und auf Knopfdruck.
+# Läuft als zweiter Job von live.yml nach jedem erfolgreichen Live-Deployment (workflow_run und
+# schedule greifen nur auf dem Standardzweig main, der hier nicht genutzt wird).
 # Rot heißt: auf der Live-Seite ist etwas kaputt. Bericht in der Zusammenfassung des Laufs,
 # Bildschirmfotos und Lighthouse-Berichte als Artefakt. Ändert nichts an der Seite.
 name: Live-Audit
 
 on:
-  workflow_run:
-    workflows: ["Live deployen"]
-    types: [completed]
-  schedule:
-    - cron: "30 4 * * 1"
+  workflow_call:
   workflow_dispatch:
 
 permissions:
   contents: read
 
-concurrency:
-  group: live-audit
-  cancel-in-progress: true
-
 jobs:
   audit:
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 40
     env:

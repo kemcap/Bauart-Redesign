@@ -64,7 +64,7 @@ Status: **behoben** = in diesem Audit umgesetzt und live geprüft, **Entscheidun
 
 ## Dauerhafte Prüfung
 
-`.github/workflows/live-audit.yml` läuft nach jedem erfolgreichen Live-Deployment, montags früh und auf Knopfdruck.
+`.github/workflows/live-audit.yml` läuft als zweiter Schritt von „Live deployen“ nach jedem erfolgreichen Upload (also bei jedem Push).
 Es prüft alle Seiten der Sitemap auf Desktop und Handy (axe WCAG 2.2 AA, H1, Title, Beschreibung, Canonical, waagerechtes Scrollen,
 Konsolenfehler), alle internen Links, die Sicherheits-Kopfzeilen (CSP mit GA und Turnstile) und Lighthouse für fünf Vorlagen
 mit Mindestwerten. Bildschirmfotos und Berichte liegen als Artefakt am Lauf. Der Kontrast über Fotos (W1) wird mitgemessen,

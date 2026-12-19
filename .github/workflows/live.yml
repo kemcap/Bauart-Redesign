@@ -68,3 +68,7 @@ jobs:
           SFTP_HOSTKEY: "SHA256:iDgAh/1dj9HyXk3nOztS6nK7jJI1IyR2uUrxDCF9kI8"
       - name: Live-Seite prüfen
         run: python3 scripts/deploy/live-check.py
+  # UI/UX- und Technikprüfung der frisch ausgespielten Seite (docs/AUDIT-UIUX-LIVE.md).
+  audit:
+    needs: live
+    uses: ./.github/workflows/live-audit.yml
