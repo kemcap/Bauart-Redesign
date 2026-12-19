@@ -214,6 +214,29 @@
     let lastScroll = 0;
     addEventListener('scroll', () => { const now = performance.now(); if (now - lastScroll > 800) sweep(headGlint); lastScroll = now; }, { passive: true });
   }
+  // Immobilienwirtschaft: Projektablauf als Sticky-Bereich (nur breite Ansicht mit Bewegung; sonst Schritte untereinander)
+  document.querySelectorAll('.design [data-process]').forEach((sec) => {
+    const steps = [...sec.querySelectorAll('.process-step')], frames = [...sec.querySelectorAll('.process-frame')], dots = [...sec.querySelectorAll('.process-dots i')];
+    const list = sec.querySelector('.process-steps');
+    let active = 0, on = false;
+    const show = (i) => { if (i === active) return; active = i; [steps, frames, dots].forEach((set) => set.forEach((el, k) => el.classList.toggle('is-active', k === i))); };
+    const measure = () => { list.style.setProperty('--step-h', '0px'); const h = Math.max(...steps.map((s) => s.scrollHeight)); list.style.setProperty('--step-h', `${h}px`); };
+    const update = () => {
+      if (!on) return;
+      const r = sec.getBoundingClientRect(), run = r.height - innerHeight;
+      const p = run > 0 ? Math.min(1, Math.max(0, -r.top / run)) : 0;
+      show(Math.min(steps.length - 1, Math.floor(p * steps.length)));
+    };
+    const setup = () => {
+      const want = motionOn() && sec.getBoundingClientRect().width > 850 && innerHeight >= 560;
+      if (want !== on) { on = want; sec.classList.toggle('is-sticky', on); sec.style.setProperty('--steps', steps.length); if (!on) { active = -1; show(0); } }
+      if (on) { measure(); update(); }
+    };
+    setup();
+    addEventListener('resize', setup, { passive: true });
+    addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
+    if (window.matchMedia) matchMedia('(prefers-reduced-motion: reduce)').addEventListener?.('change', setup);
+  });
   // Putz-Textur auf farbigen Flächen; verschiebt sich beim Scrollen leicht gegenläufig (bei „Bewegung reduzieren“ statisch)
   const texes = [...document.querySelectorAll('.design .btn, .design .brand-footer, .design .ticker:not(.ticker-quiet), .design.c.home .services#d1-leistungen, .design .review, .design .dock-cta')].map((host) => { const t = document.createElement('span'); t.className = 'tex'; t.setAttribute('aria-hidden', 'true'); host.prepend(t); return t; });
   // Ticker-Textur: gleiche Geschwindigkeit wie der Lauftext (Spur läuft -50 % ihrer Breite in animation-duration)

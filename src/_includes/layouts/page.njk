@@ -11,4 +11,5 @@ layout: layouts/base.njk
 <section class="section{% if legal %} legal-section{% else %} text-section{% endif %}"><div class="section-title" data-reveal="">{% if s.kicker or s.heading %}<span class="kicker">{{ loop.index | pad2 }}{% if s.kicker %} / {{ s.kicker }}{% endif %}</span>{% endif %}{% if s.heading %}<h2>{{ s.heading | safe }}</h2>{% endif %}</div><div class="prose{% if s.hasSteps %} steps{% endif %}{% if legal %} legal{% endif %}" data-reveal="">{{ s.body | safe }}</div></section>
 {%- endif %}
 {%- endfor %}
+{% if extraPartial %}{% include extraPartial %}{% endif %}
 {% if serviceKey %}{% include "partials/service-extras.njk" %}{% endif %}
