@@ -89,6 +89,29 @@ if check_only:
     sf.close(); t.close()
     sys.exit(0)
 
+if "--diagnose" in sys.argv:
+    # Einmalige Prüfung, was PHP auf dem Webserver sieht; Datei wird sofort wieder gelöscht.
+    import urllib.request
+    name = f"diag-{secrets.token_hex(8)}.php"
+    probe = "<?php header('Content-Type: text/plain'); $p=" + php_str(absolute) + ";" + """
+echo 'php=',PHP_VERSION,"\n";
+echo 'open_basedir=',ini_get('open_basedir')?:'-',"\n";
+echo 'dir=',realpath(__DIR__),"\n";
+echo 'private_is_dir=',var_export(@is_dir($p),true),"\n";
+foreach(['core.php','config.php','vendor/autoload.php','services.json'] as $f) echo $f,'=',var_export(@is_readable($p.'/'.$f),true),"\n";
+echo 'private_writable=',var_export(@is_writable($p),true),"\n";
+echo 'allow_url_fopen=',ini_get('allow_url_fopen'),"\n";
+echo 'home_guess_exists=',var_export(@is_dir(dirname(realpath(__DIR__),4)),true),"\n";
+"""
+    with sf.open(f"webroots/www/redesign/api/{name}", "w") as fh:
+        fh.write(probe)
+    try:
+        print(urllib.request.urlopen(f"https://www.bauart-nrw.de/redesign/api/{name}", timeout=20).read().decode())
+    finally:
+        sf.remove(f"webroots/www/redesign/api/{name}")
+    sf.close(); t.close()
+    sys.exit(0)
+
 made = set()
 def ensure_dir(d):
     parts = d.split("/")
