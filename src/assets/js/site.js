@@ -69,6 +69,14 @@
     else if (delta < 0) { up -= delta; down = 0; if (up >= 50) setAway(false); }
     const motion = motionOn();
 
+    // Startseite: Zeile „Bauen auf moderne Art“ bleibt oben stehen, bis Sektion 2 endet (CSS sticky).
+    // Ist das Menü eingeblendet, rückt sie darunter (Klasse is-stuck, Versatz in CSS).
+    const strip = d.querySelector('.intro-wrap > .intro-c');
+    if (strip) {
+      const w = strip.parentElement.getBoundingClientRect();
+      strip.classList.toggle('is-stuck', w.top < 0 && w.bottom > strip.offsetHeight + 120);
+    }
+
     const meter = d.querySelector('.service-meter');
     if (meter) {
       const sv = [...d.querySelectorAll('.services .svc')]; let k = 0;
