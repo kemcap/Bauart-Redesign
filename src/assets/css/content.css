@@ -4,7 +4,7 @@
 .post-content h2{font-family:Georgia,serif;font-weight:400;font-size:clamp(28px,3cqw,44px);line-height:1.08;letter-spacing:-.03em;margin:52px 0 16px}
 .post-content h3{font-family:Georgia,serif;font-weight:400;font-size:24px;line-height:1.2;margin:34px 0 10px}
 .post-content h4{font-size:17px;margin:26px 0 8px}
-.post-content p,.post-content li{color:#4a5248;font-size:17px;line-height:1.7}
+.post-content p,.post-content li{color:#4a5248;font-size:18px;line-height:1.7}
 .post-content ul,.post-content ol{padding-left:1.2em;display:grid;gap:8px;margin:16px 0}
 .post-content a{text-decoration:underline;text-underline-offset:4px}
 .post-content img{max-width:100%;height:auto}
