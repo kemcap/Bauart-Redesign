@@ -62,3 +62,34 @@ jobs:
           rc=$?
           echo "Exit-Code: $rc"
           exit $rc
+
+      - name: Zweiter Versuch mit Python/paramiko (ohne sshpass)
+        if: always()
+        env:
+          SFTP_HOST: ${{ secrets.SFTP_HOST }}
+          SFTP_USER: ${{ secrets.SFTP_USER }}
+          SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
+        run: |
+          pip install -q paramiko
+          python3 - <<'PY'
+          import os, paramiko, stat
+          h=os.environ["SFTP_HOST"].strip(); u=os.environ["SFTP_USER"].strip(); pw=os.environ["SFTP_PASSWORD"]
+          print("Nicht-ASCII-Zeichen im Passwort:", sum(ord(c)>127 for c in pw))
+          t=paramiko.Transport((h,22)); t.connect()
+          try:
+              t.auth_password(u,pw); print("Anmeldung per password: OK")
+          except Exception as e:
+              print("password fehlgeschlagen:", type(e).__name__)
+              try:
+                  t.auth_interactive_dumb(u, lambda title,instr,prompts:[pw for _ in prompts]) if False else t.auth_interactive(u, lambda title,instr,prompts:[pw for _ in prompts]); print("Anmeldung per keyboard-interactive: OK")
+              except Exception as e2:
+                  print("keyboard-interactive fehlgeschlagen:", type(e2).__name__); raise SystemExit(1)
+          sf=paramiko.SFTPClient.from_transport(t)
+          print("Startverzeichnis:", sf.normalize("."))
+          for a in sorted(sf.listdir_attr("."), key=lambda a:a.filename):
+              print(("d " if stat.S_ISDIR(a.st_mode) else ("l " if stat.S_ISLNK(a.st_mode) else "- "))+a.filename)
+          for d in ("www","webroots"):
+              try:
+                  print(f"Inhalt {d}/ (erste 40):", sorted(sf.listdir(d))[:40])
+              except Exception as e: print(d, "nicht lesbar:", e)
+          PY
