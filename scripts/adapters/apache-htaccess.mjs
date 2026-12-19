@@ -29,6 +29,7 @@ export function renderHtaccess({ redirects, siteEnv, pathPrefix = "/", analytics
     "<IfModule mod_rewrite.c>",
     "RewriteEngine On",
   ];
+  if (siteEnv === "production" && !inSubfolder) lines.push("# Geschütztes WordPress-Archiv (Livegang 19.12.2026)", "RewriteRule ^alt(?:/|$) - [F,L]");
   for (const r of inSubfolder ? [] : redirects) {
     const from = r.from.replace(/^\//, "");
     // match "prefix": alles unterhalb des Pfads (z. B. alte Schlagwort-Seiten /tag/…).
@@ -63,6 +64,7 @@ export function renderHtaccess({ redirects, siteEnv, pathPrefix = "/", analytics
     `Header always set Content-Security-Policy "default-src 'self'; img-src 'self' data:${gaImg}; style-src 'self' 'unsafe-inline'; script-src 'self'${inline}${gaScript}${tsScript}; connect-src 'self'${gaConnect}${tsFrame}; form-action 'self'; frame-ancestors 'self'; base-uri 'self'; object-src 'none'${siteEnv === "production" ? "; upgrade-insecure-requests" : ""}"`,
   );
   if (siteEnv !== "production") lines.push('Header always set X-Robots-Tag "noindex, nofollow"');
+  else if (!inSubfolder) lines.push('Header always set X-Robots-Tag "noindex, nofollow, noarchive" "expr=%{REQUEST_URI} =~ m#^/alt(?:/|$)#"');
   lines.push(
     '<FilesMatch "\\.(html|xml|txt)$">',
     'Header set Cache-Control "no-cache"',
