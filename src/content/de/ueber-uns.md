@@ -8,7 +8,8 @@ indexing: "index"
 heading: "Wer ist BauArt?"
 heroTitle: "Wer ist <em>BauArt?</em>"
 crumbs: [{ "label": "Über uns" }]
-lead: "Seit 2019 begleiten wir Renovierungs- und Innenausbauprojekte in Gummersbach und Umgebung."
+lead: "Seit 2019 begleiten wir Renovierungs- und Innenausbauprojekte in Gummersbach und im Oberbergischen Kreis."
+heroSwap: true
 heroAsset: "wall"
 section: "about"
 strip: { "label": "BAUEN AUF MODERNE ART", "text": "Wir sind Profis, durch und durch." }
