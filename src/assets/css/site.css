@@ -113,3 +113,5 @@
 @keyframes ticker{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.ticker{overflow-x:auto}.ticker-track{animation:none;padding:0 6%}.ticker ul[aria-hidden]{display:none}}
 @container(max-width:600px){.design.home{--ticker-h:48px}.ticker li{font-size:17px}.ticker li::after{margin:0 20px}}
+/* „Passende Beiträge“ / „Weitere Leistungen“ direkt vor dem Kontaktbereich: eigener heller Ton statt Sand */
+.c .services.related{background:#faf7f1;border-top:1px solid var(--line)}

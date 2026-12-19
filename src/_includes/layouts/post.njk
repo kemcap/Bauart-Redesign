@@ -14,4 +14,4 @@ layout: layouts/base.njk
 <div class="aside-box"><span class="kicker">{{ 'blog.topics' | t }}</span><p class="topic-links">{% for c in categories %}<a href="{{ site.urls.topic | replace('{slug}', c | slugify) }}">{{ c }}</a>{% endfor %}</p></div>
 </aside></div></section>
 {%- set related = collections.posts | postsByTopics(categories, page.url, 3) -%}
-{% if related.length %}<section class="section services"><div class="section-title" data-reveal=""><span class="kicker">{{ 'blog.relatedKicker' | t }}</span><h2>{{ 'blog.related' | t }}</h2></div><div class="cards">{% for post in related %}{% include "partials/card.njk" %}{% endfor %}</div></section>{% endif %}
+{% if related.length %}<section class="section services related"><div class="section-title" data-reveal=""><span class="kicker">{{ 'blog.relatedKicker' | t }}</span><h2>{{ 'blog.related' | t }}</h2></div><div class="cards">{% for post in related %}{% include "partials/card.njk" %}{% endfor %}</div></section>{% endif %}
