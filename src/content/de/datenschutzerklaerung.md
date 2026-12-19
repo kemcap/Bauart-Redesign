@@ -22,11 +22,11 @@ E-Mail: [{{ organization.email }}](mailto:{{ organization.email }})
 
 Vertreten durch: Ramazan Yorulmaz & Ali Yorulmaz
 
-Einen Datenschutzbeauftragten haben wir nicht benannt, da wir dazu gesetzlich nicht verpflichtet sind. [PLATZHALTER: bitte bestätigen, dass weniger als 20 Personen ständig mit personenbezogenen Daten arbeiten]
+Einen Datenschutzbeauftragten haben wir nicht benannt, da wir dazu gesetzlich nicht verpflichtet sind. Bei Fragen zum Datenschutz erreichen Sie uns unter [{{ organization.email }}](mailto:{{ organization.email }}).
 
 ## 2. Hosting und Server-Logdateien
 
-Diese Website besteht aus statischen Seiten. Sie wird gehostet bei [PLATZHALTER: genauer Vertragspartner laut Vertrag, z. B. one.com A/S, Anschrift] mit Rechenzentren in der EU. Der Hoster verarbeitet die Daten in unserem Auftrag (Art. 28 DSGVO). [PLATZHALTER: bitte bestätigen, dass der Vertrag zur Auftragsverarbeitung mit one.com abgeschlossen ist]
+Diese Website besteht aus statischen Seiten. Sie wird gehostet bei [PLATZHALTER: genauer Vertragspartner laut Vertrag, z. B. one.com A/S, Anschrift] mit Rechenzentren in der EU. Der Hoster verarbeitet die Daten in unserem Auftrag (Art. 28 DSGVO). Mit dem Hoster haben wir einen Vertrag zur Auftragsverarbeitung geschlossen.
 
 Beim Aufruf einer Seite verarbeitet der Server technisch notwendige Daten: IP-Adresse, Datum und Uhrzeit, aufgerufene Adresse, übertragene Datenmenge, Referrer-URL sowie Browser und Betriebssystem. Diese Daten dienen dazu, die Website auszuliefern und ihren sicheren, stabilen Betrieb zu gewährleisten, etwa um Angriffe zu erkennen.
 

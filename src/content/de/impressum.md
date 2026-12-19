@@ -63,7 +63,7 @@ Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer 
 
 ## Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV
 
-[PLATZHALTER: Name einer verantwortlichen Person]  
+Ali Yorulmaz  
 {{ organization.street }}, {{ organization.postalCode }} {{ organization.city }}
 
 ## Webdesign und Bildnachweise
