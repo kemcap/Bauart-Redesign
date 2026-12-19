@@ -29,7 +29,7 @@ export function renderHtaccess({ redirects, siteEnv, pathPrefix = "/", analytics
     "<IfModule mod_rewrite.c>",
     "RewriteEngine On",
   ];
-  if (siteEnv === "production" && !inSubfolder) lines.push("# Geschütztes WordPress-Archiv (Livegang 19.12.2026)", "RewriteRule ^alt(?:/|$) - [F,L]");
+  if (siteEnv === "production" && !inSubfolder) lines.push("# Geschütztes WordPress-Archiv (Livegang 19.12.2026)", "RewriteCond %{REQUEST_URI} ^/alt(?:/|$) [NC]", "RewriteRule ^(.*)$ - [F,L]");
   for (const r of inSubfolder ? [] : redirects) {
     const from = r.from.replace(/^\//, "");
     // match "prefix": alles unterhalb des Pfads (z. B. alte Schlagwort-Seiten /tag/…).
