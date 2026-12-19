@@ -1,0 +1,20 @@
+{
+  "name": "consent",
+  "version": "1.0.0",
+  "description": "Einwilligungs-Banner (Opt-in) nach dem Vorbild der CreAid-Media Tracking Engine. Google Analytics 4 wird erst nach Einwilligung und nur im Produktions-Build auf der Live-Domain geladen (Consent Mode v2, alles andere bleibt verweigert).",
+  "dataSchema": {
+    "type": "object",
+    "required": ["ga4Id", "searchConsoleToken", "liveHost"],
+    "properties": {
+      "ga4Id": { "type": "string" },
+      "searchConsoleToken": { "type": "string" },
+      "liveHost": { "type": "string" }
+    }
+  },
+  "partials": ["consent.njk"],
+  "assets": { "js": ["consent.js"], "css": [] },
+  "externalServices": [
+    { "service": "Google Analytics 4 (Google Ireland Ltd.)", "data": "IP-Adresse (gekürzt), Geräte- und Nutzungsdaten, Cookies _ga/_ga_*; nur nach Einwilligung", "hosts": ["www.googletagmanager.com", "www.google-analytics.com", "region1.google-analytics.com", "analytics.google.com"] },
+    { "service": "Google Search Console", "data": "keine Daten der Besucher; nur Verifizierungs-Meta-Tag" }
+  ]
+}

@@ -13,6 +13,8 @@
 <meta property="og:image" content="{{ ogSrc | ogImage | absoluteUrl }}">
 <link rel="alternate" type="application/rss+xml" title="{{ 'nav.blog' | t }} – {{ organization.name }}" href="/feed.xml">
 <link rel="icon" href="/favicon.png" type="image/png">
+{%- if siteEnv == "production" and ("consent" | moduleActive(modules)) and page.url == "/" %}
+<meta name="google-site-verification" content="{{ moduleConfig['consent'].searchConsoleToken }}">{% endif %}
 {%- if page.url == '/' %}
 <script type="application/ld+json">{{ {
   "@context": "https://schema.org", "@type": "GeneralContractor", "name": organization.legalName,

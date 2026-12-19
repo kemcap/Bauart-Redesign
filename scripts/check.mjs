@@ -43,7 +43,7 @@ for (const [url, html] of pages) {
   const h1 = (html.match(/<h1[\s>]/g) || []).length;
   if (h1 !== 1) fail("struktur", `${where}: ${h1} × <h1> statt genau 1`);
   // Platzhalter in eckigen Klammern (z. B. Impressum/Datenschutz): in der Vorschau Hinweis, im Produktions-Build Fehler.
-  const ph = (html.match(/\[PLATZHALTER[^\]]*\]/g) || []).length;
+  const ph = (html.replace(/data-ga="[^"]*"/g, "").match(/\[PLATZHALTER[^\]]*\]/g) || []).length;
   if (ph) {
     if (process.env.SITE_ENV === "production") fail("inhalt", `${where}: ${ph} offene [PLATZHALTER] – vor dem Livegang ausfüllen`);
     else notes.push(`${where}: ${ph} offene [PLATZHALTER] (blockiert den Produktions-Build)`);
@@ -170,6 +170,16 @@ if (checks.modules) {
     const home = fs.readFileSync(path.join(out, "index.html"), "utf8");
     if (home.includes(`data-${m}`)) fail("module", `"${m}" ist trotz Abschaltung noch im HTML`);
     fs.rmSync(out, { recursive: true, force: true });
+  }
+}
+
+// Einwilligungs-Modul: GA4-ID und Search-Console-Code müssen vor dem Livegang gesetzt sein.
+if (config.modules.includes("consent")) {
+  const cc = JSON.parse(fs.readFileSync(path.join(root, "src/modules/consent/config.json"), "utf8"));
+  const bad = [!/^G-[A-Z0-9]+$/.test(cc.ga4Id) && "GA4-Mess-ID", /PLATZHALTER/.test(cc.searchConsoleToken) && "Search-Console-Code"].filter(Boolean);
+  if (bad.length) {
+    if (process.env.SITE_ENV === "production") fail("consent", `src/modules/consent/config.json: ${bad.join(", ")} fehlt`);
+    else notes.push(`consent: ${bad.join(", ")} noch Platzhalter (blockiert den Produktions-Build)`);
   }
 }
 

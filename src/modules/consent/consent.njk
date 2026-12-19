@@ -1,0 +1,35 @@
+{#- Modul consent: Einwilligungs-Banner. Ohne JavaScript bleibt es verborgen und es wird nichts geladen. -#}
+{%- set cc = moduleConfig['consent'] -%}
+<section class="consent" data-consent data-ga="{{ cc.ga4Id }}" data-live="{{ 'true' if siteEnv == 'production' else 'false' }}" data-live-host="{{ cc.liveHost }}" aria-labelledby="consent-title" hidden>
+  <div class="consent-inner">
+    <div class="consent-top"><span class="consent-mark"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M16 3c2 5 6 7 11 7 0 11-4 15-11 19C9 25 5 21 5 10c5 0 9-2 11-7Z"></path><path d="m11 16 3 3 7-7"></path></svg>Datenschutz</span><span class="consent-brand">{{ organization.name }}</span></div>
+    <div data-consent-step="first">
+      <h2 id="consent-title" tabindex="-1">Gemeinsam machen wir diese Website besser.</h2>
+      <p class="consent-intro">Mit Ihrer Einwilligung verwenden wir Google Analytics, um die Nutzung unserer Website zu verstehen und unsere Inhalte zu verbessern. Sie können die Statistik ablehnen oder Ihre Auswahl jederzeit ändern.</p>
+      <p class="consent-purpose"><span>✓ Notwendig</span><span>Statistik · Google Analytics</span></p>
+      <div class="consent-actions consent-primary">
+        <button class="consent-btn consent-accept" type="button" data-consent-choice="all">Akzeptieren und weiter <span aria-hidden="true">→</span></button>
+        <button class="consent-btn consent-alt" type="button" data-consent-choice="deny">Nur notwendige &amp; weiter</button>
+        <button class="consent-btn consent-alt" type="button" data-consent-custom>Individuelle Einstellungen</button>
+      </div>
+      <p class="consent-links"><a href="/datenschutzerklaerung/">Datenschutzerklärung</a><a href="/impressum/">Impressum</a></p>
+      <p class="consent-meta">Auch ohne optionale Cookies bleibt die Website nutzbar. Ihre Auswahl können Sie jederzeit ändern oder widerrufen.</p>
+    </div>
+    <div data-consent-step="settings" hidden>
+      <button class="consent-link consent-back" type="button" data-consent-back>← Zurück</button>
+      <h2 id="consent-settings-title" tabindex="-1">Cookie-Einstellungen</h2>
+      <p class="consent-intro">Entscheiden Sie, ob Sie Statistik erlauben möchten. Marketing und externe Medien sind derzeit nicht als optionale Dienste eingebunden.</p>
+      <div class="consent-cats">
+        <div class="consent-cat"><div class="consent-row"><strong>Notwendig</strong><span class="consent-always">Immer aktiv</span></div><p>Grundfunktionen und lokale Speicherung Ihrer Auswahl für höchstens 180 Tage.</p></div>
+        <div class="consent-cat"><div class="consent-row"><label for="consent-stats"><strong>Statistik</strong></label><input class="consent-toggle" type="checkbox" id="consent-stats" role="switch"></div><p>Google Analytics: Messung der Website-Nutzung. Anbieterinformationen, Cookies und Datenübermittlung siehe <a href="/datenschutzerklaerung/#google-analytics">Datenschutz</a>.</p></div>
+      </div>
+      <div class="consent-actions">
+        <button class="consent-btn" type="button" data-consent-choice="deny">Nur notwendige</button>
+        <button class="consent-btn" type="button" data-consent-choice="all">Alle akzeptieren</button>
+        <button class="consent-btn consent-btn-line" type="button" data-consent-choice="save">Auswahl speichern</button>
+      </div>
+    </div>
+    {% if siteEnv != 'production' %}<p class="consent-note">Vorschau: Die Auswahl wird nur lokal getestet. Es werden keine Google-Skripte geladen.</p>{% endif %}
+    <p class="consent-note" data-consent-feedback role="status"></p>
+  </div>
+</section>

@@ -99,7 +99,7 @@ export default function (eleventyConfig) {
     for (const a of [assets.css, assets.js, ...Object.values(assets.moduleJs)]) {
       fs.writeFileSync(path.join(out, a.file), a.content);
     }
-    const adapters = { "apache-htaccess": () => fs.writeFileSync(path.join(out, ".htaccess"), renderHtaccess({ redirects: readJson("src/_data/redirects.json"), siteEnv, pathPrefix })) };
+    const adapters = { "apache-htaccess": () => fs.writeFileSync(path.join(out, ".htaccess"), renderHtaccess({ redirects: readJson("src/_data/redirects.json"), siteEnv, pathPrefix, analytics: activeModules.includes("consent") && siteEnv === "production" })) };
     adapters[config.hosting.adapter]();
   });
   eleventyConfig.addWatchTarget("src/assets/");

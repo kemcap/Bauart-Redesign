@@ -2,7 +2,11 @@
 // Cache-Regeln in das Format des Servers. Kein Transport, keine Zugangsdaten.
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
-export function renderHtaccess({ redirects, siteEnv, pathPrefix = "/" }) {
+export function renderHtaccess({ redirects, siteEnv, pathPrefix = "/", analytics = false }) {
+  // Mit aktivem Einwilligungs-Modul (consent) darf der Browser Google Analytics erst nach Opt-in nachladen.
+  const gaScript = analytics ? " https://www.googletagmanager.com" : "";
+  const gaConnect = analytics ? " https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com" : "";
+  const gaImg = analytics ? " https://*.google-analytics.com https://www.googletagmanager.com" : "";
   // In einem Unterordner (Vorschau) gelten die Weiterleitungen der Live-Seite nicht.
   const inSubfolder = pathPrefix !== "/";
   const lines = [
@@ -39,7 +43,7 @@ export function renderHtaccess({ redirects, siteEnv, pathPrefix = "/" }) {
     'Header always set Referrer-Policy "strict-origin-when-cross-origin"',
     'Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), interest-cohort=()"',
     // 'unsafe-inline' wegen der übernommenen Gutenberg-Module in den Ratgeber-Artikeln (docs/DECISIONS.md)
-    "Header always set Content-Security-Policy \"default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'; form-action 'self'; frame-ancestors 'self'; base-uri 'self'; object-src 'none'\"",
+    `Header always set Content-Security-Policy "default-src 'self'; img-src 'self' data:${gaImg}; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'${gaScript}; connect-src 'self'${gaConnect}; form-action 'self'; frame-ancestors 'self'; base-uri 'self'; object-src 'none'"`,
   );
   if (siteEnv !== "production") lines.push('Header always set X-Robots-Tag "noindex, nofollow"');
   lines.push(
