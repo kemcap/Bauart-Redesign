@@ -75,13 +75,15 @@ try:
     if "alt" in entries: raise RuntimeError("Archiv /alt/ existiert bereits")
     for n in ("wp-admin","wp-content","wp-includes","index.php","wp-config.php",".htaccess","redesign"):
         if n not in entries: raise RuntimeError("Erwarteter WordPress-Eintrag fehlt: "+n)
-    preserved={"redesign",".well-known","cgi-bin"}
+    preserved={"redesign",".well-known","cgi-bin","onewebmedia"}
     new_names={p.name for p in DIST.iterdir()}|{".kontakt-privat"}
     if new_names & preserved: raise RuntimeError("Konflikt mit geschütztem Eintrag")
     move=[]
     for n,e in entries.items():
         if n in preserved: continue
         if stat.S_ISREG(e.st_mode) or (n in {"wp-admin","wp-content","wp-includes"} and stat.S_ISDIR(e.st_mode)): move.append(n)
+        elif stat.S_ISDIR(e.st_mode) and n not in new_names:
+            print("Unbeteiligter Ordner bleibt erhalten: "+n,flush=True)
         else: raise RuntimeError("Unbekannter Wurzeleintrag – zuerst prüfen: "+n)
     for p in ("core.php","config.php","turnstile.php","vendor/autoload.php",".htaccess"): sf.stat(PREVIEW+"/.kontakt-privat/"+p)
     print("Vorprüfung: WordPress vorhanden, Archiv frei, Kontakt-Backend vorhanden",flush=True)
