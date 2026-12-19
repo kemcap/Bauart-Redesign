@@ -17,6 +17,8 @@
   menu.addEventListener('click', () => menu.setAttribute('aria-expanded', String(nav.classList.toggle('open'))));
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('open')) { closeMenu(); menu.focus(); } });
   document.addEventListener('click', (e) => { if (nav.classList.contains('open') && !rail.contains(e.target)) closeMenu(); });
+  // Tastatur: verlässt der Fokus den Kopf, schließt das offene Menü (sonst liegt es über dem fokussierten Inhalt).
+  rail.addEventListener('focusout', (e) => { if (nav.classList.contains('open') && e.relatedTarget && !rail.contains(e.relatedTarget)) closeMenu(); });
   const setAway = (state) => { rail.classList.toggle('nav-away', state); if (state) closeMenu(); };
 
   // Weiches Scrollen zu Ankern auf derselben Seite

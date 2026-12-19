@@ -10,10 +10,11 @@
 </head>
 <body>
 <a class="skip-link" href="#inhalt">{{ 'skip' | t }}</a>
-<main class="stage" id="inhalt">
+<main class="stage">
 <article class="design c warm-flow{% if bodyClass %} {{ bodyClass }}{% endif %}" data-design="1">
 <div id="d1-top"></div>
 {% include "partials/header.njk" %}
+<div id="inhalt" tabindex="-1"></div>
 {% block content %}{{ content | safe }}{% endblock %}
 {% include "partials/closing.njk" %}
 </article>

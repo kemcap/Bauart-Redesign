@@ -387,3 +387,6 @@
 .process.is-sticky .process-dots{display:flex;gap:8px;margin-top:28px}
 .process-dots i{width:28px;height:2px;background:var(--line);transition:background .3s}
 .process-dots i.is-active{background:var(--acc-info)}
+/* Audit 19.12. (W3, W4): Sprungziel ohne Rahmen, scrollbares Zitat mit Fokusrahmen */
+#inhalt{outline:none}
+.review-slide blockquote:focus-visible{outline:3px solid currentColor;outline-offset:4px}
