@@ -6,7 +6,7 @@ translationKey: "imprint"
 permalink: "/impressum/"
 indexing: "noindex"
 heading: "Impressum"
-releaseBlocker: "Entwurf, Stand 19.12.2026, auf Basis des bisherigen Impressums. Vor dem Livegang rechtlich prüfen."
+releaseBlocker: "Fast fertig, Stand 19.12.2026. Offen sind nur die mit [PLATZHALTER] markierten Angaben (Handelsregister, Geltungsraum der Versicherung, Verantwortlicher für die Ratgeber-Inhalte). Ersetzt keine Rechtsberatung."
 heroAsset: "paper"
 legal: true
 crumbs: [{ "label": "Impressum" }]
@@ -17,8 +17,14 @@ Angaben gemäß § 5 Digitale-Dienste-Gesetz (DDG)
 {{ organization.street }}  
 {{ organization.postalCode }} {{ organization.city }}
 
-**Vertreten durch:**  
-Ramazan Yorulmaz & Ali Yorulmaz
+**Vertreten durch die Geschäftsführer:**  
+Ramazan Yorulmaz & Ali Yorulmaz [PLATZHALTER: bitte bestätigen, dass beide Geschäftsführer sind]
+
+## Registereintrag
+
+Eintragung im Handelsregister  
+Registergericht: [PLATZHALTER: Amtsgericht, vermutlich Köln]  
+Registernummer: [PLATZHALTER: HRB-Nummer]
 
 ## Kontakt
 
@@ -50,9 +56,16 @@ Platz der Mecklenburgischen 1
 Telefon: 0511 5351-0  
 Telefax: 0511 5351-4444
 
+**Geltungsraum der Versicherung:** [PLATZHALTER: z. B. Deutschland oder EU, laut Versicherungsschein]
+
 ## Verbraucherstreitbeilegung/Universalschlichtungsstelle
 
 Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.
+
+## Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV
+
+[PLATZHALTER: Name einer verantwortlichen Person]  
+{{ organization.street }}, {{ organization.postalCode }} {{ organization.city }}
 
 ## Webdesign und Bildnachweise
 
