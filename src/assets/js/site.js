@@ -175,4 +175,13 @@
   addEventListener('resize', request, { passive: true });
   reduce.addEventListener('change', request);
   request();
+
+  // Pfeile in Knöpfen: sanftes Anstupsen, nur sichtbare Knöpfe, versetzt; aus bei „Bewegung reduzieren“ (Kemal 19.12.)
+  const arrows = [...document.querySelectorAll('.btn > span[aria-hidden="true"]')];
+  arrows.forEach((a, i) => { a.classList.add('btn-arrow'); a.style.setProperty('--arrow-delay', `${(i % 5) * 0.45}s`); });
+  if ('IntersectionObserver' in window) {
+    const ao = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('is-live', e.isIntersecting && motionOn())), { threshold: 0.6 });
+    arrows.forEach((a) => ao.observe(a));
+    reduce.addEventListener('change', () => { if (!motionOn()) arrows.forEach((a) => a.classList.remove('is-live')); });
+  }
 })();

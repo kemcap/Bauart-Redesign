@@ -248,3 +248,20 @@
 .design .svc-swipe-hint{display:none;font-size:12px;color:var(--muted);margin-top:8px}
 @media(prefers-reduced-motion:reduce){.design.home .services .service-open{transform:none!important;opacity:1!important}}
 .design.motion-off.home .services .service-open{transform:none!important;opacity:1!important}
+/* Petrol-Test (Kemal 19.12., zum Ausprobieren): zweiter Hero-Knopf und Leistungsbereich der Startseite in Petrol */
+.design.c.home .hero .btn.outline{background:var(--acc-info);border-color:var(--acc-info);color:#fff}
+.design.c.home .services#d1-leistungen{background:var(--acc-info);color:#fff;--muted:#d6e5ec;--line:rgba(255,255,255,.28)}
+.design.c.home .services#d1-leistungen h2,.design.c.home .services#d1-leistungen .svc-copy h3{color:#fff}
+.design.c.home .services#d1-leistungen .kicker{color:#f5c9ad}
+.design.c.home .services#d1-leistungen .service-meter span,.design.c.home .services#d1-leistungen .svc .index{color:#cfe3ec}
+.design.c.home .services#d1-leistungen .service-meter i{background:#cfe3ec}
+.design.c.home .services#d1-leistungen .service-meter div{background:rgba(255,255,255,.28)}
+.design.c.home .services#d1-leistungen .arrow{color:#fff}
+.design.c.home .services#d1-leistungen a:focus-visible{outline-color:#fff}
+/* Pfeil-Animation in Knöpfen */
+.design .btn .btn-arrow{display:inline-block;transition:transform .25s ease}
+.design .btn .btn-arrow.is-live{animation:arrow-nudge 3.2s ease-in-out var(--arrow-delay,0s) infinite}
+.design .btn:hover .btn-arrow,.design .btn:focus-visible .btn-arrow{animation:none;transform:translate(3px,-3px)}
+@keyframes arrow-nudge{0%,62%,100%{transform:translate(0,0)}72%{transform:translate(3px,-3px)}82%{transform:translate(0,0)}90%{transform:translate(2px,-2px)}}
+@media(prefers-reduced-motion:reduce){.design .btn .btn-arrow{animation:none!important;transition:none;transform:none!important}}
+.design.motion-off .btn .btn-arrow{animation:none!important}
