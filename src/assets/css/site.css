@@ -315,3 +315,13 @@
 /* Modul contact-form: Honeypot unsichtbar, Status nach Versand */
 .form .form-hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
 .form{position:relative}.form-status[data-state=ok]{color:var(--ink);font-weight:700}.form-status[data-state=error]{color:#9c4a2c;font-weight:700}.form small a{text-decoration:underline}
+/* Kontaktseite: Hero + „01 / So erreichen Sie uns“ zusammen genau eine Bildschirmhöhe (Kemal 19.12.) */
+.contact-fold{display:flex;flex-direction:column;min-height:100vh;min-height:100svh}
+.design .contact-fold .page-hero{flex:1 1 auto;min-height:0;padding-top:96px;padding-bottom:clamp(24px,4vh,6%)}
+.c .contact-fold .page-hero :where(h1:not(.hero-lead),.hero-title){font-size:clamp(40px,min(6.4cqw,10vh),100px);margin-bottom:14px}
+.contact-fold .page-hero :where(p:not(.hero-title),.hero-lead){margin-bottom:0}
+.contact-fold .contact-reach{flex:0 0 auto;padding-block:clamp(28px,3.4vh,56px)}
+.contact-fold .contact-reach .section-title{margin-bottom:clamp(16px,2.6vh,32px)}
+@container(max-width:850px){.contact-fold .contact-cards{gap:10px}.contact-fold .contact-cards>div{padding:16px 18px}.contact-fold .contact-cards strong{font-size:20px;margin:4px 0 6px}.design .contact-fold .page-hero{padding-top:84px}}
+/* Zweispaltige Textabschnitte: lange Überschriften (z. B. „Handwerksbetrieb“, „Fassadengestaltung“) passen in ihre Spalte, statt in den Abstand zu ragen (Kemal 19.12.) */
+.design .section.text-section > .section-title h2{font-size:clamp(30px,3cqw,54px);overflow-wrap:break-word}
