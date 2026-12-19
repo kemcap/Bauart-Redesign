@@ -1,6 +1,6 @@
-# Nur Verbindungstest: verbindet sich per SFTP und listet das Startverzeichnis.
-# Schreibt, löscht oder lädt NICHTS hoch.
-name: SFTP-Verbindungstest (nur lesen)
+# SFTP-Test für one.com: listet Verzeichnisse und legt NUR den leeren Ordner
+# webroots/www/redesign an (falls nicht vorhanden). Sonst keine Schreibzugriffe.
+name: SFTP-Verbindungstest
 
 on:
   push:
@@ -12,59 +12,11 @@ permissions:
   contents: read
 
 jobs:
-  sftp-ls:
+  sftp:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Secrets vorhanden?
-        env:
-          H: ${{ secrets.SFTP_HOST }}
-          U: ${{ secrets.SFTP_USER }}
-          P: ${{ secrets.SFTP_PASSWORD }}
-        run: |
-          missing=""
-          [ -n "$H" ] || missing="$missing SFTP_HOST"
-          [ -n "$U" ] || missing="$missing SFTP_USER"
-          [ -n "$P" ] || missing="$missing SFTP_PASSWORD"
-          if [ -n "$missing" ]; then echo "FEHLENDE SECRETS:$missing"; exit 1; fi
-          echo "Alle drei Secrets vorhanden."
-
-      - name: SFTP verbinden und Startverzeichnis auflisten
-        env:
-          SFTP_HOST: ${{ secrets.SFTP_HOST }}
-          SFTP_USER: ${{ secrets.SFTP_USER }}
-          SSHPASS: ${{ secrets.SFTP_PASSWORD }}
-        run: |
-          sudo apt-get install -y -qq sshpass >/dev/null
-          # Host bereinigen: Leerzeichen/Zeilenumbrüche, Schema, Pfad, user@ entfernen
-          host="$(printf '%s' "$SFTP_HOST" | tr -d '[:space:]')"
-          case "$host" in *://*) echo "Hinweis: Host enthielt ein Schema (z. B. sftp://), wird entfernt."; host="${host#*://}";; esac
-          host="${host%%/*}"; host="${host##*@}"
-          echo "Host-Länge nach Bereinigung: ${#host} Zeichen"
-          if getent hosts "$host" >/dev/null; then echo "DNS: Host auflösbar."; else echo "DNS: Host NICHT auflösbar."; fi
-          echo "Zum Vergleich ssh.bauart-nrw.de (alle Adressen):"; getent ahosts ssh.bauart-nrw.de | awk '{print $1}' | sort -u || echo "nicht auflösbar"
-          if timeout 10 bash -c '</dev/tcp/ssh.bauart-nrw.de/22' 2>/dev/null; then echo "Port 22 auf ssh.bauart-nrw.de erreichbar."; else echo "Port 22 auf ssh.bauart-nrw.de NICHT erreichbar."; fi
-          echo "Host beginnt mit 'ssh.': $(case "$host" in ssh.*) echo ja;; *) echo nein;; esac)"
-          port=22
-          case "$host" in *:*) echo "Hinweis: Port im Host angegeben."; port="${host##*:}"; host="${host%:*}";; esac
-          u="$(printf '%s' "$SFTP_USER" | tr -d '[:space:]')"
-          echo "User = c275kxqp3_ssh: $([ "$u" = c275kxqp3_ssh ] && echo ja || echo nein) (Länge ${#u}, vorher ${#SFTP_USER})"
-          echo "Passwort-Länge: ${#SSHPASS} Zeichen"
-          case "$SSHPASS" in [[:space:]]*|*[[:space:]]) echo "Passwort hat Leerzeichen/Zeilenumbruch am Anfang oder Ende -> wird entfernt";; esac
-          SSHPASS="$(printf '%s' "$SSHPASS" | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//')"; export SSHPASS
-          SFTP_USER="$u"
-          printf 'pwd\nls -la\n-ls -la */\n' > batch.txt
-          set +e
-          sshpass -e sftp -P "$port" -b batch.txt \
-            -o StrictHostKeyChecking=accept-new -o UserKnownHostsFile=/tmp/kh \
-            -o PubkeyAuthentication=no -o PreferredAuthentications=password,keyboard-interactive \
-            -o ConnectTimeout=20 "$SFTP_USER@$host" 2>&1
-          rc=$?
-          echo "Exit-Code: $rc"
-          exit $rc
-
-      - name: Zweiter Versuch mit Python/paramiko (ohne sshpass)
-        if: always()
+      - name: SFTP verbinden, auflisten, Ordner redesign anlegen
         env:
           SFTP_HOST: ${{ secrets.SFTP_HOST }}
           SFTP_USER: ${{ secrets.SFTP_USER }}
@@ -73,23 +25,24 @@ jobs:
           pip install -q paramiko
           python3 - <<'PY'
           import os, paramiko, stat
-          h=os.environ["SFTP_HOST"].strip(); u=os.environ["SFTP_USER"].strip(); pw=os.environ["SFTP_PASSWORD"]
-          print("Nicht-ASCII-Zeichen im Passwort:", sum(ord(c)>127 for c in pw))
-          t=paramiko.Transport((h,22)); t.connect()
-          try:
-              t.auth_password(u,pw); print("Anmeldung per password: OK")
-          except Exception as e:
-              print("password fehlgeschlagen:", type(e).__name__)
-              try:
-                  t.auth_interactive_dumb(u, lambda title,instr,prompts:[pw for _ in prompts]) if False else t.auth_interactive(u, lambda title,instr,prompts:[pw for _ in prompts]); print("Anmeldung per keyboard-interactive: OK")
-              except Exception as e2:
-                  print("keyboard-interactive fehlgeschlagen:", type(e2).__name__); raise SystemExit(1)
-          sf=paramiko.SFTPClient.from_transport(t)
+          h = os.environ["SFTP_HOST"].strip(); u = os.environ["SFTP_USER"].strip()
+          t = paramiko.Transport((h, 22)); t.connect()
+          t.auth_password(u, os.environ["SFTP_PASSWORD"]); print("Anmeldung: OK")
+          sf = paramiko.SFTPClient.from_transport(t)
+          def ls(d):
+              print(f"--- {d}/")
+              for a in sorted(sf.listdir_attr(d), key=lambda a: a.filename):
+                  k = "d" if stat.S_ISDIR(a.st_mode) else ("l" if stat.S_ISLNK(a.st_mode) else "-")
+                  print(k, a.filename)
           print("Startverzeichnis:", sf.normalize("."))
-          for a in sorted(sf.listdir_attr("."), key=lambda a:a.filename):
-              print(("d " if stat.S_ISDIR(a.st_mode) else ("l " if stat.S_ISLNK(a.st_mode) else "- "))+a.filename)
-          for d in ("www","webroots"):
-              try:
-                  print(f"Inhalt {d}/ (erste 40):", sorted(sf.listdir(d))[:40])
+          for d in ("webroots", "webroots/www", "webroots/by-route"):
+              try: ls(d)
               except Exception as e: print(d, "nicht lesbar:", e)
+          target = "webroots/www/redesign"
+          try:
+              sf.stat(target); print("Ordner existiert bereits:", target)
+          except FileNotFoundError:
+              sf.mkdir(target); print("Ordner angelegt:", target)
+          ls(target)
+          sf.close(); t.close()
           PY
