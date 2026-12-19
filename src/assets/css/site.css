@@ -307,3 +307,8 @@
 /* Menü: Kopfleiste und aufgeklapptes Menü mit stärkerer Körnung (Kemal 19.12.) */
 .design.c .head{background-image:var(--noise-m);background-size:200px}
 @container(max-width:680px){.design.c .head nav{background-image:var(--noise-m);background-size:200px}}
+/* Ticker: Textur läuft im Tempo und in Richtung des Texts (Dauer aus site.js: --tex-dur = Laufzeit je 220 px Kachel) */
+.ticker>.tex::before{inset:0 -220px 0 0;transform:none;animation:texslide var(--tex-dur,20s) linear infinite}
+@keyframes texslide{to{transform:translate3d(-220px,0,0)}}
+.ticker:hover>.tex::before,.ticker:focus-within>.tex::before,.design.motion-off .ticker>.tex::before{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.ticker>.tex::before{animation:none}}

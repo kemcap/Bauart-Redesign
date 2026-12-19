@@ -199,6 +199,13 @@
   }
   // Putz-Textur auf farbigen Flächen; verschiebt sich beim Scrollen leicht gegenläufig (bei „Bewegung reduzieren“ statisch)
   const texes = [...document.querySelectorAll('.design .btn, .design .brand-footer, .design .ticker:not(.ticker-quiet), .design.c.home .services#d1-leistungen, .design .review, .design .dock-cta')].map((host) => { const t = document.createElement('span'); t.className = 'tex'; t.setAttribute('aria-hidden', 'true'); host.prepend(t); return t; });
+  // Ticker-Textur: gleiche Geschwindigkeit wie der Lauftext (Spur läuft -50 % ihrer Breite in animation-duration)
+  const tickerTex = () => document.querySelectorAll('.design .ticker > .tex').forEach((t) => {
+    const track = t.parentElement.querySelector('.ticker-track'); if (!track) return;
+    const dur = parseFloat(getComputedStyle(track).animationDuration) || 48, half = track.scrollWidth / 2;
+    if (half > 0) t.style.setProperty('--tex-dur', `${(dur * 220 / half).toFixed(3)}s`);
+  });
+  tickerTex(); addEventListener('resize', tickerTex, { passive: true });
   const tickers = [...document.querySelectorAll('.design .ticker')].map(glint);
   if (tickers.length || texes.length) {
     let queued = false;
@@ -206,7 +213,7 @@
       queued = false;
       const vh = innerHeight;
       tickers.forEach((g) => { const r = g.getBoundingClientRect(); const p = (vh - r.top) / (vh + r.height); g.style.setProperty('--tg', Math.min(1, Math.max(0, p)).toFixed(4)); });
-      texes.forEach((t) => { const r = t.getBoundingClientRect(); if (r.bottom < 0 || r.top > vh) return; const p = (vh - r.top) / (vh + r.height); t.style.setProperty('--tx', Math.min(1, Math.max(0, p)).toFixed(3)); });
+      texes.forEach((t) => { if (t.parentElement.classList.contains('ticker')) return; const r = t.getBoundingClientRect(); if (r.bottom < 0 || r.top > vh) return; const p = (vh - r.top) / (vh + r.height); t.style.setProperty('--tx', Math.min(1, Math.max(0, p)).toFixed(3)); });
     };
     addEventListener('scroll', () => { if (!queued && motionOn()) { queued = true; requestAnimationFrame(move); } }, { passive: true });
     move();
