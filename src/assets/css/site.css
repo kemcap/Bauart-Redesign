@@ -124,3 +124,9 @@
 @container(max-width:700px){.design.home:has(.nav-rail:not(.nav-away)) .intro-c.is-stuck{--strip-shift:76px}}
 @container(max-width:600px){.design.home .intro-c{padding:14px 5%}.design.home .intro-c p{font-size:17px;margin-top:4px}}
 @media (prefers-reduced-motion:reduce){.design.home .intro-c{transition:none}}
+.design.home .closing-screen{grid-template-rows:auto 1fr auto}
+.ticker.ticker-quiet{height:46px;background:transparent;color:#5a6258;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.ticker-quiet .ticker-track{animation-duration:64s}
+.ticker-quiet li{font-size:12px}
+.ticker-quiet li::after{background:#5a6258;opacity:.45}
+@container(max-width:600px){.ticker.ticker-quiet{height:40px}.ticker-quiet li{font-size:11px}}

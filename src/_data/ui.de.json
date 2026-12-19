@@ -76,5 +76,6 @@
   "notfound.next": "So geht es weiter.",
   "feed.description": "Nützliche Infos rund um Renovierung, Sanierung, Kosten und Förderung.",
   "blog.tags": "Schlagwörter",
-  "ticker.label": "Unsere Leistungen im Überblick"
+  "ticker.label": "Unsere Leistungen im Überblick",
+  "ticker.label.quiet": "Unsere Leistungen (Laufband am Seitenende)"
 }

@@ -1,5 +1,6 @@
-{#- Laufband mit allen Leistungen. Nur CSS; die zweite Liste ist die Kopie für die nahtlose Schleife. -#}
-<nav class="ticker" aria-label="{{ 'ticker.label' | t }}"><div class="ticker-track">
+{#- Laufband mit allen Leistungen (global). Nur CSS; die zweite Liste ist die Kopie für die nahtlose Schleife.
+    Optional vor dem Include: tickerVariant = "quiet" (ruhige Fassung, z. B. über dem Kontaktbereich). -#}
+<nav class="ticker{% if tickerVariant %} ticker-{{ tickerVariant }}{% endif %}" aria-label="{{ ('ticker.label.' + tickerVariant if tickerVariant else 'ticker.label') | t }}"><div class="ticker-track">
 <ul>{% for s in services %}<li><a href="{{ s.href }}">{{ s.name }}</a></li>{% endfor %}</ul>
 <ul aria-hidden="true">{% for s in services %}<li><a href="{{ s.href }}" tabindex="-1">{{ s.name }}</a></li>{% endfor %}</ul>
 </div></nav>
