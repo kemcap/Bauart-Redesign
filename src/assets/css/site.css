@@ -148,3 +148,4 @@
 .design.c .ticker-quiet li::after{background:var(--acc-info);opacity:.8}
 .design.c .brand-footer h3{color:var(--acc-action-lt)}
 .design.c .prose.steps h3::before,.design.c .svc .index,.design.c .step .index{color:var(--acc-info)}
+.design.c .review-summary .rating span{color:#f5e0b9}
