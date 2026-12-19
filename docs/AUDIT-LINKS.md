@@ -40,3 +40,5 @@ Technisch neu: `redirects.json` kennt `"match": "prefix"` für Sammelregeln (Sch
 1. **Alte Bild-Adressen `/wp-content/uploads/…`**: Google-Bildersuche und fremde Seiten verlinken sie. Wenn WordPress nach `/alt/` zieht, laufen sie auf 404. Vorschlag: Sammelregel `/wp-content/uploads/…` → `/alt/wp-content/uploads/…` (solange `/alt/` existiert) oder bewusst 404. Hängt am Umzugsplan.
 2. **Impressum auf noindex**: Üblich und unkritisch; für lokale Suche wäre indexierbar leicht besser (Firmenname + Adresse). Vorschlag: so lassen.
 3. **Leere Ordner auf der Vorschau**: Das Hochladen löscht entfernte Dateien, aber keine leeren Ordner (`/redesign/farbtest/` liefert deshalb 403 statt 404). Nur Vorschau, kein SEO-Effekt.
+
+Nachtrag (Audit Lokale SEO): Das Logo im Firmen-Markup zeigte auf eine nicht vorhandene Datei. Behoben; `scripts/check.mjs` prüft jetzt auch Adressen in strukturierten Daten und og:image.

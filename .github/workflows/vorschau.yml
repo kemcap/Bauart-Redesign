@@ -36,6 +36,6 @@ jobs:
           SFTP_HOST: ${{ secrets.SFTP_HOST }}
           SFTP_USER: ${{ secrets.SFTP_USER }}
           SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
-          # Fingerabdruck des one.com-Servers (öffentlich, kein Geheimnis); leer = nur anzeigen
-          SFTP_HOSTKEY: ""
+          # Fingerabdruck des one.com-Servers (öffentlich, kein Geheimnis), erstmals gelesen am 19.12.2026; ändert one.com den Schlüssel, bricht der Upload ab
+          SFTP_HOSTKEY: "SHA256:iDgAh/1dj9HyXk3nOztS6nK7jJI1IyR2uUrxDCF9kI8"
       - run: echo "Vorschau https://www.bauart-nrw.de/redesign/" >> "$GITHUB_STEP_SUMMARY"

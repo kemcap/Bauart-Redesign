@@ -52,6 +52,10 @@ for (const [url, html] of pages) {
   if (indexing === "index") indexable.add(url);
 
   if (checks.seo) {
+    // Eigene absolute Adressen in strukturierten Daten und Social-Vorschau müssen existieren (z. B. Logo, Bilder).
+    const own = config.domains.production.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const meta = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => m[1]).join(" ") + " " + [...html.matchAll(/<meta property="og:image" content="([^"]*)"/g)].map((m) => m[1]).join(" ");
+    for (const m of meta.matchAll(new RegExp(`${own}(/[^"#?\\s]*)`, "g"))) if (!resolve(m[1])) fail("seo", `${where}: ${m[1]} in strukturierten Daten/og:image existiert nicht`);
     const title = (html.match(/<title>([^<]*)<\/title>/) || [])[1];
     const desc = (html.match(/<meta name="description" content="([^"]*)"/) || [])[1];
     const canonical = (html.match(/<link rel="canonical" href="([^"]*)"/) || [])[1];

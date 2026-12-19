@@ -21,11 +21,12 @@
 <meta name="google-site-verification" content="{{ moduleConfig['consent'].searchConsoleToken }}">{% endif %}
 {%- if page.url == '/' %}
 <script type="application/ld+json">{{ {
-  "@context": "https://schema.org", "@type": "GeneralContractor", "@id": site.domains.production + "/#organisation", "name": organization.legalName,
-  "url": site.domains.production + "/", "logo": "/assets/images/design/logo.webp" | absoluteUrl, "image": "/assets/images/design/room.webp" | absoluteUrl,
+  "@context": "https://schema.org", "@type": "GeneralContractor", "@id": site.domains.production + "/#organisation", "name": organization.legalName, "alternateName": organization.name,
+  "url": site.domains.production + "/", "logo": "/logo.png" | absoluteUrl, "image": "/assets/images/design/room.webp" | absoluteUrl,
   "areaServed": [{ "@type": "City", "name": "Gummersbach" }, { "@type": "AdministrativeArea", "name": "Oberbergischer Kreis" }], "telephone": organization.phoneHref | replace("tel:", ""), "email": organization.email,
   "foundingDate": organization.founded,
-  "address": { "@type": "PostalAddress", "streetAddress": organization.street, "postalCode": organization.postalCode, "addressLocality": organization.city, "addressCountry": organization.country },
+  "address": { "@type": "PostalAddress", "streetAddress": organization.street, "postalCode": organization.postalCode, "addressLocality": organization.city, "addressRegion": "Nordrhein-Westfalen", "addressCountry": organization.country },
+  "hasMap": organization.mapsUrl,
   "sameAs": organization.social | pluck('url')
 } | jsonld | safe }}</script>
 {%- endif %}

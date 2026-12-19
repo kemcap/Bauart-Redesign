@@ -2,7 +2,7 @@
 
 Laufende Liste der Schritte, die vor oder direkt nach dem Livegang noch erledigt werden müssen.
 Nur festgehalten, nichts davon ist ausgeführt. Der Livegang selbst ist ein eigener manueller Schritt durch Kemal.
-Rechtliche und inhaltliche Detailfragen stehen in [OFFENE-FRAGEN.md](OFFENE-FRAGEN.md).
+Rechtliche und inhaltliche Detailfragen stehen in [OFFENE-FRAGEN.md](OFFENE-FRAGEN.md). Überblick der Audits vom 19.12.: [AUDITS-ZUSAMMENFASSUNG.md](AUDITS-ZUSAMMENFASSUNG.md).
 
 Status: **offen** · **in Arbeit** · **wartet auf Angabe** · **erledigt**
 
@@ -11,7 +11,7 @@ Status: **offen** · **in Arbeit** · **wartet auf Angabe** · **erledigt**
 | Punkt | Was zu tun ist | Status |
 |---|---|---|
 | Search Console | Property für bauart-nrw.de anlegen, Verifizierungs-Code in `src/modules/consent/config.json` (`searchConsoleToken`) eintragen, nach Livegang Sitemap einreichen und Indexierung prüfen | wartet auf Angabe (Code) |
-| Kontaktformular | Versandweg festlegen (Dienst oder eigenes Backend), Spam-Schutz, Bestätigung nach Versand, Empfängeradresse; danach optionaler Foto-Upload; Datenschutz um den Versandweg ergänzen | offen |
+| Kontaktformular | Versandweg festlegen (Dienst oder eigenes Backend), serverseitige Prüfung, Spam-Schutz (Honeypot + Zeit), Anfragen-Limit, Bestätigung nach Versand, Empfängeradresse; danach optionaler Foto-Upload; Datenschutz um den Versandweg ergänzen | offen |
 | Cloudflare | DNS/Proxy einrichten, danach Cache-Header und Ladezeiten neu messen, Konflikte mit one.com-Varnish prüfen | offen |
 | Google Analytics 4 | Mess-ID (`G-…`) in `src/modules/consent/config.json` eintragen, Aufbewahrungsdauer festlegen, Google-Auftragsverarbeitung bestätigen | wartet auf Angabe |
 | Google-Unternehmensprofil | Neue Website-URL im Profil eintragen (Profilverwaltung bei BAUART) | offen |
@@ -48,6 +48,9 @@ Status: **offen** · **in Arbeit** · **wartet auf Angabe** · **erledigt**
 | UI/UX-Audit | Desktop und Handy: Hierarchie, Lesbarkeit, Abstände, Kontraste, Tastaturfokus, Alt-Texte, Navigation, Formulare, Animationen; Korrektur direkt (Bericht docs/AUDIT-UIUX.md) | erledigt (7 Punkte zur Entscheidung im Bericht) |
 | SEO-Audit und Optimierung | Nach dem UI/UX-Audit: Titles/Descriptions, Überschriften, interne Links, strukturierte Daten, Sitemap/robots, Weiterleitungen, Bilder/Alt-Texte, Ladezeit/Core Web Vitals, Ortsbezug auf Leistungsseiten, Kannibalisierung; Korrektur direkt | erledigt für die Vorschau (Bericht docs/AUDIT-SEO.md, 7 Punkte zur Entscheidung); nach Livegang mit Search Console und Keyword-Werkzeugen nachmessen |
 | Performance | Lighthouse Handy 97–100, Desktop 100, CLS 0; WebP mit JPEG-Rückfall, Größen 480–1600 px (docs/AUDIT-PERFORMANCE.md); nach Livegang PageSpeed auf echter Domain und nach Cloudflare messen, nach 28 Tagen Core Web Vitals in der Search Console | erledigt für die Vorschau |
+| Sicherheit | Kopfzeilen, CSP mit Skript-Hashes, versteckte Dateien gesperrt, Upload prüft Server-Schlüssel, 0 bekannte Lücken (docs/AUDIT-SICHERHEIT.md); nach Livegang und nach Cloudflare Kopfzeilen auf der echten Domain prüfen (z. B. securityheaders.com) | erledigt für die Vorschau |
+| Lokale SEO | NAP einheitlich, Logo im Markup repariert (docs/AUDIT-LOKAL.md); nach Livegang Google-Profil, Apple/Bing, Das Örtliche, Gelbe Seiten, 11880, Social-Profile mit exakt gleichem NAP; alte verdrehte Telefonnummer suchen | offen (Website erledigt) |
+| Inhaltsaudit | 3 wichtige Punkte zur Entscheidung (Referenzpaket, Garantie, Markenschreibweise), docs/AUDIT-INHALT.md | wartet auf Entscheidung |
 | OpenSEO-Projekt | Projekt für bauart-nrw.de anlegen, lokale Suchergebnisse und Rankings beobachten (siehe docs/AUDIT-SEO-2.md) | offen |
 | Monitoring nach Livegang | Erste Wochen: Search-Console-Fehler, Weiterleitungen stichprobenartig, Rankings der wichtigsten Seiten | offen |
 | Merge PR #1 | Nur mit Kemals Freigabe | offen |
