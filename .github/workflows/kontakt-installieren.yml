@@ -56,7 +56,7 @@ jobs:
           echo "Modus $modus, Versand $versand"
       - run: pip install -q paramiko
       - name: Per SFTP installieren
-        run: python3 scripts/deploy/contact-install.py backend/contact webroots/bauart-kontakt-privat ${{ steps.auftrag.outputs.modus == 'pruefen' && '--nur-pruefen' || '' }} ${{ steps.auftrag.outputs.modus == 'diagnose' && '--diagnose' || '' }}
+        run: python3 scripts/deploy/contact-install.py backend/contact webroots/www/redesign/.kontakt-privat ${{ steps.auftrag.outputs.modus == 'pruefen' && '--nur-pruefen' || '' }} ${{ steps.auftrag.outputs.modus == 'diagnose' && '--diagnose' || '' }}
         env:
           SFTP_HOST: ${{ secrets.SFTP_HOST }}
           SFTP_USER: ${{ secrets.SFTP_USER }}

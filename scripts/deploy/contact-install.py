@@ -29,10 +29,11 @@ def connect(host):
 
 src, target = sys.argv[1], sys.argv[2].strip().rstrip("/")
 check_only = "--nur-pruefen" in sys.argv
-# Sicherung: nur ein eigener Ordner direkt in webroots/ (dort sieht ihn PHP), nie in webroots/www (Live-Seite).
-# Das Login-Verzeichnis selbst ist für PHP auf one.com nicht lesbar (Diagnose 19.12.).
-if not re.fullmatch(r"webroots/[a-z0-9][a-z0-9-]{2,40}", target) or target.startswith("webroots/www"):
-    sys.exit(f"Abbruch: Ziel {target!r} ist nicht erlaubt (nur webroots/<eigener-ordner>, nie webroots/www).")
+# Lage: one.com erlaubt keine eigenen Ordner direkt in webroots/, und das Login-Verzeichnis ist für PHP
+# nicht lesbar (Diagnose 19.12.). Deshalb liegt der private Ordner im Vorschau-Ordner, gesperrt per .htaccess.
+# Sicherung: genau dieser eine Pfad, nie die Live-Seite.
+if target != "webroots/www/redesign/.kontakt-privat":
+    sys.exit(f"Abbruch: Ziel {target!r} ist nicht erlaubt.")
 OLD_HOME_DIR = "bauart-kontakt-privat"  # erster Versuch im Login-Verzeichnis, wird aufgeräumt
 
 def php_str(v: str) -> str:
@@ -95,7 +96,7 @@ def diagnose():
     # Einmalige Prüfung, was PHP auf dem Webserver sieht; Datei wird sofort wieder gelöscht.
     import urllib.request
     name = f"diag-{secrets.token_hex(8)}.php"
-    probe = "<?php header('Content-Type: text/plain'); $p=dirname(__DIR__,3)." + php_str("/" + posixpath.basename(target)) + ";" + """
+    probe = "<?php header('Content-Type: text/plain'); $p=dirname(__DIR__)." + php_str("/" + posixpath.basename(target)) + ";" + """
 echo 'php=',PHP_VERSION,"\n";
 echo 'open_basedir=',ini_get('open_basedir')?:'-',"\n";
 echo 'dir=',realpath(__DIR__),"\n";
@@ -148,8 +149,8 @@ try:
 except IOError:
     sf.mkdir(f"{web}/api")
 with sf.open(f"{web}/api/.kontakt-pfad.php", "w") as fh:
-    # Relativ zum Einstieg webroots/www/redesign/api: drei Ebenen hoch = webroots/
-    fh.write("<?php return dirname(__DIR__, 3) . " + php_str("/" + posixpath.basename(target)) + ";\n")
+    # Relativ zum Einstieg webroots/www/redesign/api: eine Ebene hoch = webroots/www/redesign/
+    fh.write("<?php return dirname(__DIR__) . " + php_str("/" + posixpath.basename(target)) + ";\n")
 print(f"Zeiger geschrieben: {web}/api/.kontakt-pfad.php")
 def rmtree(d):
     for e in sf.listdir_attr(d):
