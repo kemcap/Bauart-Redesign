@@ -3,7 +3,9 @@
 {%- set fp = formPreset or {} -%}
 {%- set presetCustomer = fp.customer or 'privat' -%}
 {%- set presetService = fp.service or ((services | serviceByKey(serviceKey)).name if serviceKey else '') -%}
-<form class="form" data-reveal="" data-contact-form data-endpoint="{{ moduleConfig['contact-form'].endpoint or '' }}" data-status="{{ 'form.demoStatus' | t }}"{% if moduleConfig['contact-form'].endpoint %} method="post" action="{{ moduleConfig['contact-form'].endpoint }}"{% endif %}>
+{%- set cf = moduleConfig['contact-form'] -%}
+{%- set cfEndpoint = (cf.endpoint | htmlBaseUrl) if cf.endpoint else '' -%}
+<form class="form" data-reveal="" data-contact-form data-endpoint="{{ cfEndpoint }}" data-status="{{ 'form.demoStatus' | t }}"{% if cf.turnstileSitekey %} data-sitekey="{{ cf.turnstileSitekey }}"{% endif %}{% if cfEndpoint %} method="post" action="{{ cfEndpoint }}" data-msgs="{{ { sending: 'form.sending' | t, success: 'form.success' | t, duplicate: 'form.duplicate' | t, invalid: 'form.invalid' | t, rateLimit: 'form.rateLimit' | t, captcha: 'form.captcha' | t, error: ('form.error' | t({ email: organization.email })) } | dump }}"{% endif %}>
   <fieldset class="wide form-choice"><legend>{{ 'form.customer' | t }}</legend>
     <label><input type="radio" name="kundentyp" value="privat"{% if presetCustomer == 'privat' %} checked{% endif %}> {{ 'form.customerPrivate' | t }}</label>
     <label><input type="radio" name="kundentyp" value="immobilienwirtschaft"{% if presetCustomer == 'immobilienwirtschaft' %} checked{% endif %}> {{ 'form.customerRealEstate' | t }}</label>
@@ -15,7 +17,12 @@
   <label>{{ 'form.service' | t }}<select name="service" required><option value="">{{ 'form.choose' | t }}</option>{% for s in services %}<option{% if s.name == presetService %} selected{% endif %}>{{ s.name }}</option>{% endfor %}<option>{{ 'form.serviceOther' | t }}</option></select></label>
   <label>{{ 'form.timeframe' | t }}<input name="zeitraum" maxlength="80" placeholder="{{ 'form.timeframePh' | t }}"></label>
   <label class="wide">{{ 'form.message' | t }}<textarea name="message" maxlength="5000" placeholder="{{ 'form.messagePh' | t }}" required rows="3"></textarea></label>
+  {%- if cfEndpoint %}
+  <label class="form-hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off" maxlength="200"></label>
+  {%- if cf.turnstileSitekey %}<div class="wide form-captcha" data-captcha></div>{% endif %}
+  <small class="wide">{{ 'form.privacy' | t }} <a href="/datenschutzerklaerung/">{{ 'form.privacyLink' | t }}</a></small>
+  {%- endif %}
   <button class="btn wide" type="submit">{{ 'form.submit' | t }}</button>
-  {% if not moduleConfig['contact-form'].endpoint %}<small class="wide">{{ 'form.offline' | t }}</small>{% endif %}
+  {% if not cfEndpoint %}<small class="wide">{{ 'form.offline' | t }}</small>{% endif %}
   <p aria-live="polite" class="form-status wide"></p>
 </form>

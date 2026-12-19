@@ -3,3 +3,5 @@ dist/
 .cache/
 *.log
 .env
+backend/contact/vendor/
+backend/contact/config.php

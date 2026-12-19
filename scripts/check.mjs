@@ -195,6 +195,12 @@ if (checks.audit) {
     else fail("audit", r.stdout.split("\n").slice(-6).join(" "));
   }
 }
+// ---------- Kontaktformular: Leistungsliste des Servers passt zum Formular ----------
+{
+  const { contactServices, target } = await import("./contact-services.mjs");
+  if (!fs.existsSync(target) || fs.readFileSync(target, "utf8") !== contactServices())
+    fail("kontakt", "backend/contact/services.json veraltet – node scripts/contact-services.mjs ausführen");
+}
 if (!checks.a11yAutomated) notes.push("Automatischer Barrierefreiheitstest (Q6) ist abgeschaltet – siehe docs/DECISIONS.md");
 
 console.log(`Geprüft: ${pages.size} Seiten, ${redirects.length} Weiterleitungen, Umgebung ${process.env.SITE_ENV === "production" ? "production" : "preview"}.`);

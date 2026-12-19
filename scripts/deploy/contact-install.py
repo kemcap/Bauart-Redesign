@@ -1,0 +1,98 @@
+"""Installiert den privaten Teil des Kontaktformulars per SFTP auf one.com (manuell, nur auf Freigabe).
+
+Lädt backend/contact (core.php, turnstile.php, services.json, vendor/) und eine aus Secrets erzeugte
+config.php in EINEN Ordner außerhalb der Webordner. Der öffentliche Einstieg /api/contact.php kommt mit dem
+normalen Build; sein Pfad zum privaten Ordner steht in der Repo-Variable CONTACT_PRIVATE_DIR.
+
+Umgebung: SFTP_HOST, SFTP_USER, SFTP_PASSWORD, SFTP_HOSTKEY (Pflicht),
+          CONTACT_SMTP_USER, CONTACT_SMTP_PASSWORD, CONTACT_RECIPIENT,
+          optional CONTACT_TURNSTILE_SECRET, CONTACT_ENABLED ("true" schaltet den Versand ein).
+Aufruf:   python3 scripts/deploy/contact-install.py backend/contact bauart-kontakt-privat [--nur-pruefen]
+"""
+import base64, hashlib, os, posixpath, re, secrets, sys
+import paramiko
+
+src, target = sys.argv[1], sys.argv[2].strip().rstrip("/")
+check_only = "--nur-pruefen" in sys.argv
+# Sicherung: nur ein einfacher Ordnername im Login-Verzeichnis, nie in oder unter den Webordnern.
+if not re.fullmatch(r"[a-z0-9][a-z0-9-]{2,40}", target) or target.startswith("webroots"):
+    sys.exit(f"Abbruch: Ziel {target!r} ist nicht erlaubt (nur Ordnername außerhalb von webroots/).")
+
+def php_str(v: str) -> str:
+    return "'" + v.replace("\\", "\\\\").replace("'", "\\'") + "'"
+
+env = os.environ
+email = re.compile(r"[^@\s]+@[^@\s]+\.[a-z]{2,}", re.I)
+for k in ("CONTACT_SMTP_USER", "CONTACT_RECIPIENT"):
+    if not check_only and not email.fullmatch(env.get(k, "").strip()):
+        sys.exit(f"Abbruch: {k} fehlt oder ist keine E-Mail-Adresse.")
+if not check_only and not env.get("CONTACT_SMTP_PASSWORD"):
+    sys.exit("Abbruch: CONTACT_SMTP_PASSWORD fehlt.")
+turnstile = env.get("CONTACT_TURNSTILE_SECRET", "")
+config = f"""<?php
+declare(strict_types=1);
+// Erzeugt von scripts/deploy/contact-install.py – nicht von Hand ändern, nicht ins Repo.
+return [
+    'enabled' => {'true' if env.get('CONTACT_ENABLED') == 'true' else 'false'},
+    'allowed_origins' => ['https://www.bauart-nrw.de'],
+    'smtp_host' => 'send.one.com',
+    'smtp_port' => 465,
+    'smtp_username' => {php_str(env.get('CONTACT_SMTP_USER', '').strip())},
+    'smtp_password' => {php_str(env.get('CONTACT_SMTP_PASSWORD', ''))},
+    'recipient' => {php_str(env.get('CONTACT_RECIPIENT', '').strip())},
+    'turnstile_required' => {'true' if turnstile else 'false'},
+    'turnstile_secret' => {php_str(turnstile)},
+    'turnstile_hostnames' => ['www.bauart-nrw.de'],
+    'rate_secret' => {php_str(secrets.token_hex(32))},
+];
+"""
+
+files = []
+for name in ("core.php", "turnstile.php", "services.json"):
+    files.append(name)
+for dirpath, _, names in os.walk(os.path.join(src, "vendor")):
+    for n in names:
+        files.append(os.path.relpath(os.path.join(dirpath, n), src).replace(os.sep, "/"))
+if not check_only and not any(f == "vendor/autoload.php" for f in files):
+    sys.exit("Abbruch: vendor/autoload.php fehlt (vorher composer install).")
+
+t = paramiko.Transport((env["SFTP_HOST"].strip(), 22))
+t.connect()
+key = t.get_remote_server_key()
+fp = "SHA256:" + base64.b64encode(hashlib.sha256(key.asbytes()).digest()).decode().rstrip("=")
+if fp != env.get("SFTP_HOSTKEY", "").strip():
+    t.close()
+    sys.exit(f"Abbruch: Server-Schlüssel {fp} stimmt nicht mit SFTP_HOSTKEY überein.")
+t.auth_password(env["SFTP_USER"].strip(), env["SFTP_PASSWORD"])
+sf = paramiko.SFTPClient.from_transport(t)
+home = sf.normalize(".")
+print(f"Login-Verzeichnis: {home}")
+print("Inhalt:", ", ".join(sorted(sf.listdir("."))))
+absolute = posixpath.join(home, target)
+print(f"Privater Ordner wäre: {absolute}  (als Repo-Variable CONTACT_PRIVATE_DIR eintragen)")
+if check_only:
+    sf.close(); t.close()
+    sys.exit(0)
+
+made = set()
+def ensure_dir(d):
+    parts = d.split("/")
+    for i in range(1, len(parts) + 1):
+        sub = "/".join(parts[:i])
+        if sub in made:
+            continue
+        try:
+            sf.stat(sub)
+        except IOError:
+            sf.mkdir(sub, 0o700)
+        made.add(sub)
+
+ensure_dir(target)
+for rel in files:
+    ensure_dir(posixpath.dirname(f"{target}/{rel}"))
+    sf.put(os.path.join(src, rel), f"{target}/{rel}")
+with sf.open(f"{target}/config.php", "w") as fh:
+    fh.write(config)
+sf.chmod(f"{target}/config.php", 0o600)
+print(f"Installiert: {len(files)} Dateien + config.php nach {absolute} (Versand {'an' if env.get('CONTACT_ENABLED') == 'true' else 'aus'})")
+sf.close(); t.close()

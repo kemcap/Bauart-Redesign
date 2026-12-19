@@ -109,11 +109,21 @@ export default function (eleventyConfig) {
     for (const a of [assets.css, assets.js, ...Object.values(assets.moduleJs)]) {
       fs.writeFileSync(path.join(out, a.file), a.content);
     }
+    // Kontaktformular: öffentlicher PHP-Einstieg nur, wenn ein Endpunkt gesetzt ist. Der private Ordner
+    // (config.php, vendor/) liegt außerhalb des Webordners; sein Pfad kommt aus CONTACT_PRIVATE_DIR.
+    const cf = moduleConfig["contact-form"];
+    if (activeModules.includes("contact-form") && cf.endpoint) {
+      const privateDir = process.env.CONTACT_PRIVATE_DIR || "__PRIVATE_DIR__";
+      if (!/^[\w./-]+$/.test(privateDir)) throw new Error("CONTACT_PRIVATE_DIR enthält unzulässige Zeichen");
+      const php = fs.readFileSync(path.join(root, "backend/contact-public/contact.php"), "utf8").replace("'__PRIVATE_DIR__'", `'${privateDir}'`);
+      fs.mkdirSync(path.join(out, path.dirname(cf.endpoint)), { recursive: true });
+      fs.writeFileSync(path.join(out, cf.endpoint), php);
+    }
     // Inline-Skripte der übernommenen Gutenberg-Module: als SHA-256 in die CSP, statt 'unsafe-inline' für alle Skripte.
     const scriptHashes = new Set();
     const walkHtml = (d) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, e.name); if (e.isDirectory()) walkHtml(p); else if (p.endsWith(".html")) for (const m of fs.readFileSync(p, "utf8").matchAll(/<script(?![^>]*\bsrc=)(?![^>]*type="application\/ld\+json")[^>]*>([\s\S]*?)<\/script>/g)) if (m[1].trim()) scriptHashes.add(`'sha256-${crypto.createHash("sha256").update(m[1]).digest("base64")}'`); } };
     walkHtml(out);
-    const adapters = { "apache-htaccess": () => fs.writeFileSync(path.join(out, ".htaccess"), renderHtaccess({ redirects: readJson("src/_data/redirects.json"), siteEnv, pathPrefix, analytics: activeModules.includes("consent") && siteEnv === "production", scriptHashes: [...scriptHashes].sort() })) };
+    const adapters = { "apache-htaccess": () => fs.writeFileSync(path.join(out, ".htaccess"), renderHtaccess({ redirects: readJson("src/_data/redirects.json"), siteEnv, pathPrefix, analytics: activeModules.includes("consent") && siteEnv === "production", turnstile: activeModules.includes("contact-form") && Boolean(moduleConfig["contact-form"].turnstileSitekey), scriptHashes: [...scriptHashes].sort() })) };
     adapters[config.hosting.adapter]();
   });
   eleventyConfig.addWatchTarget("src/assets/");

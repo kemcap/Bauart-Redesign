@@ -3,12 +3,15 @@
 const ORIGIN = "https://www.bauart-nrw.de";
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
-export function renderHtaccess({ redirects, siteEnv, pathPrefix = "/", analytics = false, scriptHashes = [] }) {
+export function renderHtaccess({ redirects, siteEnv, pathPrefix = "/", analytics = false, turnstile = false, scriptHashes = [] }) {
   // Mit aktivem Einwilligungs-Modul (consent) darf der Browser Google Analytics erst nach Opt-in nachladen.
   // Quellen laut Google-Anleitung für GA4 mit Content-Security-Policy.
   const gaScript = analytics ? " https://*.googletagmanager.com" : "";
   const gaConnect = analytics ? " https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com" : "";
   const gaImg = analytics ? " https://*.google-analytics.com https://*.googletagmanager.com" : "";
+  // Optionale Bot-Prüfung des Kontaktformulars (Cloudflare Turnstile): Skript und Rahmen.
+  const tsScript = turnstile ? " https://challenges.cloudflare.com" : "";
+  const tsFrame = turnstile ? "; frame-src https://challenges.cloudflare.com" : "";
   const inline = scriptHashes.length ? ` ${scriptHashes.join(" ")}` : "";
   // In einem Unterordner (Vorschau) gelten die Weiterleitungen der Live-Seite nicht.
   const inSubfolder = pathPrefix !== "/";
@@ -57,7 +60,7 @@ export function renderHtaccess({ redirects, siteEnv, pathPrefix = "/", analytics
     'Header always set Cross-Origin-Opener-Policy "same-origin"',
     // Skripte: nur eigene Dateien plus die Hashes der Inline-Skripte aus den Gutenberg-Modulen der Ratgeber-Artikel.
     // Stile: 'unsafe-inline' bleibt nötig wegen style-Attributen im übernommenen Gutenberg-HTML (docs/DECISIONS.md).
-    `Header always set Content-Security-Policy "default-src 'self'; img-src 'self' data:${gaImg}; style-src 'self' 'unsafe-inline'; script-src 'self'${inline}${gaScript}; connect-src 'self'${gaConnect}; form-action 'self'; frame-ancestors 'self'; base-uri 'self'; object-src 'none'${siteEnv === "production" ? "; upgrade-insecure-requests" : ""}"`,
+    `Header always set Content-Security-Policy "default-src 'self'; img-src 'self' data:${gaImg}; style-src 'self' 'unsafe-inline'; script-src 'self'${inline}${gaScript}${tsScript}; connect-src 'self'${gaConnect}${tsFrame}; form-action 'self'; frame-ancestors 'self'; base-uri 'self'; object-src 'none'${siteEnv === "production" ? "; upgrade-insecure-requests" : ""}"`,
   );
   if (siteEnv !== "production") lines.push('Header always set X-Robots-Tag "noindex, nofollow"');
   lines.push(

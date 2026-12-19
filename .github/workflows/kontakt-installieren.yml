@@ -1,0 +1,54 @@
+# Kontaktformular: privaten Teil (config.php, vendor/) außerhalb der Webordner installieren.
+# Nur manuell starten (Actions → „Kontaktformular installieren“), erst nach Kemals Freigabe.
+# Benötigte Secrets: SFTP_HOST, SFTP_USER, SFTP_PASSWORD, CONTACT_SMTP_USER, CONTACT_SMTP_PASSWORD,
+# CONTACT_RECIPIENT, optional CONTACT_TURNSTILE_SECRET. Danach Repo-Variable CONTACT_PRIVATE_DIR setzen
+# (Pfad steht im Protokoll) und in src/modules/contact-form/config.json "endpoint": "/api/contact.php" eintragen.
+name: Kontaktformular installieren
+
+on:
+  workflow_dispatch:
+    inputs:
+      modus:
+        description: "pruefen = nur Login-Verzeichnis anzeigen, installieren = hochladen"
+        type: choice
+        options: [pruefen, installieren]
+        default: pruefen
+      versand:
+        description: "Versand einschalten (enabled=true)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vorschau
+  cancel-in-progress: false
+
+jobs:
+  install:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: PHP prüfen und PHPMailer holen
+        run: |
+          php -l backend/contact/core.php
+          php -l backend/contact-public/contact.php
+          php backend/tests/contact-test.php
+          composer install --no-dev --no-interaction --working-dir=backend/contact
+      - run: pip install -q paramiko
+      - name: Per SFTP installieren
+        run: python3 scripts/deploy/contact-install.py backend/contact bauart-kontakt-privat ${{ inputs.modus == 'pruefen' && '--nur-pruefen' || '' }}
+        env:
+          SFTP_HOST: ${{ secrets.SFTP_HOST }}
+          SFTP_USER: ${{ secrets.SFTP_USER }}
+          SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
+          SFTP_HOSTKEY: "SHA256:iDgAh/1dj9HyXk3nOztS6nK7jJI1IyR2uUrxDCF9kI8"
+          CONTACT_SMTP_USER: ${{ secrets.CONTACT_SMTP_USER }}
+          CONTACT_SMTP_PASSWORD: ${{ secrets.CONTACT_SMTP_PASSWORD }}
+          CONTACT_RECIPIENT: ${{ secrets.CONTACT_RECIPIENT }}
+          CONTACT_TURNSTILE_SECRET: ${{ secrets.CONTACT_TURNSTILE_SECRET }}
+          CONTACT_ENABLED: ${{ inputs.versand && 'true' || 'false' }}

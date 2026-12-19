@@ -1,13 +1,46 @@
 {
   "name": "contact-form",
-  "version": "0.1.0",
-  "description": "Anfrageformular im Kontaktbereich. Ohne Backend (endpoint null) sendet es nichts und nennt E-Mail und Telefon als Weg.",
+  "version": "0.2.0",
+  "description": "Anfrageformular im Kontaktbereich. Ohne Backend (endpoint null) sendet es nichts und nennt E-Mail und Telefon. Mit endpoint: JSON-Versand an den PHP-Endpunkt aus backend/ (Ablauf wie CreAid-Media).",
   "dataSchema": {
     "type": "object",
-    "required": ["endpoint"],
-    "properties": { "endpoint": { "type": ["string", "null"] } }
+    "required": [
+      "endpoint"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "endpoint": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "pattern": "^/"
+      },
+      "turnstileSitekey": {
+        "type": "string"
+      }
+    }
   },
-  "partials": ["form.njk"],
-  "assets": { "js": ["form.js"], "css": [] },
-  "externalServices": []
+  "partials": [
+    "form.njk"
+  ],
+  "assets": {
+    "js": [
+      "form.js"
+    ],
+    "css": []
+  },
+  "externalServices": [
+    {
+      "service": "Eigener PHP-Endpunkt /api/contact.php (Hosting one.com) mit Versand per SMTP über das one.com-Postfach",
+      "data": "Formularangaben (Kundentyp, Name/Firma, E-Mail, Telefon, Objektort, Leistung, Zeitraum, Nachricht); IP nur als HMAC für das Anfragen-Limit, 10 Minuten"
+    },
+    {
+      "service": "Cloudflare Turnstile (nur wenn turnstileSitekey gesetzt)",
+      "data": "Browser- und Gerätemerkmale, IP-Adresse für die Bot-Prüfung",
+      "hosts": [
+        "challenges.cloudflare.com"
+      ]
+    }
+  ]
 }

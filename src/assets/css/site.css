@@ -312,3 +312,6 @@
 @keyframes texslide{to{transform:translate3d(-220px,0,0)}}
 .ticker:hover>.tex::before,.ticker:focus-within>.tex::before,.design.motion-off .ticker>.tex::before{animation-play-state:paused}
 @media (prefers-reduced-motion:reduce){.ticker>.tex::before{animation:none}}
+/* Modul contact-form: Honeypot unsichtbar, Status nach Versand */
+.form .form-hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+.form{position:relative}.form-status[data-state=ok]{color:var(--ink);font-weight:700}.form-status[data-state=error]{color:#9c4a2c;font-weight:700}.form small a{text-decoration:underline}
