@@ -20,7 +20,7 @@
   menu.addEventListener('click', () => menu.setAttribute('aria-expanded', String(nav.classList.toggle('open'))));
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('open')) { closeMenu(); menu.focus(); } });
   document.addEventListener('click', (e) => { if (nav.classList.contains('open') && !rail.contains(e.target)) closeMenu(); });
-  // Tastatur: verlässt der Fokus den Kopf, schließt das offene Menü (sonst liegt es über dem fokussierten Inhalt).
+  // Tastatur: Fokus verlässt den Kopf → offenes Menü schließen.
   rail.addEventListener('focusout', (e) => { if (nav.classList.contains('open') && e.relatedTarget && !rail.contains(e.relatedTarget)) closeMenu(); });
   const setAway = (state) => { rail.classList.toggle('nav-away', state); if (state) closeMenu(); };
 
@@ -39,7 +39,7 @@
     scrollTween = requestAnimationFrame(step);
   }
   // Bildschirmfüllende Blöcke (Stapel-Galerie, Kontakt + Footer) beginnen exakt an der Oberkante des Fensters.
-  // Ziele darin (z. B. #d1-kontakt unter dem Ticker) springen auf die Kante des ganzen Blocks, nicht auf ihre eigene Lage.
+  // Ziele darin springen auf die Kante des ganzen Blocks.
   const scrollToEl = (t) => {
     const block = t.closest('.closing-screen') || (t.classList.contains('stack-section') ? t : null);
     go(Math.max(0, scrollY + (block || t).getBoundingClientRect().top - (block ? 0 : 85)));
@@ -144,37 +144,31 @@
     sec.querySelectorAll('[data-stack-jump]').forEach((b) => b.addEventListener('click', () => go(scrollY + sec.getBoundingClientRect().top + (sec.offsetHeight - innerHeight) * Number(b.dataset.stackJump) / n)));
   }
 
-  // Handy (Kemal 20.12.): Ein Wisch in die Google-Sektion gleitet an ihre Oberkante und stoppt dort;
-  // der nächste Wisch scrollt sofort normal weiter. Einmal pro Durchgang, in beide Richtungen.
-  const rv = d.classList.contains('home') && d.querySelector('.review');
-  if (rv) {
-    const sm = matchMedia('(max-width: 600px)');
-    // Bleibt der Wisch zwischen Google-Sektion und Kontakt stehen, gleitet die Seite in Wischrichtung weiter.
-    const cs = d.querySelector('.closing-screen');
-    let prev = null, armed = true, rel = 0, set = 0, touch = false, lastY = scrollY, dir = 0;
-    const unlock = () => { clearTimeout(rel); root.style.overflow = ''; };
-    ['touchstart', 'wheel'].forEach((ev) => addEventListener(ev, () => { unlock(); touch = ev === 'touchstart'; }, { passive: true }));
-    ['touchend', 'touchcancel'].forEach((ev) => addEventListener(ev, () => { touch = false; }, { passive: true }));
-    const settle = () => {
-      if (touch || tweening || !cs) return;
-      const c = cs.getBoundingClientRect().top, t = rv.getBoundingClientRect().top, h = innerHeight;
-      if (dir > 0 && c > 1 && c < h - 2 && t < 0) scrollTo({ top: scrollY + c, behavior: 'smooth' });
-      else if (dir < 0 && t < -1 && t > 2 - h && c > 0) scrollTo({ top: scrollY + t, behavior: 'smooth' });
-    };
-    addEventListener('scroll', () => {
+  // Handy: Google-Sektion rastet ein, danach gleitet ein Wisch bis Kontakt bzw. zurück (Kemal 20.12.)
+  const rv = d.classList.contains('home') && d.querySelector('.review'), cs = d.querySelector('.closing-screen');
+  if (rv && cs) {
+    const sm = matchMedia('(max-width: 600px)'), on = (e, f) => addEventListener(e, f, { passive: true });
+    let prev = null, armed = true, rel = 0, set = 0, touch = false, y0 = scrollY, dir = 0;
+    const unlock = () => { clearTimeout(rel); root.style.overflow = ''; }, go2 = (y) => scrollTo({ top: scrollY + y, behavior: 'smooth' });
+    on('touchstart', () => { unlock(); touch = true; }); on('wheel', unlock);
+    on('touchend', () => { touch = false; }); on('touchcancel', () => { touch = false; });
+    on('scroll', () => {
       clearTimeout(set);
       if (!sm.matches || !motionOn() || tweening) { prev = null; return; }
-      if (scrollY !== lastY) dir = scrollY > lastY ? 1 : -1;
-      lastY = scrollY; set = setTimeout(settle, 140);
-      const r = rv.getBoundingClientRect(), top = r.top;
-      if (top >= innerHeight || r.bottom <= 0) armed = true;
+      if (scrollY !== y0) dir = scrollY > y0 ? 1 : -1;
+      y0 = scrollY;
+      const r = rv.getBoundingClientRect(), top = r.top, h = innerHeight;
+      set = setTimeout(() => {
+        const c = cs.getBoundingClientRect().top, t = rv.getBoundingClientRect().top;
+        if (touch || tweening) return;
+        if (dir > 0 && c > 1 && c < h - 2 && t < 0) go2(c); else if (dir < 0 && t < -1 && t > 2 - h && c > 0) go2(t);
+      }, 140);
+      if (top >= h || r.bottom <= 0) armed = true;
       if (armed && prev !== null && ((prev > 0 && top <= 0) || (prev < 0 && top >= 0))) {
-        armed = false; root.style.overflow = 'hidden'; // beendet den Schwung
-        scrollTo({ top: scrollY + top, behavior: 'smooth' });
-        clearTimeout(rel); rel = setTimeout(unlock, 450);
+        armed = false; root.style.overflow = 'hidden'; go2(top); rel = setTimeout(unlock, 450);
       }
       prev = top;
-    }, { passive: true });
+    });
   }
 
   // Bewertungs-Karussell
@@ -253,7 +247,7 @@
     let lastScroll = 0;
     addEventListener('scroll', () => { const now = performance.now(); if (now - lastScroll > 800) sweep(headGlint); lastScroll = now; }, { passive: true });
   }
-  // Immobilienwirtschaft: Projektablauf als Sticky-Bereich (nur breite Ansicht mit Bewegung; sonst Schritte untereinander)
+  // Immobilienwirtschaft: Projektablauf sticky (nur breit + Bewegung)
   document.querySelectorAll('.design [data-process]').forEach((sec) => {
     const steps = [...sec.querySelectorAll('.process-step')], frames = [...sec.querySelectorAll('.process-frame')], dots = [...sec.querySelectorAll('.process-dots i')];
     const list = sec.querySelector('.process-steps');
@@ -276,7 +270,7 @@
     addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
     if (window.matchMedia) matchMedia('(prefers-reduced-motion: reduce)').addEventListener?.('change', setup);
   });
-  // Putz-Textur auf farbigen Flächen; verschiebt sich beim Scrollen leicht gegenläufig (bei „Bewegung reduzieren“ statisch)
+  // Putz-Textur, scrollt leicht gegenläufig (statisch bei reduzierter Bewegung)
   const texes = [...document.querySelectorAll('.design .btn, .design .brand-footer, .design .ticker:not(.ticker-quiet), .design.c.home .services#d1-leistungen, .design .review, .design .dock-cta')].map((host) => { const t = document.createElement('span'); t.className = 'tex'; t.setAttribute('aria-hidden', 'true'); host.prepend(t); return t; });
   // Ticker-Textur: gleiche Geschwindigkeit wie der Lauftext (Spur läuft -50 % ihrer Breite in animation-duration)
   const tickerTex = () => document.querySelectorAll('.design .ticker > .tex').forEach((t) => {
