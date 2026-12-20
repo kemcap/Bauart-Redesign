@@ -149,11 +149,23 @@
   const rv = d.classList.contains('home') && d.querySelector('.review');
   if (rv) {
     const sm = matchMedia('(max-width: 600px)');
-    let prev = null, armed = true, rel = 0;
+    // Bleibt der Wisch zwischen Google-Sektion und Kontakt stehen, gleitet die Seite in Wischrichtung weiter.
+    const cs = d.querySelector('.closing-screen');
+    let prev = null, armed = true, rel = 0, set = 0, touch = false, lastY = scrollY, dir = 0;
     const unlock = () => { clearTimeout(rel); root.style.overflow = ''; };
-    ['touchstart', 'wheel'].forEach((ev) => addEventListener(ev, unlock, { passive: true }));
+    ['touchstart', 'wheel'].forEach((ev) => addEventListener(ev, () => { unlock(); touch = ev === 'touchstart'; }, { passive: true }));
+    ['touchend', 'touchcancel'].forEach((ev) => addEventListener(ev, () => { touch = false; }, { passive: true }));
+    const settle = () => {
+      if (touch || tweening || !cs) return;
+      const c = cs.getBoundingClientRect().top, t = rv.getBoundingClientRect().top, h = innerHeight;
+      if (dir > 0 && c > 1 && c < h - 2 && t < 0) scrollTo({ top: scrollY + c, behavior: 'smooth' });
+      else if (dir < 0 && t < -1 && t > 2 - h && c > 0) scrollTo({ top: scrollY + t, behavior: 'smooth' });
+    };
     addEventListener('scroll', () => {
+      clearTimeout(set);
       if (!sm.matches || !motionOn() || tweening) { prev = null; return; }
+      if (scrollY !== lastY) dir = scrollY > lastY ? 1 : -1;
+      lastY = scrollY; set = setTimeout(settle, 140);
       const r = rv.getBoundingClientRect(), top = r.top;
       if (top >= innerHeight || r.bottom <= 0) armed = true;
       if (armed && prev !== null && ((prev > 0 && top <= 0) || (prev < 0 && top >= 0))) {
