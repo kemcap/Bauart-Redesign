@@ -218,7 +218,7 @@
 .design .form input,.design .form select,.design .form textarea{font-weight:400;font-size:15px}
 .design .form ::placeholder{font-weight:400;color:#6b7068}
 @container(max-width:600px){.design .form input,.design .form select,.design .form textarea{font-size:16px}}
-@container(max-width:480px){.design .form,.design.c .closing-screen .form{grid-template-columns:1fr}}
+@container(max-width:480px){.design .form{grid-template-columns:1fr}.design.c .closing-screen .form{grid-template-columns:1fr 1fr}}
 /* Trefferflächen auf dem Handy (WCAG 2.5.8): Brotkrumen, Rechtslinks, Kontaktzeilen, Themenfilter */
 .crumbs a{display:inline-block;padding:6px 0}
 .design .brand-footer .footer-privacy{display:inline-block;padding:5px 0}
@@ -393,3 +393,34 @@
 /* Audit W1 (Kemal 20.12.: dezenter Schriftschatten): Brotkrumen und Unterzeilen über Fotos lesbarer */
 .design .page-hero .hero-copy>p:not(.hero-title),.design .page-hero .hero-lead{text-shadow:0 0 2px rgba(18,22,18,.7),0 1px 3px rgba(18,22,18,.55),0 0 14px rgba(18,22,18,.45)}
 .design .hero .crumbs{text-shadow:0 0 2px rgba(18,22,18,.85),0 0 5px rgba(18,22,18,.65),0 0 16px rgba(18,22,18,.5)}
+
+/* Kemal 20.12.: Formular mit schwebenden Labels (Text steht im Markup hinter dem Feld; breit wieder darüber) */
+.design .form .fl>span{order:-1}
+@container(max-width:700px){
+.design.c .closing-screen .fl{position:relative;display:block}
+.design.c .closing-screen .fl>span{position:absolute;left:9px;right:9px;top:12px;font-size:14px;line-height:1.2;font-weight:400;color:#6b7068;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none;transform-origin:0 0;transition:transform .18s,color .18s}
+.design.c .closing-screen .fl>:not(span){display:block;height:44px;padding:18px 9px 4px;line-height:1.2}
+.design.c .closing-screen .fl>textarea{height:54px;min-height:54px;padding-top:20px;resize:none}
+.design.c .closing-screen .fl>::placeholder{color:transparent}
+.design.c .closing-screen .fl>:focus::placeholder{color:#8a8e86}
+.design.c .closing-screen .fl>:is(:focus,:not(:placeholder-shown),select)+span{transform:translateY(-8px) scale(.79);font-weight:700;color:var(--ink)}
+.design.c .closing-screen .form-choice{gap:4px 14px}
+.design.c .closing-screen .form-choice label{font-size:13px;gap:6px}
+.design.home .closing-screen .ticker-quiet{height:34px}
+.design.c .closing-screen .form small{font-size:11px;line-height:1.35}
+.design.c .closing-screen .footer-location{font-size:12px}
+.design.c .closing-screen .footer-privacy{padding:2px 0}
+.design.c .closing-screen .footer-bottom{font-size:11px;line-height:1.3}
+/* Google-Sektion: genau ein Bildschirm, Einrasten in site.js */
+.home .review{height:100vh;height:100svh;min-height:520px;display:flex;flex-direction:column;padding:26px 6% 20px;scroll-margin-top:0}
+.home .review-inner{flex:1;min-height:0;display:flex;flex-direction:column;align-items:stretch;gap:16px;margin-top:10px}
+.home .review-summary{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:14px}
+.home .review-summary>:not(.google-mark,.rating){grid-column:1/-1;margin:6px 0 0}
+.home .review .review-summary h2{font-size:clamp(28px,8cqw,36px);margin:0 0 8px}
+.home .review-summary .google-mark,.home .review-summary .rating{margin:0;font-size:22px}
+.home :is(.review-carousel,.review-slides,.review-slide){flex:1;min-height:0;display:flex;flex-direction:column}
+.home .review-slide[hidden]{display:none}
+.home .review-slide blockquote{min-height:0;max-height:none;font-size:clamp(17px,4.8cqw,21px)}
+.home .review-controls{margin-top:14px}
+.c.home .review-controls button{color:#fff;border-color:#fff8;width:42px;height:42px}
+}

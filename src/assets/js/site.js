@@ -9,7 +9,10 @@
   const nav = rail.querySelector('nav');
   const menu = rail.querySelector('.menu');
   const motionOn = () => !reduce.matches && !d.classList.contains('motion-off');
-  let lastY = scrollY, up = 0, down = 0, raf = 0, scrollTween = 0;
+  let lastY = scrollY, up = 0, down = 0, raf = 0, scrollTween = 0, tweening = false;
+  const root = document.documentElement;
+  // Läuft die eigene Scroll-Animation, greift das Einrasten der Google-Sektion nicht ein.
+  const setTweening = (on) => { tweening = on; };
   const progress = new WeakMap();
 
   // Menü
@@ -25,12 +28,13 @@
   function go(y) {
     cancelAnimationFrame(scrollTween);
     const start = scrollY, dist = y - start;
-    if (!motionOn()) { window.scrollTo({ top: y, behavior: 'instant' }); return; }
+    if (!motionOn()) { setTweening(true); window.scrollTo({ top: y, behavior: 'instant' }); requestAnimationFrame(() => setTweening(false)); return; }
+    setTweening(true);
     const t0 = performance.now(), dur = clamp(Math.abs(dist) * 0.42, 750, 1600);
     const step = (now) => {
       const p = clamp((now - t0) / dur, 0, 1);
       window.scrollTo({ top: start + dist * (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2), behavior: 'instant' });
-      if (p < 1) scrollTween = requestAnimationFrame(step);
+      if (p < 1) scrollTween = requestAnimationFrame(step); else requestAnimationFrame(() => setTweening(false));
     };
     scrollTween = requestAnimationFrame(step);
   }
@@ -40,7 +44,7 @@
     const block = t.closest('.closing-screen') || (t.classList.contains('stack-section') ? t : null);
     go(Math.max(0, scrollY + (block || t).getBoundingClientRect().top - (block ? 0 : 85)));
   };
-  ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach((ev) => addEventListener(ev, () => cancelAnimationFrame(scrollTween), { passive: true }));
+  ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach((ev) => addEventListener(ev, () => { if (tweening) { cancelAnimationFrame(scrollTween); setTweening(false); } }, { passive: true }));
   d.querySelectorAll('a[href*="#"]').forEach((a) => {
     const url = new URL(a.href, location.href);
     if (url.pathname !== location.pathname || !url.hash || url.hash === '#inhalt') return;
@@ -138,6 +142,29 @@
   if (sec) {
     const n = sec.querySelectorAll('.stack-card').length - 1 || 1;
     sec.querySelectorAll('[data-stack-jump]').forEach((b) => b.addEventListener('click', () => go(scrollY + sec.getBoundingClientRect().top + (sec.offsetHeight - innerHeight) * Number(b.dataset.stackJump) / n)));
+  }
+
+  // Handy: Google-Sektion hält beim Hineinscrollen kurz an (Kante kreuzt Fensterkante: einrasten, Schwung stoppen);
+  // endet das Scrollen knapp daneben, zieht sie sich an die Kante.
+  const rv = d.classList.contains('home') && d.querySelector('.review');
+  if (rv) {
+    const sm = matchMedia('(max-width: 600px)');
+    let prev = null, hold = 0, rel = 0, set = 0, touch = false;
+    addEventListener('touchstart', () => { touch = true; }, { passive: true });
+    ['touchend', 'touchcancel'].forEach((ev) => addEventListener(ev, () => { touch = false; }, { passive: true }));
+    addEventListener('scroll', () => {
+      clearTimeout(set);
+      if (!sm.matches || !motionOn() || tweening) { prev = null; return; }
+      const top = rv.getBoundingClientRect().top, now = performance.now(), h = innerHeight;
+      set = setTimeout(() => { const t = rv.getBoundingClientRect().top; if (!touch && !tweening && Math.abs(t) > 1 && Math.abs(t) < h * 0.12) scrollTo({ top: scrollY + t, behavior: 'smooth' }); }, 160);
+      if (prev !== null && now > hold && ((prev > 0 && top < 0 && top > -h * 0.6) || (prev < 0 && top > 0 && top < h * 0.6))) {
+        hold = now + 700; root.style.overflow = 'hidden';
+        scrollTo({ top: scrollY + top, behavior: 'instant' });
+        clearTimeout(rel); rel = setTimeout(() => { root.style.overflow = ''; }, 380);
+        prev = 0; return;
+      }
+      prev = top;
+    }, { passive: true });
   }
 
   // Bewertungs-Karussell
