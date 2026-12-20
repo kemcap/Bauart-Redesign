@@ -390,3 +390,6 @@
 /* Audit 19.12. (W3, W4): Sprungziel ohne Rahmen, scrollbares Zitat mit Fokusrahmen */
 #inhalt{outline:none}
 .review-slide blockquote:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+/* Audit W1 (Kemal 20.12.: dezenter Schriftschatten): Brotkrumen und Unterzeilen über Fotos lesbarer */
+.design .page-hero .hero-copy>p:not(.hero-title),.design .page-hero .hero-lead{text-shadow:0 0 2px rgba(18,22,18,.7),0 1px 3px rgba(18,22,18,.55),0 0 14px rgba(18,22,18,.45)}
+.design .hero .crumbs{text-shadow:0 0 2px rgba(18,22,18,.85),0 0 5px rgba(18,22,18,.65),0 0 16px rgba(18,22,18,.5)}
