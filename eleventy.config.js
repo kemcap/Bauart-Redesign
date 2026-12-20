@@ -109,7 +109,7 @@ export default function (eleventyConfig) {
   eleventyConfig.addGlobalData("buildTime", new Date().toISOString());
   eleventyConfig.addGlobalData("siteEnv", siteEnv);
 
-  eleventyConfig.on("eleventy.after", ({ dir, directories }) => {
+  eleventyConfig.on("eleventy.after", async ({ dir, directories }) => {
     // Tatsächliches Ausgabeziel inkl. --output (dir.output bleibt "dist"). Sonst überschreiben die
     // Prüf-Builds ohne Modul (check.mjs, M7) dist/.htaccess – so fehlte GA in der Live-CSP.
     const out = directories?.output || dir.output;
@@ -131,7 +131,19 @@ export default function (eleventyConfig) {
     const scriptHashes = new Set();
     const walkHtml = (d) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, e.name); if (e.isDirectory()) walkHtml(p); else if (p.endsWith(".html")) for (const m of fs.readFileSync(p, "utf8").matchAll(/<script(?![^>]*\bsrc=)(?![^>]*type="application\/ld\+json")[^>]*>([\s\S]*?)<\/script>/g)) if (m[1].trim()) scriptHashes.add(`'sha256-${crypto.createHash("sha256").update(m[1]).digest("base64")}'`); } };
     walkHtml(out);
-    const adapters = { "apache-htaccess": () => fs.writeFileSync(path.join(out, ".htaccess"), renderHtaccess({ redirects: readJson("src/_data/redirects.json"), siteEnv, pathPrefix, analytics: activeModules.includes("consent") && siteEnv === "production", turnstile: activeModules.includes("contact-form") && Boolean(moduleConfig["contact-form"].turnstileSitekey), scriptHashes: [...scriptHashes].sort() })) };
+    // Alte WordPress-Bildadressen (Kemal 20.12.): 301 auf die größte Variante desselben Bildes im neuen Build.
+    const imageRedirects = [];
+    for (const r of readJson("src/_data/image-redirects.json")) {
+      const imgOpts = { outputDir: path.join(out, "img"), urlPath: "/img/" };
+      const meta = await Image(path.join(root, r.source), { ...imgOpts, statsOnly: true, formats: ["webp", "jpeg", "auto"], widths: [480, 800, 1200, 1600, "auto"] });
+      const ext = path.extname(r.from).slice(1).toLowerCase();
+      const fmt = ext === "webp" ? "webp" : ext === "png" && meta.png ? "png" : meta.jpeg ? "jpeg" : Object.keys(meta)[0];
+      const best = meta[fmt].filter((v) => v.width <= 1600).at(-1) || meta[fmt][0];
+      // Der Dateiname hängt nur vom Bildinhalt ab: nur die eine Zielvariante erzeugen (falls sie noch fehlt).
+      if (!fs.existsSync(path.join(out, best.url))) await Image(path.join(root, r.source), { ...imgOpts, formats: [fmt === "png" ? "png" : fmt], widths: [best.width] });
+      imageRedirects.push({ from: r.from, to: best.url, status: 301 });
+    }
+    const adapters = { "apache-htaccess": () => fs.writeFileSync(path.join(out, ".htaccess"), renderHtaccess({ redirects: [...readJson("src/_data/redirects.json"), ...imageRedirects], siteEnv, pathPrefix, analytics: activeModules.includes("consent") && siteEnv === "production", turnstile: activeModules.includes("contact-form") && Boolean(moduleConfig["contact-form"].turnstileSitekey), scriptHashes: [...scriptHashes].sort() })) };
     adapters[config.hosting.adapter]();
   });
   eleventyConfig.addWatchTarget("src/assets/");

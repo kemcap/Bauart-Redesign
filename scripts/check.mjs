@@ -140,7 +140,14 @@ if (checks.redirects) {
   }
   const ht = fs.readFileSync(path.join(dist, ".htaccess"), "utf8");
   const rules = (ht.match(/^RewriteRule \^(?!\(\.\*\))/gm) || []).length;
-  if (rules !== redirects.length) fail("redirects", `.htaccess hat ${rules} Regeln, redirects.json ${redirects.length}`);
+  const imageRedirects = JSON.parse(fs.readFileSync(path.join(root, "src/_data/image-redirects.json"), "utf8"));
+  const expected = redirects.length + (ht.includes("^wp-content/") || imageRedirects.length === 0 ? imageRedirects.length : 0);
+  if (rules !== expected) fail("redirects", `.htaccess hat ${rules} Regeln, erwartet ${expected} (redirects.json + Bilder)`);
+  // Bild-Weiterleitungen: Ziel muss als Datei im Build liegen.
+  for (const m of ht.matchAll(/^RewriteRule \^wp-content\S* (\S+) /gm)) {
+    const target = m[1].replace(/^https?:\/\/[^/]+/, "");
+    if (!fs.existsSync(path.join(dist, target))) fail("redirects", `Bild-Weiterleitung → ${target}: Datei fehlt`);
+  }
 }
 
 // ---------- D1 Kontaktdaten nur in src/_data ----------
