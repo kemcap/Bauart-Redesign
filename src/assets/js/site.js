@@ -144,24 +144,22 @@
     sec.querySelectorAll('[data-stack-jump]').forEach((b) => b.addEventListener('click', () => go(scrollY + sec.getBoundingClientRect().top + (sec.offsetHeight - innerHeight) * Number(b.dataset.stackJump) / n)));
   }
 
-  // Handy: Google-Sektion hält beim Hineinscrollen kurz an (Kante kreuzt Fensterkante: einrasten, Schwung stoppen);
-  // endet das Scrollen knapp daneben, zieht sie sich an die Kante.
+  // Handy (Kemal 20.12.): Ein Wisch in die Google-Sektion gleitet an ihre Oberkante und stoppt dort;
+  // der nächste Wisch scrollt sofort normal weiter. Einmal pro Durchgang, in beide Richtungen.
   const rv = d.classList.contains('home') && d.querySelector('.review');
   if (rv) {
     const sm = matchMedia('(max-width: 600px)');
-    let prev = null, hold = 0, rel = 0, set = 0, touch = false;
-    addEventListener('touchstart', () => { touch = true; }, { passive: true });
-    ['touchend', 'touchcancel'].forEach((ev) => addEventListener(ev, () => { touch = false; }, { passive: true }));
+    let prev = null, armed = true, rel = 0;
+    const unlock = () => { clearTimeout(rel); root.style.overflow = ''; };
+    ['touchstart', 'wheel'].forEach((ev) => addEventListener(ev, unlock, { passive: true }));
     addEventListener('scroll', () => {
-      clearTimeout(set);
       if (!sm.matches || !motionOn() || tweening) { prev = null; return; }
-      const top = rv.getBoundingClientRect().top, now = performance.now(), h = innerHeight;
-      set = setTimeout(() => { const t = rv.getBoundingClientRect().top; if (!touch && !tweening && Math.abs(t) > 1 && Math.abs(t) < h * 0.12) scrollTo({ top: scrollY + t, behavior: 'smooth' }); }, 160);
-      if (prev !== null && now > hold && ((prev > 0 && top < 0 && top > -h * 0.6) || (prev < 0 && top > 0 && top < h * 0.6))) {
-        hold = now + 700; root.style.overflow = 'hidden';
-        scrollTo({ top: scrollY + top, behavior: 'instant' });
-        clearTimeout(rel); rel = setTimeout(() => { root.style.overflow = ''; }, 380);
-        prev = 0; return;
+      const r = rv.getBoundingClientRect(), top = r.top;
+      if (top >= innerHeight || r.bottom <= 0) armed = true;
+      if (armed && prev !== null && ((prev > 0 && top <= 0) || (prev < 0 && top >= 0))) {
+        armed = false; root.style.overflow = 'hidden'; // beendet den Schwung
+        scrollTo({ top: scrollY + top, behavior: 'smooth' });
+        clearTimeout(rel); rel = setTimeout(unlock, 450);
       }
       prev = top;
     }, { passive: true });
