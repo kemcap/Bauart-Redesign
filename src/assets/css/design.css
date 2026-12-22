@@ -103,7 +103,7 @@
 .design.c .hero-c .actions{justify-content:center;}
 .design.c .hero-c .hero-image:after{background:radial-gradient(ellipse at 50% 43%,#19221b80 0%,#19221b55 46%,#19221b19 83%);}
 .design.c .hero-c .hero-image img{object-position:50% 45%;}
-.design.c .closing-screen{min-height:100vh;min-height:100svh;display:grid;grid-template-rows:1fr auto;background:#e6e0d5;}
+.design.c .closing-screen{min-height:100vh;min-height:100svh;min-height:100dvh;display:grid;grid-template-rows:1fr auto;background:#e6e0d5;}
 .design.c .closing-screen .contact{padding:clamp(22px,4vh,56px) 6%;align-content:center;align-items:center;gap:6%;border-top:0;}
 .design.c .closing-screen .contact h2{font-size:clamp(36px,5cqw,78px);}
 .design.c .closing-screen .contact-lines{margin-top:18px;}

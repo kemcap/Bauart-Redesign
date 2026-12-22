@@ -331,7 +331,7 @@
 @media(prefers-reduced-motion:reduce){.form .form-submit-slot.is-protected>.btn,.form .form-submit-slot.is-protected>.form-captcha{transition:none!important}}
 
 /* Kontaktseite: Hero + „01 / So erreichen Sie uns“ zusammen genau eine Bildschirmhöhe (Kemal 19.12.) */
-.contact-fold{display:flex;flex-direction:column;min-height:100vh;min-height:100svh}
+.contact-fold{display:flex;flex-direction:column;min-height:100vh;min-height:100svh;min-height:100dvh}
 .design .contact-fold .page-hero{flex:1 1 auto;min-height:0;padding-top:96px;padding-bottom:clamp(24px,4vh,6%)}
 .c .contact-fold .page-hero :where(h1:not(.hero-lead),.hero-title){font-size:clamp(40px,min(6.4cqw,10vh),100px);margin-bottom:14px}
 .contact-fold .page-hero :where(p:not(.hero-title),.hero-lead){margin-bottom:0}
@@ -411,8 +411,8 @@
 .design.c .closing-screen .footer-location{font-size:12px}
 .design.c .closing-screen .footer-privacy{padding:2px 0}
 .design.c .closing-screen .footer-bottom{font-size:11px;line-height:1.3}
-/* Google-Sektion: genau ein Bildschirm, Einrasten in site.js */
-.home .review{height:100vh;height:100svh;min-height:520px;display:flex;flex-direction:column;padding:26px 6% 20px;scroll-margin-top:0}
+/* Google-Sektion: genau ein Bildschirm (dvh: passt mit und ohne Adressleiste), Einrasten in site.js */
+.home .review{height:100vh;height:100svh;height:100dvh;min-height:520px;display:flex;flex-direction:column;padding:26px 6% 20px;scroll-margin-top:0}
 .home .review-inner{flex:1;min-height:0;display:flex;flex-direction:column;align-items:stretch;gap:16px;margin-top:10px}
 .home .review-summary{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:14px}
 .home .review-summary>:not(.google-mark,.rating){grid-column:1/-1;margin:6px 0 0}
