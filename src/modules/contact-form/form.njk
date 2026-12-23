@@ -1,0 +1,34 @@
+{#- Modul contact-form: semantisches HTML, Aussehen kommt aus der Gestaltung (M6).
+    Vorauswahl je Seite über formPreset { customer, service }; auf Leistungsseiten ist die Leistung der Seite vorausgewählt. -#}
+{%- set fp = formPreset or {} -%}
+{%- set presetCustomer = fp.customer or 'privat' -%}
+{%- set presetService = fp.service or ((services | serviceByKey(serviceKey)).name if serviceKey else '') -%}
+{%- set cf = moduleConfig['contact-form'] -%}
+{%- set cfEndpoint = (cf.endpoint | htmlBaseUrl) if cf.endpoint else '' -%}
+<form class="form" data-reveal="" data-contact-form data-endpoint="{{ cfEndpoint }}" data-status="{{ 'form.demoStatus' | t }}"{% if cf.turnstileSitekey %} data-sitekey="{{ cf.turnstileSitekey }}"{% endif %}{% if cfEndpoint %} method="post" action="{{ cfEndpoint }}" data-msgs="{{ { sending: 'form.sending' | t, success: 'form.success' | t, duplicate: 'form.duplicate' | t, invalid: 'form.invalid' | t, rateLimit: 'form.rateLimit' | t, captcha: 'form.captcha' | t, error: ('form.error' | t({ email: organization.email })) } | dump }}"{% endif %}>
+  <fieldset class="wide form-choice"><legend>{{ 'form.customer' | t }}</legend>
+    <label><input type="radio" name="kundentyp" value="privat"{% if presetCustomer == 'privat' %} checked{% endif %}> {{ 'form.customerPrivate' | t }}</label>
+    <label><input type="radio" name="kundentyp" value="immobilienwirtschaft"{% if presetCustomer == 'immobilienwirtschaft' %} checked{% endif %}> {{ 'form.customerRealEstate' | t }}</label>
+  </fieldset>
+  <label class="fl"><input name="name" maxlength="120" autocomplete="name" placeholder="{{ 'form.namePh' | t }}" required><span class="fl-text">{{ 'form.name' | t }}</span></label>
+  <label class="fl"><input name="email" maxlength="254" autocomplete="email" placeholder="{{ 'form.emailPh' | t }}" required type="email"><span class="fl-text">{{ 'form.email' | t }}</span></label>
+  <label class="fl"><input name="telefon" maxlength="40" autocomplete="tel" placeholder="{{ 'form.phonePh' | t }}" type="tel"><span class="fl-text">{{ 'form.phone' | t }}</span></label>
+  <label class="fl"><input name="objektort" maxlength="120" autocomplete="address-level2" placeholder="{{ 'form.locationPh' | t }}" required><span class="fl-text">{{ 'form.location' | t }}</span></label>
+  <label class="fl"><select name="service" required><option value="">{{ 'form.choose' | t }}</option>{% for s in services %}<option{% if s.name == presetService %} selected{% endif %}>{{ s.name }}</option>{% endfor %}<option>{{ 'form.serviceOther' | t }}</option></select><span class="fl-text">{{ 'form.service' | t }}</span></label>
+  <label class="fl"><input name="zeitraum" maxlength="80" placeholder="{{ 'form.timeframePh' | t }}"><span class="fl-text">{{ 'form.timeframe' | t }}</span></label>
+  <label class="fl wide"><textarea name="message" maxlength="5000" placeholder="{{ 'form.messagePh' | t }}" required rows="3"></textarea><span class="fl-text">{{ 'form.message' | t }}</span></label>
+  {%- if cfEndpoint %}
+  <label class="form-hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off" maxlength="200"></label>
+  <small class="wide">{{ 'form.privacy' | t }} <a href="/datenschutzerklaerung/">{{ 'form.privacyLink' | t }}</a></small>
+  {%- endif %}
+  {% if cfEndpoint and cf.turnstileSitekey %}
+  <div class="form-submit-slot wide is-protected is-awaiting" data-submit-slot>
+    <button class="btn" type="submit" disabled>{{ 'form.submit' | t }}</button>
+    <div class="form-captcha" data-captcha></div>
+  </div>
+  {% else %}
+  <button class="btn wide" type="submit">{{ 'form.submit' | t }}</button>
+  {% endif %}
+  {% if not cfEndpoint %}<small class="wide">{{ 'form.offline' | t }}</small>{% endif %}
+  <p aria-live="polite" class="form-status wide"></p>
+</form>

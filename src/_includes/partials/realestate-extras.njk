@@ -1,0 +1,10 @@
+{#- Immobilienwirtschaft (Kemal 19.12.): 02 Vorteile als Akkordeon, 03 Projektablauf als Sticky-Bereich.
+    Ohne JS, auf dem Handy und bei „Bewegung reduzieren“: alle Schritte untereinander. -#}
+<section class="section text-section advantages"><div class="section-title" data-reveal=""><span class="kicker">02 / Ihre Vorteile</span><h2>Vorteile für Auftraggeber</h2></div>
+<div class="accordion" data-reveal="">{% for a in advantages %}<details class="acc-item"{% if loop.first %} open{% endif %}><summary><span class="acc-no">{{ loop.index | pad2 }}</span><span class="acc-title">{{ a.title }}</span><span class="acc-icon" aria-hidden="true"></span></summary><div class="acc-body"><p>{{ a.text }}</p></div></details>{% endfor %}</div></section>
+<section class="section process" data-process aria-labelledby="process-title"><div class="process-inner">
+<div class="process-copy"><span class="kicker">03 / Projektablauf in {{ steps.length }} Schritten</span><h2 id="process-title">Von der Anfrage bis zur Übergabe</h2>
+<ol class="process-steps">{% for st in steps %}<li class="process-step{% if loop.first %} is-active{% endif %}" data-step="{{ loop.index0 }}"><figure class="process-pic"><img src="{{ st.image }}" alt="{{ st.imageAlt | escape }}" title="{{ st.imageTitle | escape }}" loading="lazy" decoding="async" sizes="(min-width: 900px) 40vw, 90vw"></figure><span class="process-no">Schritt {{ loop.index }} von {{ steps.length }}</span><h3>{{ st.title }}</h3><p>{{ st.text }}</p></li>{% endfor %}</ol>
+<div class="process-dots" aria-hidden="true">{% for st in steps %}<i{% if loop.first %} class="is-active"{% endif %}></i>{% endfor %}</div></div>
+<div class="process-stage" aria-hidden="true">{% for st in steps %}<figure class="process-frame{% if loop.first %} is-active{% endif %}"><img src="{{ st.image }}" alt="{{ st.imageAlt | escape }}" title="{{ st.imageTitle | escape }}" loading="lazy" decoding="async" sizes="(min-width: 900px) 40vw, 90vw"></figure>{% endfor %}</div>
+</div></section>

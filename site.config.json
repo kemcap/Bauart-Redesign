@@ -1,0 +1,54 @@
+{
+  "$schema": "./schemas/site.config.schema.json",
+  "standardVersion": "1.0",
+  "projectType": "live",
+  "name": "BAUART Projekte GmbH – Website",
+  "domains": {
+    "production": "https://www.bauart-nrw.de",
+    "preview": null
+  },
+  "languages": {
+    "default": "de",
+    "available": ["de"]
+  },
+  "modules": ["contact-form", "consent"],
+  "hosting": {
+    "adapter": "apache-htaccess"
+  },
+  "urls": {
+    "post": "/ratgeber/{slug}/",
+    "topic": "/ratgeber/thema/{slug}/",
+    "blog": "/ratgeber/"
+  },
+  "protectedPaths": [
+    "site.config.json",
+    "schemas/",
+    "scripts/",
+    "eleventy.config.js",
+    "src/_data/redirects.json",
+    "src/modules/",
+    ".github/",
+    "docs/standard/",
+    "package.json",
+    "package-lock.json"
+  ],
+  "checks": {
+    "htmlValidate": true,
+    "links": true,
+    "seo": true,
+    "sitemap": true,
+    "redirects": true,
+    "images": true,
+    "budgets": true,
+    "modules": true,
+    "secrets": true,
+    "audit": true,
+    "a11yAutomated": false
+  },
+  "budgets": {
+    "jsKbPerPage": 30,
+    "cssKbPerPage": 90,
+    "imageKbPerPage": 2500,
+    "htmlKbPerPage": 150
+  }
+}

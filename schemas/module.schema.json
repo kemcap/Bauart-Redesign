@@ -1,0 +1,16 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Modul-Manifest (module.json)",
+  "type": "object",
+  "required": ["name", "version", "dataSchema", "partials", "assets", "externalServices"],
+  "properties": {
+    "name": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "description": { "type": "string" },
+    "dataSchema": { "type": ["object", "null"] },
+    "partials": { "type": "array", "items": { "type": "string" } },
+    "assets": { "type": "object", "properties": { "js": { "type": "array", "items": { "type": "string" } }, "css": { "type": "array", "items": { "type": "string" } } } },
+    "externalServices": { "type": "array", "items": { "type": "object", "required": ["service", "data"] } }
+  },
+  "additionalProperties": false
+}

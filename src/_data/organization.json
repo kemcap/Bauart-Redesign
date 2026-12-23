@@ -1,0 +1,21 @@
+{
+  "name": "BAUART",
+  "legalName": "BAUART Projekte GmbH",
+  "slogan": "Bauen auf moderne Art",
+  "founded": "2019",
+  "street": "Gummersbacher Straße 78",
+  "postalCode": "51645",
+  "city": "Gummersbach",
+  "country": "DE",
+  "phoneDisplay": "0 22 61 589 64 04",
+  "phoneHref": "tel:+4922615896404",
+  "email": "info@bauart-nrw.de",
+  "emailDisplay": "info(at)bauart-nrw.de",
+  "mapsUrl": "https://www.google.com/maps/search/?api=1&query=BAUART+Projekte+GmbH%2C+Gummersbacher+Stra%C3%9Fe+78%2C+51645+Gummersbach",
+  "googleReviewsUrl": "https://www.google.com/maps/search/?api=1&query=BAUART+Projekte+GmbH+Gummersbach",
+  "social": [
+    { "key": "facebook", "label": "Facebook", "url": "https://www.facebook.com/profile.php?id=100066491210474" },
+    { "key": "instagram", "label": "Instagram", "url": "https://www.instagram.com/bauart_projekte_gmbh/" }
+  ],
+  "agency": { "label": "www.creaid-media.de", "url": "https://www.creaid-media.de" }
+}

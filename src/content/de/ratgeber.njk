@@ -1,0 +1,16 @@
+---
+title: "Ratgeber Renovierung, Sanierung & Kosten | BAUART"
+description: "Der BAUART-Ratgeber: Nützliche Infos rund um Renovierung, Sanierung, Kosten und Förderung in Gummersbach und Umgebung."
+translationKey: "blog"
+permalink: "/ratgeber/"
+layout: "layouts/base.njk"
+heading: "Der BAUART-Blog"
+heroTitle: "Der BAUART <em>Ratgeber.</em>"
+lead: "Nützliche Infos für Sie: rund um Renovierung, Sanierung, Kosten und Förderung."
+heroAsset: "plaster"
+section: "blog"
+---
+{% include "partials/page-hero.njk" %}
+<section class="section"><div class="section-title" data-reveal=""><span class="kicker">{{ collections.posts.length }} {{ 'blog.posts' | t }}</span><h2>{{ 'blog.allPosts' | t }}.</h2></div>
+{% include "partials/topic-filter.njk" %}
+<div class="cards">{% for post in collections.posts %}{% include "partials/card.njk" %}{% endfor %}</div></section>

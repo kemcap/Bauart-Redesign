@@ -1,0 +1,16 @@
+---
+permalink: "/feed.xml"
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>{{ 'nav.blog' | t }} – {{ organization.legalName }}</title>
+<link>{{ site.urls.blog | absoluteUrl }}</link>
+<atom:link href="{{ '/feed.xml' | absoluteUrl }}" rel="self" type="application/rss+xml"/>
+<description>{{ 'feed.description' | t }}</description>
+<language>de-DE</language>
+{%- for post in collections.posts %}
+<item><title>{{ post.data.heading }}</title><link>{{ post.url | absoluteUrl }}</link><guid isPermaLink="true">{{ post.url | absoluteUrl }}</guid><pubDate>{{ post.data.date | rfc822 }}</pubDate><description>{{ post.data.excerpt }}</description></item>
+{%- endfor %}
+</channel>
+</rss>

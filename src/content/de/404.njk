@@ -1,0 +1,15 @@
+---
+title: "Seite nicht gefunden – BAUART"
+description: "Diese Seite gibt es nicht oder nicht mehr. Über die Startseite, die Leistungen oder den Ratgeber geht es weiter."
+translationKey: "not-found"
+permalink: "/404.html"
+layout: "layouts/base.njk"
+indexing: "noindex"
+heading: "Seite nicht gefunden."
+heroTitle: "Seite nicht <em>gefunden.</em>"
+lead: "Diese Seite gibt es nicht oder nicht mehr."
+heroAsset: "room"
+eleventyExcludeFromCollections: true
+---
+{% include "partials/page-hero.njk" %}
+<section class="section"><div class="section-title" data-reveal=""><span class="kicker">404</span><h2>{{ 'notfound.next' | t }}</h2></div><div class="prose" data-reveal=""><ul><li><a href="/">{{ 'nav.home' | t }}</a></li><li><a href="/#d1-leistungen">{{ 'nav.services' | t }}</a></li><li><a href="/immobilienwirtschaft/">{{ 'nav.realEstate' | t }}</a></li><li><a href="{{ site.urls.blog }}">{{ 'nav.blog' | t }}</a></li><li><a href="/kontakt/">{{ 'nav.contact' | t }}</a></li></ul></div></section>

@@ -1,0 +1,63 @@
+# Dauerhafte UI/UX- und Technikprüfung der Live-Seite (docs/AUDIT-UIUX-LIVE.md).
+# Läuft als zweiter Job von live.yml nach jedem erfolgreichen Live-Deployment (workflow_run und
+# schedule greifen nur auf dem Standardzweig main, der hier nicht genutzt wird).
+# Rot heißt: auf der Live-Seite ist etwas kaputt. Bericht in der Zusammenfassung des Laufs,
+# Bildschirmfotos und Lighthouse-Berichte als Artefakt. Ändert nichts an der Seite.
+name: Live-Audit
+
+on:
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      ORIGIN: https://www.bauart-nrw.de
+      AUDIT_DEPS: /tmp/audit-deps
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - name: Prüfwerkzeuge (nicht Teil der Website)
+        run: |
+          mkdir -p "$AUDIT_DEPS" && cd "$AUDIT_DEPS" && npm init -y >/dev/null
+          npm i --no-audit --no-fund playwright@1.63.0 axe-core@4.14.1 lighthouse@13.9.1
+          npx playwright install --with-deps chromium
+      - name: Live-Prüfung (Status, Kopfzeilen, Weiterleitung)
+        run: python3 scripts/deploy/live-check.py
+      - name: Alle Seiten Desktop und Handy (axe, SEO, Layout, Links)
+        run: node scripts/audit/live-audit.mjs "$ORIGIN" audit-out
+      - name: Lighthouse (Handy) mit Mindestwerten
+        if: always()
+        run: |
+          export CHROME_PATH=$(node -e "console.log(require('$AUDIT_DEPS/node_modules/playwright').chromium.executablePath())")
+          fail=0
+          for p in / /akustik-trockenbau/ /ratgeber/ /ratgeber/kosten-kernsanierung/ /kontakt/; do
+            n=$(echo "$p" | tr '/' '_'); n=${n:-home}
+            for try in 1 2; do
+              "$AUDIT_DEPS/node_modules/.bin/lighthouse" "$ORIGIN$p" --quiet --chrome-flags="--headless=new --no-sandbox" \
+                --only-categories=performance,accessibility,best-practices,seo --output=json --output=html \
+                --output-path="audit-out/lighthouse$n" && break
+            done
+            node -e '
+              const r = require(process.argv[1]); const min = { performance: 85, accessibility: 95, "best-practices": 95, seo: 95 };
+              const line = Object.values(r.categories).map(c => c.id + " " + Math.round(c.score * 100)).join(", ");
+              const bad = Object.values(r.categories).filter(c => c.score * 100 < min[c.id]);
+              console.log(process.argv[2] + ": " + line); require("fs").appendFileSync(process.env.GITHUB_STEP_SUMMARY, "- Lighthouse " + process.argv[2] + ": " + line + "\n");
+              process.exit(bad.length ? 1 : 0);' "$PWD/audit-out/lighthouse$n.report.json" "$p" || fail=1
+          done
+          exit $fail
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: live-audit
+          path: audit-out
+          retention-days: 14

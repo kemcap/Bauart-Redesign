@@ -1,0 +1,15 @@
+{
+  "main": [
+    { "key": "nav.home", "href": "/", "section": "home" },
+    { "key": "nav.services", "href": "/#d1-leistungen", "section": "service" },
+    { "key": "nav.realEstate", "href": "/immobilienwirtschaft/", "section": "real-estate" },
+    { "key": "nav.blog", "href": "/ratgeber/", "section": "blog" },
+    { "key": "nav.about", "href": "/ueber-uns/", "section": "about" },
+    { "key": "nav.contact", "href": "/kontakt/", "section": "contact" }
+  ],
+  "cta": { "key": "cta.request", "href": "/kontakt/" },
+  "legal": [
+    { "key": "nav.imprint", "href": "/impressum/" },
+    { "key": "nav.privacy", "href": "/datenschutzerklaerung/" }
+  ]
+}

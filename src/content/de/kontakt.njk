@@ -1,0 +1,19 @@
+---
+title: "Kontakt – BAUART in Gummersbach"
+description: "So erreichen Sie BAUART: Telefon, E-Mail und Adresse in Gummersbach. Erzählen Sie uns von Ihrem Projekt."
+translationKey: "contact"
+permalink: "/kontakt/"
+layout: "layouts/base.njk"
+heading: "Kontaktieren Sie uns."
+heroTitle: "Kontaktieren Sie <em>uns.</em>"
+lead: "Erzählen Sie uns von Ihrem Projekt. Wir melden uns bei Ihnen."
+heroAsset: "floor"
+crumbs: [{ "label": "Kontakt" }]
+section: "contact"
+---
+<div class="contact-fold">{% include "partials/page-hero.njk" %}
+<section class="section contact-reach"><div class="section-title" data-reveal=""><span class="kicker">01 / {{ 'contact.reach' | t }}</span><h2>{{ 'contact.here' | t }}</h2></div><div class="contact-cards" data-reveal="">
+<div><span class="kicker">{{ 'contact.talk' | t }}</span><strong>{{ organization.phoneDisplay }}</strong><a href="{{ organization.phoneHref }}">{{ 'contact.call' | t }}</a></div>
+<div><span class="kicker">{{ 'contact.write' | t }}</span><strong>{{ organization.email }}</strong><a href="mailto:{{ organization.email }}">{{ 'contact.mail' | t }}</a></div>
+<div><span class="kicker">{{ 'contact.visit' | t }}</span><strong>{{ organization.street }}, {{ organization.postalCode }} {{ organization.city }}</strong><a href="{{ organization.mapsUrl }}" rel="noopener" target="_blank">{{ 'contact.route' | t }}</a></div>
+</div></section></div>

@@ -1,0 +1,6 @@
+[
+  { "name": "Raumgestaltung", "asset": "room" },
+  { "name": "Boden & Oberfläche", "asset": "floor" },
+  { "name": "Wandgestaltung", "asset": "wall" },
+  { "name": "Wärmedämmung", "asset": "insul" }
+]

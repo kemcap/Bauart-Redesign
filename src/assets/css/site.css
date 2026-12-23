@@ -1,0 +1,426 @@
+/* Unterseiten: Bausteine und Werte aus der Startseite (Variante C). Ergänzt design.css, ändert es nicht. */
+.design .hero.page-hero{height:auto;min-height:clamp(420px,62vh,640px);max-height:none;align-items:end;justify-content:flex-start;text-align:left;padding:150px 7% 6%}
+.design .page-hero .hero-copy{max-width:900px;text-align:left;margin:0}
+.c .page-hero :where(h1:not(.hero-lead),.hero-title){font-size:clamp(44px,6.4cqw,100px)}
+.page-hero :where(p:not(.hero-title),.hero-lead){margin-inline:0!important}
+.crumbs{font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:18px;color:#e9e3d6}
+.crumbs a{text-decoration:underline;text-underline-offset:4px}
+.c .serif{font-family:Georgia,serif;font-weight:400}
+.steps{border-top:1px solid var(--line);counter-reset:s}
+.step{display:grid;grid-template-columns:70px minmax(0,1fr) minmax(0,1.3fr);gap:24px;padding:26px 0;border-bottom:1px solid var(--line);align-items:start}
+.step .index{padding-top:8px}
+.step h3{font-family:Georgia,serif;font-weight:400;font-size:clamp(21px,2.3cqw,32px);line-height:1.12;letter-spacing:-.02em}
+.step p{color:var(--muted);font-size:15px}
+.prose{max-width:68ch}
+.prose p,.prose li{color:var(--muted)}
+.prose p+p{margin-top:14px}
+.prose ol,.prose ul{padding-left:1.2em;margin:16px 0;display:grid;gap:8px}
+.chips{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:30px}
+.chip{background:#faf7f1;padding:16px;border-top:6px solid var(--sw)}
+.chip b{display:block;font-family:Georgia,serif;font-weight:400;font-size:22px}
+.chip span{font-size:13px;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 22px}
+.card{display:block;text-decoration:none;color:inherit}
+.card figure{margin:0;overflow:hidden}
+.design .card figure img{aspect-ratio:4/3!important;width:100%;height:auto}
+.card img{transition:transform .45s ease}
+.card:hover img{transform:scale(1.035)}
+.card .svc-copy h3{font-family:Georgia,serif;font-weight:400;font-size:clamp(20px,1.9cqw,27px)}
+.card time,.meta{font-size:12px;color:var(--muted);letter-spacing:.04em}
+.topic-bar{display:flex;align-items:baseline;gap:28px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0;margin-bottom:38px}
+.topic-bar .kicker{margin:0;flex:none;color:var(--muted)}
+.topic-bar ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 24px}
+.topic-bar a{font-family:Georgia,serif;font-size:16px;color:var(--muted);text-decoration:none;white-space:nowrap;padding:4px 0;border-bottom:1px solid transparent;transition:color .2s,border-color .2s}
+.topic-bar a:hover{color:var(--ink);border-color:var(--line)}
+.topic-bar a[aria-current=page]{color:#465b48;border-color:#465b48}
+.topic-bar sup{font-family:Arial,Helvetica,sans-serif;font-size:10px;letter-spacing:.06em;margin-left:3px;color:var(--muted)}
+.article-wrap{display:grid;grid-template-columns:minmax(0,660px) 300px;justify-content:center;column-gap:clamp(40px,5vw,72px);row-gap:48px;align-items:start}
+.article{max-width:none;min-width:0}
+.article h2{font-family:Georgia,serif;font-weight:400;font-size:clamp(28px,3cqw,44px);line-height:1.08;letter-spacing:-.03em;margin:52px 0 16px}
+.article h3{font-family:Georgia,serif;font-weight:400;font-size:24px;margin:34px 0 10px}
+.article p,.article li{color:#4a5248;font-size:17px;line-height:1.7}
+.article p+p{margin-top:16px}
+.article ul,.article ol{padding-left:1.2em;display:grid;gap:8px;margin:16px 0}
+.article img{height:auto;margin:32px 0}
+.article a{text-decoration:underline;text-underline-offset:4px}
+.article table{border-collapse:collapse;width:100%;margin:24px 0;font-size:15px}
+.article th,.article td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
+.article .glance{background:#e6e0d5;padding:26px 30px;margin:30px 0}
+.article .glance h2{margin-top:0;font-size:28px}
+.aside{position:sticky;top:110px;display:grid;gap:22px}
+.aside-box{background:#faf7f1;padding:24px}
+.aside-box h3{font-family:Georgia,serif;font-weight:400;font-size:24px;margin-bottom:10px}
+.aside-box p{font-size:14px;color:var(--muted)}
+.aside-box .btn{margin-top:18px}
+.tags,.article .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;list-style:none;padding:0}
+.tags li{border:1px solid var(--line);padding:5px 9px;font-size:12px}
+.legal{max-width:78ch}
+.legal h2{font-family:Georgia,serif;font-weight:400;font-size:clamp(24px,2.4cqw,34px);margin:44px 0 12px;letter-spacing:-.02em}
+.legal h3,.legal h4{font-size:16px;margin:22px 0 6px}
+.legal p,.legal li{color:#4a5248}
+.legal p+p{margin-top:10px}
+.notice{background:#fff2d4;color:#343b31;padding:16px 20px;font-size:14px;margin-bottom:30px;border-left:4px solid #465b48}
+.contact-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.contact-cards>div{background:#faf7f1;padding:28px}
+.contact-cards strong{display:block;font-family:Georgia,serif;font-weight:400;font-size:clamp(22px,2.2cqw,30px);margin:6px 0 10px}
+.contact-cards a{text-decoration:underline;text-underline-offset:4px;font-size:14px}
+.about-copy ul{padding-left:1.1em;color:var(--muted);display:grid;gap:6px;margin-top:16px}
+.svc-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 5%;border-top:1px solid var(--line)}
+.svc-list div{padding:22px 0;border-bottom:1px solid var(--line)}
+.svc-list h3{font-family:Georgia,serif;font-weight:400;font-size:clamp(21px,2.2cqw,30px);margin:6px 0 8px}
+.svc-list p{color:var(--muted);font-size:14px}
+.tpl-list{display:grid;gap:0;border-top:1px solid var(--line)}
+@container(max-width:850px){.step{grid-template-columns:44px minmax(0,1fr)}.step p{grid-column:2}.chips{grid-template-columns:repeat(3,minmax(0,1fr))}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.article-wrap{grid-template-columns:1fr;gap:48px}.aside{position:static}.contact-cards{grid-template-columns:1fr}}
+@container(max-width:600px){.topic-bar{display:block;padding:12px 0}.topic-bar .kicker{margin-bottom:8px}.topic-bar ul{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent);padding-right:40px}.topic-bar ul::-webkit-scrollbar{display:none}.design .hero.page-hero{min-height:440px;padding:120px 6% 10%}.c .page-hero :where(h1:not(.hero-lead),.hero-title){font-size:42px}.chips{grid-template-columns:repeat(2,minmax(0,1fr))}.cards,.svc-list{grid-template-columns:1fr}.article p,.article li{font-size:16px}}
+
+.skip-link{position:absolute;left:12px;top:-60px;z-index:1000;background:#465b48;color:#fff;padding:12px 16px;text-decoration:none}
+.skip-link:focus{top:12px}
+.service-open{display:block;color:inherit;text-decoration:none}
+.prose h2,.legal h2{font-family:Georgia,serif;font-weight:400}
+.prose h3{font-family:Georgia,serif;font-weight:400;font-size:clamp(21px,2.1cqw,28px);line-height:1.15;margin:30px 0 8px;color:inherit}
+.prose a,.legal a,.about-copy a{text-decoration:underline;text-underline-offset:4px}
+.prose img{height:auto;margin:24px 0}
+.prose.steps{counter-reset:s;border-top:0}
+.prose.steps h3{counter-increment:s;display:grid;grid-template-columns:56px 1fr;gap:12px;border-top:1px solid var(--line);padding-top:22px}
+.prose.steps h3::before{content:counter(s,decimal-leading-zero);font:500 11px/2.6 system-ui,sans-serif;letter-spacing:.16em;color:var(--muted)}
+.prose.steps h3~p,.prose.steps h3~ul{padding-left:68px}
+.prose p:has(+h2),.prose em:only-child{font-style:normal}
+.prose table{border-collapse:collapse;width:100%;margin:22px 0;font-size:15px}
+.prose th,.prose td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
+.about-flip .about-pic{order:2}
+.post-image{margin:0 0 10px}
+.post-image img{margin:18px 0 0;width:100%;height:auto}
+.topic-links{display:flex;flex-wrap:wrap;gap:6px 12px}
+.topic-links a{text-decoration:underline;text-underline-offset:4px}
+.aside-box h3 a{text-decoration:none}
+.contact-cards p{color:var(--muted);font-size:14px}
+.module-offline{font-size:13px;color:var(--muted)}
+@container(max-width:850px){.about-flip .about-pic{order:0}.prose.steps h3~p,.prose.steps h3~ul{padding-left:0}}
+@media (prefers-reduced-motion:reduce){.card img,.card:hover img{transition:none;transform:none}}
+/* Einblicke: Bildunterschrift oben, damit die nachrückende Karte sie nicht zuerst verdeckt */
+.design .stack-deck .stack-card:nth-child(n){display:flex;flex-direction:column}.design .stack-card span{order:-1;flex:none}.design .stack-card img{flex:1 1 auto;min-height:0}
+/* Leistungs-Laufband: Hero und Laufband füllen zusammen genau einen Bildschirm */
+.design.home{--ticker-h:58px}
+.design.home .hero-c{height:calc(100vh - var(--ticker-h));height:calc(100svh - var(--ticker-h));max-height:none}
+.ticker{height:var(--ticker-h);overflow:hidden;background:#465b48;color:#fff2d4;display:flex;align-items:center;border-bottom:1px solid #344338}
+.ticker-track{display:flex;width:max-content;animation:ticker 48s linear infinite}
+.ticker ul{display:flex;list-style:none;margin:0;padding:0;flex:none}
+.ticker li{display:flex;align-items:center;white-space:nowrap;font:400 13px/1 Arial,Helvetica,sans-serif;letter-spacing:.18em;text-transform:uppercase}
+.ticker li::after{content:"";width:5px;height:5px;margin:0 56px;background:#fff2d4;opacity:.55;transform:rotate(45deg)}
+.ticker a{color:inherit;text-decoration:none;padding:8px 0}
+.ticker a:hover{text-decoration:underline;text-underline-offset:5px}
+.ticker:hover .ticker-track,.ticker:focus-within .ticker-track,.design.motion-off .ticker-track{animation-play-state:paused}
+@keyframes ticker{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.ticker{overflow-x:auto}.ticker-track{animation:none;padding:0 6%}.ticker ul[aria-hidden]{display:none}}
+@container(max-width:600px){.design.home{--ticker-h:48px}.ticker li{font-size:12px;letter-spacing:.14em}.ticker li::after{margin:0 36px}}
+/* „Passende Beiträge“ / „Weitere Leistungen“ direkt vor dem Kontaktbereich: eigener heller Ton statt Sand */
+.c .services.related{background:#faf7f1;border-top:1px solid var(--line)}
+
+@container(max-width:600px){.related-cards>:nth-child(n+4){display:none}}
+.design.home .intro-c{position:sticky;top:0;z-index:60;background:#f3eee5;transition:transform .58s cubic-bezier(.2,.75,.22,1)}
+.design.home .intro-c.is-stuck::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:120px;background:inherit}
+.design.home .intro-c.is-stuck{transform:translateY(var(--strip-shift,0px))}
+.design.home:has(.nav-rail:not(.nav-away)) .intro-c.is-stuck{--strip-shift:96px}
+@container(max-width:700px){.design.home:has(.nav-rail:not(.nav-away)) .intro-c.is-stuck{--strip-shift:76px}}
+@container(max-width:600px){.design.home .intro-c{padding:14px 5%}.design.home .intro-c p{font-size:17px;margin-top:4px}}
+@media (prefers-reduced-motion:reduce){.design.home .intro-c{transition:none}}
+.design.home .closing-screen{grid-template-rows:auto 1fr auto}
+.ticker.ticker-quiet{height:46px;background:transparent;color:#5a6258;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.ticker-quiet .ticker-track{animation-duration:64s}
+.ticker-quiet li{font-size:12px}
+.ticker-quiet li::after{background:#5a6258;opacity:.45}
+@container(max-width:600px){.ticker.ticker-quiet{height:40px}.ticker-quiet li{font-size:11px}}
+/* Sprung zum Kontakt: Oberkante des ganzen Abschlussblocks (inkl. Ticker) an die Fensterkante, auch beim direkten Aufruf mit #d1-kontakt */
+.design .closing-screen [id]{scroll-margin-top:0}
+.design.home .closing-screen .contact{scroll-margin-top:46px}
+@container(max-width:600px){.design.home .closing-screen .contact{scroll-margin-top:40px}}
+
+/* Dreiklang (Kemal 19.12.): Grün bleibt Hauptfarbe. Terrakotta = Handlung (Haupt-Buttons, Dachzeilen),
+   Petrol = ruhige Information (Zahlen, Zähler, Linien, Ticker-Rauten). Kontrast auf Sand/Hell ≥ 4,6:1. */
+.design.c{--acc-action:#9c4a2c;--acc-action-lt:#e8a27f;--acc-info:#2f5d73;--acc-info-lt:#9cc3d3}
+.design.c .head .btn,.design.c .hero .actions .btn:not(.outline),.design.c .contact .btn{background:var(--acc-action);border-color:var(--acc-action);color:#fff}
+.design.c .kicker{color:var(--acc-action)}
+.design.c .hero .kicker,.design.c .page-hero .kicker{color:inherit}
+.design.c .review .kicker{color:#f5c9ad}
+.design.c .intro-c span,.design.c .facts b,.design.c .service-meter span,.design.c .stack-labels button[aria-current="true"] span{color:var(--acc-info)}
+.design.c .service-meter i,.design.c .stack-meter i{background:var(--acc-info)}
+.design.c .ticker:not(.ticker-quiet) li::after{background:var(--acc-info-lt);opacity:.9}
+.design.c .ticker-quiet li::after{background:var(--acc-info);opacity:.8}
+.design.c .brand-footer h3{color:var(--acc-action-lt)}
+.design.c .prose.steps h3::before,.design.c .svc .index,.design.c .step .index{color:var(--acc-info)}
+.design.c .review-summary .rating span{color:#f5e0b9}
+/* Modul consent: Einwilligungs-Banner im Bauart-Stil, Aufbau 1:1 wie CreAid-Media (Kemal 19.12.). */
+.consent{position:fixed;z-index:300;right:24px;bottom:24px;width:min(520px,calc(100% - 48px));max-height:calc(100dvh - 48px);overflow:auto;overscroll-behavior:contain;background:#faf7f1;color:#343b31;border:1px solid #c8c5b9;box-shadow:0 18px 60px rgba(30,36,30,.28);font-family:Arial,Helvetica,sans-serif;animation:consent-in .25s ease-out}
+.consent[hidden]{display:none}
+.consent::before{content:"";display:block;height:4px;background:linear-gradient(90deg,#465b48 0 33.3%,#9c4a2c 33.3% 66.6%,#2f5d73 66.6%)}
+.consent .inner{padding:24px 26px 20px}
+.consent .top{display:flex;justify-content:space-between;gap:12px;font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:700}
+.consent .mark{color:#9c4a2c;display:flex;align-items:center;gap:8px}.consent .mark svg{width:22px;height:22px}.consent .version{color:#5a6258}
+.consent h2{font:400 30px/1.08 Georgia,serif;letter-spacing:-.03em;margin:16px 0 10px;outline:0}
+.consent .intro{font-size:14px;line-height:1.6;color:#4a5248;margin:0 0 14px}
+.consent .purpose{display:flex;flex-wrap:wrap;gap:8px 18px;padding:10px 0;border-top:1px solid #c8c5b9;border-bottom:1px solid #c8c5b9;margin:0 0 16px;font-size:12px;font-weight:700;color:#2f5d73}
+.consent .actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:center}
+.consent .action{min-height:48px;padding:11px 12px;border:1px solid #344338;background:#344338;color:#fff;font:700 14px Arial,sans-serif;cursor:pointer}
+.consent .action:not(.secondary):hover{background:#465b48;border-color:#465b48}
+.consent .action.secondary{grid-column:1/-1;background:transparent;color:#343b31}
+.consent .action.secondary:hover{background:#e6e0d5;color:#343b31}
+.consent .back{grid-column:1/-1;justify-self:center;border:0;background:none;padding:8px;font:600 13px Arial,sans-serif;color:#343b31;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.consent .back{justify-self:start;padding:4px 0}
+.consent :focus-visible{outline:3px solid #9c4a2c;outline-offset:3px}
+.consent .categories{border-top:1px solid #c8c5b9;margin:10px 0 16px}
+.consent .category{padding:11px 0;border-bottom:1px solid #c8c5b9}
+.consent .catrow{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px}
+.consent .category p{font-size:12px;line-height:1.5;color:#5a6258;margin:5px 0 0}
+.consent .category a{color:inherit;text-decoration:underline}
+.consent .always{font-size:11px;font-weight:700;color:#2f5d73}
+.consent .toggle{appearance:none;width:44px;height:24px;border:1px solid #5a6258;border-radius:20px;background:#e6e0d5;position:relative;flex:none;margin:0;cursor:pointer}
+.consent .toggle::before{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff;border:1px solid #8b9486;transition:transform .15s}
+.consent .toggle:checked{background:#2f5d73;border-color:#2f5d73}
+.consent .toggle:checked::before{transform:translateX(20px);border-color:#fff}
+.consent .links{display:flex;justify-content:center;gap:16px;margin:14px 0 0;font-size:12px}
+.consent .links a{color:#5a6258;text-decoration:underline;text-underline-offset:3px}
+.consent .meta{font-size:11px;line-height:1.5;color:#5a6258;margin:12px 0 0;text-align:center}
+.consent .demo-note{font-size:11px;line-height:1.4;color:#5a6258;margin:8px 0 0;text-align:center}
+.consent .demo-note:empty{display:none}
+.consent #first .primary-actions .accept{grid-column:1/-1;min-height:56px;background:#9c4a2c;border-color:#9c4a2c;font-size:16px}
+.consent #first .primary-actions .accept:hover{background:#7f3c24;border-color:#7f3c24}
+.consent #first .primary-actions .accept span{margin-left:8px}
+.consent #first .primary-actions .alternative{min-height:44px;padding:9px 6px;background:#fff;color:#343b31;border-color:#8b9486;font-size:13px;font-weight:600;line-height:1.3}
+.consent #first .primary-actions .alternative:hover{background:#f3eee5;border-color:#343b31;color:#343b31}
+.footer-consent{border:0;background:none;padding:0;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+@keyframes consent-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (max-width:600px){.consent{right:10px;bottom:10px;width:calc(100% - 20px);max-height:calc(100dvh - 20px)}.consent-inner{padding:18px 16px 14px}.consent h2{font-size:25px}.consent-intro{font-size:13px}}
+@media (prefers-reduced-motion:reduce){.consent{animation:none}.consent-toggle::before{transition:none}}
+/* Startseite: großer Claim ist nur Gestaltung (p.hero-title), die inhaltliche Aussage ist die H1 (h1.hero-lead). Optik unverändert. */
+.design .hero .hero-title{font-family:Georgia,serif;font-weight:400}
+.design .hero h1.hero-lead{font-family:Arial,Helvetica,sans-serif;font-weight:400;letter-spacing:normal;margin-top:0}
+
+/* Textsektionen auf Unterseiten: Titel links (mitlaufend), Text rechts – statt schmal links angeschlagen */
+.design .section.text-section{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);column-gap:clamp(32px,6vw,96px);align-items:start}
+.design .section.text-section > .section-title{position:sticky;top:110px;margin:0}
+.design .section.text-section > .prose{max-width:72ch}
+@container(max-width:850px){.design .section.text-section{display:block}.design .section.text-section > .section-title{position:static;margin-bottom:23px}}
+/* Kontaktformular: Kundentyp als Auswahl (Briefing) */
+.design .form fieldset.form-choice{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;min-width:0}
+.design .form fieldset.form-choice legend{font-size:12px;font-weight:bold;padding:0;margin-right:6px;float:left}
+.design .form fieldset.form-choice label{display:inline-flex;align-items:center;gap:8px;font-weight:400;font-size:14px;cursor:pointer}
+.design .form fieldset.form-choice input{width:18px;height:18px;margin:0;accent-color:var(--acc-action,#9c4a2c)}
+.design .prose p>.btn{margin-top:8px}
+.design.c .prose .btn{background:var(--acc-action);border-color:var(--acc-action);color:#fff}
+.design .prose a.btn,.design .prose a.btn span{text-decoration:none}
+/* Handy: Anruf-Knopf direkt im Kopf (Livegang-Checkliste) */
+.design .head-call{display:none}
+@container(max-width:600px){.design .head .head-call{display:inline-flex;align-items:center;margin-left:auto;margin-right:10px;min-height:40px;padding:8px 14px;background:var(--acc-action,#9c4a2c);color:#fff;font:700 13px/1 Arial,Helvetica,sans-serif;letter-spacing:.02em}}
+/* ---- UI/UX-Audit 19.12. ---- */
+/* Knöpfe nie unterstrichen (Fließtext-Linkregel griff auf .btn durch) */
+.design .btn,.design .btn *{text-decoration:none}
+/* Formular: normale Schrift in Feldern, ab 16 px auf dem Handy kein Auto-Zoom (iOS) */
+.design .form input,.design .form select,.design .form textarea{font-weight:400;font-size:15px}
+.design .form ::placeholder{font-weight:400;color:#6b7068}
+@container(max-width:600px){.design .form input,.design .form select,.design .form textarea{font-size:16px}}
+@container(max-width:480px){.design .form{grid-template-columns:1fr}.design.c .closing-screen .form{grid-template-columns:1fr 1fr}}
+/* Trefferflächen auf dem Handy (WCAG 2.5.8): Brotkrumen, Rechtslinks, Kontaktzeilen, Themenfilter */
+.crumbs a{display:inline-block;padding:6px 0}
+.design .brand-footer .footer-privacy{display:inline-block;padding:5px 0}
+.design .contact-lines a{display:inline-block;padding:4px 0}
+.design .topic-bar a{display:inline-flex;align-items:center;min-height:32px}
+/* Kleinste Schriften auf 11–12 px angehoben */
+.design .intro-c span{font-size:11px}
+@container(max-width:600px){.design .brand-footer h3{font-size:11px}.design .brand-footer .footer-bottom,.design.c .closing-screen .footer-bottom{font-size:12px}.design .brand-footer .footer-bottom a{display:inline-block;padding:4px 0}}
+.design .crumbs a{display:inline-block;padding:7px 0;line-height:1.2}
+@container(max-width:600px){.design.c .closing-screen .brand-footer h3{font-size:11px}.design .brand-footer .footer-contact a{padding:3px 0}.design .review-summary a{display:inline-block;padding:3px 0}}
+@container(min-width:601px){.design.c .closing-screen .form input,.design.c .closing-screen .form select,.design.c .closing-screen .form textarea{font-size:14px;padding-top:8px;padding-bottom:8px}}
+@container(min-width:601px){.design.c .closing-screen .form textarea{min-height:56px;height:56px}}
+.design .topic-links a{display:inline-flex;align-items:center;min-height:32px}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+/* Startseite, Handy: Leistungen als Wischleiste (Kemal 19.12.). Desktop unverändert.
+   Karten ca. 80 % breit, Einrasten per scroll-snap; leichter Tiefen-Effekt per JS (--svc-d), bei reduzierter Bewegung aus. */
+@container(max-width:600px){
+  .design.home .services .service-grid,.design.c.home .services .service-grid{display:flex;gap:14px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:6vw;margin-inline:-6vw;padding:6px 6vw 18px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .design.home .services .service-grid::-webkit-scrollbar{display:none}
+  .design.home .services .service-grid>.svc{flex:0 0 80%;scroll-snap-align:start;scroll-snap-stop:always;min-width:0}
+  .design.home .services .service-grid>.svc[data-reveal].waiting{opacity:1;transform:none}
+  .design.home .services .service-open{transform-origin:left center;transform:scale(calc(1 - .07 * var(--svc-d,0)));will-change:transform}
+  /* Nur das Bild abdunkeln: Text der Nachbarkarten behält vollen Kontrast */
+  .design.home .services .service-open img{opacity:calc(1 - .35 * var(--svc-d,0))}
+  .design.home .services .svc img{aspect-ratio:1.25!important}
+  .design.home .services .service-meter{display:block;margin-top:18px}
+  .design.home .services .svc-swipe-hint{display:block}
+}
+.design .svc-swipe-hint{display:none;font-size:12px;color:var(--muted);margin-top:8px}
+@media(prefers-reduced-motion:reduce){.design.home .services .service-open{transform:none!important;opacity:1!important}}
+.design.motion-off.home .services .service-open{transform:none!important;opacity:1!important}
+/* Petrol-Test (Kemal 19.12., zum Ausprobieren): zweiter Hero-Knopf und Leistungsbereich der Startseite in Petrol */
+.design.c.home .hero .btn.outline{background:var(--acc-info);border-color:var(--acc-info);color:#fff}
+.design.c.home .services#d1-leistungen{background:var(--acc-info);color:#fff;--muted:#d6e5ec;--line:rgba(255,255,255,.28)}
+.design.c.home .services#d1-leistungen h2,.design.c.home .services#d1-leistungen .svc-copy h3{color:#fff}
+.design.c.home .services#d1-leistungen .kicker{color:#f5c9ad}
+.design.c.home .services#d1-leistungen .service-meter span,.design.c.home .services#d1-leistungen .svc .index{color:#cfe3ec}
+.design.c.home .services#d1-leistungen .service-meter i{background:#cfe3ec}
+.design.c.home .services#d1-leistungen .service-meter div{background:rgba(255,255,255,.28)}
+.design.c.home .services#d1-leistungen .arrow{color:#fff}
+.design.c.home .services#d1-leistungen a:focus-visible{outline-color:#fff}
+/* Pfeil-Animation in Knöpfen */
+.design .btn .btn-arrow{display:inline-block;transition:transform .25s ease}
+.design .btn .btn-arrow.is-live{animation:arrow-nudge 3.2s ease-in-out var(--arrow-delay,0s) infinite}
+.design .btn:hover .btn-arrow,.design .btn:focus-visible .btn-arrow{animation:none;transform:translate(3px,-3px)}
+@keyframes arrow-nudge{0%,62%,100%{transform:translate(0,0)}72%{transform:translate(3px,-3px)}82%{transform:translate(0,0)}90%{transform:translate(2px,-2px)}}
+@media(prefers-reduced-motion:reduce){.design .btn .btn-arrow{animation:none!important;transition:none;transform:none!important}}
+.design.motion-off .btn .btn-arrow{animation:none!important}
+/* Hero-Knöpfe gleich breit (Kemal 19.12.): beide Spalten so breit wie der längere Knopf, mittig */
+.design.home .hero .actions{display:inline-grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:12px;justify-content:center}
+.design.home .hero .actions .btn{justify-content:center;gap:18px;white-space:nowrap}
+@container(max-width:360px){.design.home .hero .actions{grid-auto-flow:row}}
+@container(max-width:600px){.design.home .hero .actions{gap:10px}.design.home .hero .actions .btn{padding-inline:14px;gap:12px}}
+/* Glas-Glanz (Kemal 19.12.): schräger Lichtstreifen; nur transform/opacity, aus bei „Bewegung reduzieren“ */
+.design .btn,.design .brand-footer,.design .ticker{position:relative}
+/* Glas-Glanz mit EINER Lichtquelle (Kemal 19.12.): alle Reflexe haben denselben Winkel, dieselbe Breite, Farbe und Stärke.
+   Alle ~3 s wandert ein einziges Lichtband schräg über die ganze Seite (Position aus site.js: --gx je Fläche),
+   im Ticker hängt derselbe Reflex an der Scrollposition (--tg). */
+.design{--light-angle:-18deg;--light-w:150px;--light-a:.13}
+.glint{position:absolute;inset:0;overflow:hidden;pointer-events:none;border-radius:inherit;z-index:1;container-type:inline-size}
+.glint::before{content:"";position:absolute;top:-20%;bottom:-20%;left:0;width:var(--light-w);background:linear-gradient(90deg,rgba(255,255,255,0) 0,rgba(255,255,255,calc(var(--light-a) * var(--glint-k,1))) 50%,rgba(255,255,255,0) 100%);transform:translateX(calc(var(--gx,-400) * 1px)) skewX(var(--light-angle));opacity:var(--gon,0);will-change:transform}
+.brand-footer>.glint{--glint-k:.45}
+.btn.outline>.glint{--glint-k:.75}
+.ticker>.glint::before{opacity:1;transform:translateX(calc(var(--tg,0) * (100cqw + var(--light-w)) - var(--light-w))) skewX(var(--light-angle))}
+.ticker-quiet>.glint{--glint-k:1.6}
+@media (prefers-reduced-motion:reduce){.glint{display:none}}
+.design.motion-off .glint{display:none}
+
+/* Putz-Textur (Kemal 19.12.): feines Rauschen aus SVG, hinter dem Text (z-index -1), Parallax per --tx aus site.js */
+.design .btn,.design .brand-footer,.design .ticker:not(.ticker-quiet),.design.c.home .services#d1-leistungen,.design .review,.design .dock-cta{position:relative;isolation:isolate}
+.tex{position:absolute;inset:0;overflow:hidden;pointer-events:none;border-radius:inherit;z-index:-1}
+.tex::before{content:"";position:absolute;inset:-40px 0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 -1.6 1.1'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23n)'/%3E%3C/svg%3E");background-size:220px;opacity:var(--tex-a,.1);transform:translate3d(0,calc(var(--tx,.5) * 40px - 20px),0)}
+.btn>.tex{--tex-a:.12}
+.brand-footer>.tex,.services#d1-leistungen>.tex{--tex-a:.11}
+
+/* Putz-Textur auf hellen Flächen (Kemal 19.12.: „Rauschen verstärken, vor allem auf hellen Flächen“): dunkles Rauschen als zweite Hintergrundebene, statisch */
+.design{--noise-d:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .19 0 0 0 0 .15 .55 0 0 0 -.24'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23n)'/%3E%3C/svg%3E")}
+.design.c,.design.c .intro-c,.design.c .stack-section,.design.c .stack-card span,.design.c .closing-screen,.design.c .contact,.design.c .services.related,.design.c .aside-box{background-image:var(--noise-d);background-size:200px}
+/* Einblicke: seit dem <picture>-Rückfall ist das Bild nicht mehr direktes Flex-Kind der Karte; picture füllt den Rest, img füllt picture */
+.design .stack-card picture{display:block;flex:1 1 auto;min-height:0}
+.design .stack-card picture img{height:100%!important}
+.design.motion-off .stack-card picture img,.design.no-motion .stack-card picture img{height:auto!important}
+
+/* Menü: Kopfleiste und aufgeklapptes Menü mit stärkerer Körnung (Kemal 19.12.) */
+/* Ticker: Textur läuft im Tempo und in Richtung des Texts (Dauer aus site.js: --tex-dur = Laufzeit je 220 px Kachel) */
+.ticker>.tex::before{inset:0 -220px 0 0;transform:none;animation:texslide var(--tex-dur,20s) linear infinite}
+@keyframes texslide{to{transform:translate3d(-220px,0,0)}}
+.ticker:hover>.tex::before,.ticker:focus-within>.tex::before,.design.motion-off .ticker>.tex::before{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.ticker>.tex::before{animation:none}}
+/* Modul contact-form: Honeypot unsichtbar, Status nach Versand */
+.form .form-hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+.form{position:relative}.form-status[data-state=ok]{color:var(--ink);font-weight:700}.form-status[data-state=error]{color:#9c4a2c;font-weight:700}.form small a{text-decoration:underline}
+/* Turnstile: dieselbe Fläche wie die Absende-Schaltfläche, sanfte Überblendung ohne Layoutsprung. */
+.form .form-submit-slot.is-protected{display:grid;grid-template:65px / minmax(0,1fr);width:100%;height:65px;min-width:0;--submit-fade:.9s cubic-bezier(.4,0,.2,1)}
+.form .form-submit-slot.is-protected.is-compact{height:140px;grid-template-rows:140px}
+/* Turnstile-iframe ist inline: ohne line-height:0 entsteht unter ihm eine Textzeilen-Lücke (73 statt 65 px). */
+.form .form-submit-slot.is-protected>.form-captcha,.form .form-submit-slot.is-protected>.form-captcha>div{line-height:0;font-size:0;overflow:hidden}
+.form .form-submit-slot.is-protected:not(.is-compact)>.form-captcha>div{height:65px}
+.form .form-submit-slot.is-protected>.btn,.form .form-submit-slot.is-protected>.form-captcha{grid-area:1/1;box-sizing:border-box;min-width:0;width:100%;height:100%;margin:0;transition:opacity var(--submit-fade),visibility .9s step-end}
+.form .form-submit-slot.is-protected>.btn{justify-content:center;opacity:0;visibility:hidden;pointer-events:none}
+.form .form-submit-slot.is-protected>.form-captcha{display:block;opacity:1;visibility:visible;transition:opacity var(--submit-fade),visibility .9s step-start;z-index:1}
+.form .form-submit-slot.is-protected:not(.is-compact)>.form-captcha>div{width:100%;min-width:0}
+.form .form-submit-slot.is-protected.is-compact>.form-captcha{display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid #d6d6d6}
+.form .form-submit-slot.is-protected.is-verified>.btn{opacity:1;visibility:visible;pointer-events:auto;transition:opacity var(--submit-fade),visibility .9s step-start}
+.form .form-submit-slot.is-protected.is-verified>.form-captcha{opacity:0;visibility:hidden;pointer-events:none;transition:opacity var(--submit-fade),visibility .9s step-end}
+.form .form-submit-slot.is-protected>.btn:hover{transform:none}
+.form .form-submit-slot.is-protected.is-awaiting>.btn{opacity:.6;visibility:visible;pointer-events:none}
+.form .form-submit-slot.is-protected.is-awaiting>.form-captcha{visibility:hidden;opacity:0}
+.form-status[data-state=captcha]{color:#9c4a2c}
+@media(prefers-reduced-motion:reduce){.form .form-submit-slot.is-protected>.btn,.form .form-submit-slot.is-protected>.form-captcha{transition:none!important}}
+
+/* Kontaktseite: Hero + „01 / So erreichen Sie uns“ zusammen genau eine Bildschirmhöhe (Kemal 19.12.) */
+.contact-fold{display:flex;flex-direction:column;min-height:100vh;min-height:100svh;min-height:100dvh}
+.design .contact-fold .page-hero{flex:1 1 auto;min-height:0;padding-top:96px;padding-bottom:clamp(24px,4vh,6%)}
+.c .contact-fold .page-hero :where(h1:not(.hero-lead),.hero-title){font-size:clamp(40px,min(6.4cqw,10vh),100px);margin-bottom:14px}
+.contact-fold .page-hero :where(p:not(.hero-title),.hero-lead){margin-bottom:0}
+.contact-fold .contact-reach{flex:0 0 auto;padding-block:clamp(28px,3.4vh,56px)}
+.contact-fold .contact-reach .section-title{margin-bottom:clamp(16px,2.6vh,32px)}
+@container(max-width:850px){.contact-fold .contact-cards{gap:10px}.contact-fold .contact-cards>div{padding:16px 18px}.contact-fold .contact-cards strong{font-size:20px;margin:4px 0 6px}.design .contact-fold .page-hero{padding-top:84px}}
+/* Zweispaltige Textabschnitte: lange Überschriften (z. B. „Handwerksbetrieb“, „Fassadengestaltung“) passen in ihre Spalte, statt in den Abstand zu ragen (Kemal 19.12.) */
+.design .section.text-section > .section-title h2{font-size:clamp(30px,3cqw,54px);overflow-wrap:break-word}
+
+/* Menü als Milchglas (Kemal 19.12.): echter Frosted-Glass-Aufbau statt Rauschen.
+   1) halbtransparente Tönung (~66 %), 2) starker Weichzeichner + Sättigung/Helligkeit auf den Hintergrund,
+   3) feines helles Glaskorn (Ø ~3 %), 4) heller Lichtverlauf von oben und helle Innenkante, 5) Reflex bei Bewegung.
+   Ohne backdrop-filter (alte Browser) fast deckend, damit die Schrift lesbar bleibt. */
+.design{--glass-grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.15' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 .5 0 0 0 -.18'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.design.c .head,.design.c .head nav{background-color:rgba(243,238,229,.66);background-image:linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,.06) 60%,rgba(255,255,255,0)),var(--glass-grain);background-size:100% 100%,160px;-webkit-backdrop-filter:blur(22px) saturate(1.45) brightness(1.06);backdrop-filter:blur(22px) saturate(1.45) brightness(1.06);border-color:rgba(255,255,255,.55);box-shadow:0 8px 30px rgba(24,28,24,.16),inset 0 1px 0 rgba(255,255,255,.7),inset 0 -1px 0 rgba(255,255,255,.18)}
+@container(min-width:851px){.design.c .head nav{background:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.design.c .head,.design.c .head nav{background-color:rgba(243,238,229,.95)}}
+.head>.glint{--glint-k:1.4}
+/* Immobilienwirtschaft 02: Vorteile als Akkordeon (details/summary, Tastatur und Screenreader ohne Zusatz-JS) */
+.accordion{border-top:1px solid var(--line);max-width:72ch}
+.acc-item{border-bottom:1px solid var(--line)}
+.acc-item summary{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:18px;padding:20px 0;cursor:pointer;list-style:none;font-family:Georgia,serif;font-size:clamp(19px,1.8cqw,25px);line-height:1.25}
+.acc-item summary::-webkit-details-marker{display:none}
+.acc-item summary:hover .acc-title{color:var(--acc-action)}
+.acc-no{font:700 11px/1 Arial,Helvetica,sans-serif;letter-spacing:.12em;color:var(--acc-info)}
+.acc-icon{position:relative;width:16px;height:16px}
+.acc-icon::before,.acc-icon::after{content:"";position:absolute;left:0;right:0;top:50%;height:1.5px;margin-top:-.75px;background:currentColor;transition:transform .3s ease}
+.acc-icon::after{transform:rotate(90deg)}
+.acc-item[open] .acc-icon::after{transform:rotate(0)}
+.acc-body{padding:0 34px 22px 47px;color:var(--muted)}
+.acc-body p{margin:0;max-width:62ch}
+@container(max-width:600px){.acc-body{padding:0 0 20px}}
+/* Immobilienwirtschaft 03: Projektablauf. Standard (Handy, ohne JS, Bewegung reduziert): Schritte untereinander. */
+.process-steps{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:34px}
+.process-step h3{font-family:Georgia,serif;font-weight:400;font-size:clamp(24px,2.6cqw,36px);line-height:1.15;margin:6px 0 12px}
+.process-step p{color:var(--muted);max-width:56ch;margin:0}
+.process-no{font:700 11px/1 Arial,Helvetica,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--acc-info)}
+.process-pic{margin:0 0 16px;aspect-ratio:1;overflow:hidden;max-width:520px}
+.process-pic img,.process-frame img{width:100%;height:100%;object-fit:cover}
+.process-pic picture,.process-frame picture{display:block;height:100%}
+.process-stage,.process-dots{display:none}
+/* Desktop mit Bewegung: Bereich bleibt stehen, Schritte und Bild wechseln beim Scrollen (Höhe je Schritt ~80vh) */
+.process.is-sticky{padding:0;height:calc(var(--steps,4) * 80vh + 20vh)}
+.process.is-sticky .process-inner{position:sticky;top:0;height:100vh;height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center;padding:96px 6% 48px}
+.process.is-sticky .process-copy{position:relative;align-self:center}
+.process.is-sticky .process-steps{display:block;position:relative;min-height:var(--step-h,260px)}
+.process.is-sticky .process-step{position:absolute;inset:0 0 auto;opacity:0;transform:translateY(24px);transition:opacity .5s ease,transform .6s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.process.is-sticky .process-step.is-active{opacity:1;transform:none;pointer-events:auto}
+.process.is-sticky .process-pic{display:none}
+.process.is-sticky .process-stage{display:block;position:relative;aspect-ratio:1;width:100%;max-height:calc(100svh - 160px);max-width:calc(100svh - 160px);justify-self:center;overflow:hidden}
+.process-frame{position:absolute;inset:0;margin:0;opacity:0;transform:scale(1.04);transition:opacity .6s ease,transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.process-frame.is-active{opacity:1;transform:none}
+.process.is-sticky .process-dots{display:flex;gap:8px;margin-top:28px}
+.process-dots i{width:28px;height:2px;background:var(--line);transition:background .3s}
+.process-dots i.is-active{background:var(--acc-info)}
+/* Audit 19.12. (W3, W4): Sprungziel ohne Rahmen, scrollbares Zitat mit Fokusrahmen */
+#inhalt{outline:none}
+.review-slide blockquote:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+/* Audit W1 (Kemal 20.12.: dezenter Schriftschatten): Brotkrumen und Unterzeilen über Fotos lesbarer */
+.design .page-hero .hero-copy>p:not(.hero-title),.design .page-hero .hero-lead{text-shadow:0 0 2px rgba(18,22,18,.7),0 1px 3px rgba(18,22,18,.55),0 0 14px rgba(18,22,18,.45)}
+.design .hero .crumbs{text-shadow:0 0 2px rgba(18,22,18,.85),0 0 5px rgba(18,22,18,.65),0 0 16px rgba(18,22,18,.5)}
+
+/* Kemal 20.12.: Formular mit schwebenden Labels (Text steht im Markup hinter dem Feld; breit wieder darüber) */
+.design .form .fl>span{order:-1}
+@container(max-width:700px){
+.design.c .closing-screen .fl{position:relative;display:block}
+.design.c .closing-screen .fl>span{position:absolute;left:9px;right:9px;top:12px;font-size:14px;line-height:1.2;font-weight:400;color:#5a6258;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none;transform-origin:0 0;transition:transform .18s,color .18s}
+.design.c .closing-screen .fl>:not(span){display:block;height:44px;padding:18px 9px 4px;line-height:1.2}
+.design.c .closing-screen .fl>textarea{height:54px;min-height:54px;padding-top:20px;resize:none}
+.design.c .closing-screen .fl>::placeholder{color:transparent}
+.design.c .closing-screen .fl>:focus::placeholder{color:#8a8e86}
+.design.c .closing-screen .fl>:is(:focus,:not(:placeholder-shown),select)+span{transform:translateY(-8px) scale(.79);font-weight:700;color:var(--ink)}
+.design.c .closing-screen .form-choice{gap:4px 14px}
+.design.c .closing-screen .form-choice label{font-size:13px;gap:6px}
+.design.home .closing-screen .ticker-quiet{height:34px}
+.design.c .closing-screen .form small{font-size:11px;line-height:1.35}
+.design.c .closing-screen .footer-location{font-size:12px}
+.design.c .closing-screen .footer-privacy{padding:2px 0}
+.design.c .closing-screen .footer-bottom{font-size:11px;line-height:1.3}
+/* Google-Sektion: genau ein Bildschirm (dvh: passt mit und ohne Adressleiste), Einrasten in site.js */
+.home .review{height:100vh;height:100svh;height:100dvh;min-height:520px;display:flex;flex-direction:column;padding:26px 6% 20px;scroll-margin-top:0}
+.home .review-inner{flex:1;min-height:0;display:flex;flex-direction:column;align-items:stretch;gap:16px;margin-top:10px}
+.home .review-summary{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:14px}
+.home .review-summary>:not(.google-mark,.rating){grid-column:1/-1;margin:6px 0 0}
+.home .review .review-summary h2{font-size:clamp(28px,8cqw,36px);margin:0 0 8px}
+.home .review-summary .google-mark,.home .review-summary .rating{margin:0;font-size:22px}
+.home :is(.review-carousel,.review-slides,.review-slide){flex:1;min-height:0;display:flex;flex-direction:column}
+.home .review-slide[hidden]{display:none}
+.home .review-slide blockquote{min-height:0;max-height:none;font-size:clamp(17px,4.8cqw,21px)}
+.home .review-controls{margin-top:14px}
+.c.home .review-controls button{color:#fff;border-color:#fff8;width:42px;height:42px}
+}
