@@ -6,10 +6,7 @@
 name: Kontaktformular installieren
 
 on:
-  # Auslösen per Commit der Auftragsdatei (workflow_dispatch geht erst, wenn die Datei auf main liegt).
-  push:
-    branches: [main]
-    paths: ['.github/kontakt-auftrag.json']
+  # Bewusst nur manuell auslösen; kein Installationslauf bei einem Push oder Merge.
   workflow_dispatch:
     inputs:
       modus:
@@ -31,6 +28,7 @@ concurrency:
 
 jobs:
   install:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -46,11 +44,7 @@ jobs:
       - name: Auftrag lesen
         id: auftrag
         run: |
-          if [ "${{ github.event_name }}" = "push" ]; then
-            modus=$(jq -r '.modus' .github/kontakt-auftrag.json); versand=$(jq -r '.versand' .github/kontakt-auftrag.json)
-          else
-            modus='${{ inputs.modus }}'; versand='${{ inputs.versand }}'
-          fi
+          modus='${{ inputs.modus }}'; versand='${{ inputs.versand }}'
           case "$modus" in pruefen|installieren|diagnose) ;; *) echo "unbekannter Modus"; exit 1;; esac
           echo "modus=$modus" >> "$GITHUB_OUTPUT"; echo "versand=$versand" >> "$GITHUB_OUTPUT"
           echo "Modus $modus, Versand $versand"
