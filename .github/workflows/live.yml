@@ -6,7 +6,7 @@ name: Live deployen
 
 on:
   push:
-    branches: [claude/project-thread-5lwbkw]
+    branches: [main]
     paths-ignore: ['docs/**', '**.md', '.github/kontakt-auftrag.json']
   workflow_dispatch:
 

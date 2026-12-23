@@ -8,7 +8,7 @@ name: Kontaktformular installieren
 on:
   # Auslösen per Commit der Auftragsdatei (workflow_dispatch geht erst, wenn die Datei auf main liegt).
   push:
-    branches: [claude/project-thread-5lwbkw]
+    branches: [main]
     paths: ['.github/kontakt-auftrag.json']
   workflow_dispatch:
     inputs:
