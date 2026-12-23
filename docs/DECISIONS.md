@@ -55,3 +55,6 @@ Kemal will Turnstile wie bei CreAid. Site-Key (öffentlich) kommt aus der Repo-V
 
 ## 19.12. abends: Push = live (Kemal)
 Kemal: „künftig immer auf die Live-Seite gehen“, „brauchen nicht mehr auf Redesign zu arbeiten“. Workflow `live.yml` ersetzt `vorschau.yml` und den einmaligen Livegang: jeder Push auf den Arbeitszweig baut die Produktion, lädt nur geänderte Dateien nach webroots/www (Manifest) und prüft danach die Live-Seite (`scripts/deploy/live-check.py`). Geschützt und nie überschrieben/gelöscht: /alt/, .kontakt-privat/, /redesign/, onewebmedia/, .well-known/, cgi-bin/, api/.kontakt-pfad.php. Offene Platzhalter in Impressum/Datenschutz blockieren nicht (von BAUART nachzutragen), jeder andere Prüffehler stoppt. Rollback: `git revert <commit>` + Push. Kontakt-Installation schreibt jetzt nach webroots/www/.kontakt-privat.
+
+## 23.12.: Themenseiten auf noindex (Kemal)
+- 2026-12-23 · U6, Q4 · Alle Themenseiten `/ratgeber/thema/<slug>/` sind `noindex, follow` und stehen nicht mehr in der Sitemap (ersetzt die Entscheidung vom 18.12. und die Regel „ab 3 Beiträgen“). Grund: reine Beitragslisten ohne eigenen Text. Für Besucher unverändert nutzbar, Weiterleitungen bleiben. Wieder indexieren erst mit eigenem, hilfreichem Text. Der Filter `topicIndexable` in `eleventy.config.js` (geschützt) ist damit unbenutzt.
